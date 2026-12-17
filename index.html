@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ZamboCrim" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Zamboanga Peninsula Criminological Research Repository — PWA</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./icons/apple-touch-icon-152.png" />
+  <link rel="apple-touch-icon" sizes="167x167" href="./icons/apple-touch-icon-167.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .animate-spin-fast { animation: spin 0.8s linear infinite; }
+    html, body { -webkit-tap-highlight-color: transparent; }
+    header { padding-top: env(safe-area-inset-top, 0px); }
+    footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0">
+          <i data-lucide="scale" class="w-5 h-5 text-indigo-300"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">ZamPen Criminological Repository</h1>
+            <span id="badge-connection" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>Online</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 truncate">Offline-Ready PWA · IndexedDB Storage · Peer-Reviewed (2022–2026)</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-install-pwa" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition shadow-sm">
+          <i data-lucide="tablet-smartphone" class="w-4 h-4"></i>
+          <span id="btn-install-label">Install on iPad</span>
+        </button>
+        <button id="btn-sync-api" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/40 hover:bg-sky-500/30 transition">
+          <i id="sync-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span id="sync-label">Sync Online</span>
+        </button>
+        <button id="btn-open-add" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-500 text-white hover:bg-indigo-400 transition shadow-sm">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Add Study</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+    <!-- IndexedDB, Import/Export & API Sync Control Bar -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <div class="text-sm">
+            <p class="font-semibold text-slate-900">Local IndexedDB Database &amp; Offline-First Sync</p>
+            <p class="text-slate-600 text-xs sm:text-sm mt-0.5">
+              All peer-reviewed records, bookmarks, and notes persist locally in <span class="font-medium text-slate-800">IndexedDB</span> so data never erases offline. Import JSON or CSV files, export updates to your device, or pull new peer-reviewed studies from the online OpenAlex API.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <label for="input-import-file"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Import JSON / CSV</span>
+            <input id="input-import-file" type="file" accept=".json,.csv,application/json,text/csv" class="hidden" />
+          </label>
+          <button id="btn-export-json" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export JSON</span>
+          </button>
+          <button id="btn-export-csv" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+            <span>Export CSV</span>
+          </button>
+          <button id="btn-toggle-sync-config" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+            <span>Sync Source</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sync Status & Optional Custom Endpoint Panel -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-3 text-slate-600">
+          <span class="inline-flex items-center gap-1.5 font-medium text-indigo-700">
+            <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
+            <span id="db-engine-label">IndexedDB Ready</span>
+          </span>
+          <span class="text-slate-300">|</span>
+          <span id="last-sync-label">Last API sync: Not synced yet</span>
+          <span class="text-slate-300">|</span>
+          <span id="sw-status-label" class="text-slate-500">Service Worker: Checking...</span>
+        </div>
+        <a href="https://docs.google.com/spreadsheets/d/1vNOlTlrS-ZCg6bum8mX5JUfU4PybWRvO3Cvqsl6ZMVs/edit" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 font-medium text-emerald-700 hover:text-emerald-800">
+          <span>Google Sheet Backup</span>
+          <i data-lucide="external-link" class="w-3 h-3"></i>
+        </a>
+      </div>
+
+      <div id="sync-config-panel" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between">
+          <p class="font-semibold text-slate-800">Online Sync API Endpoint</p>
+          <button id="btn-reset-api" type="button" class="text-indigo-700 hover:underline font-medium">Use Default OpenAlex Peer-Reviewed API</button>
+        </div>
+        <p class="text-slate-500">
+          By default, Sync pulls newly published peer-reviewed journal articles (2022–2026) mentioning Zamboanga crime/policing/corrections/trafficking from the public OpenAlex API (filtering out preprints and non-journal sources). You can also paste any CORS-enabled JSON or CSV feed URL below.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="input-api-url" type="url"
+            class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-lg font-mono text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button id="btn-save-api" type="button"
+            class="px-3.5 py-2 rounded-lg font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shrink-0">Save Endpoint</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Stored in IndexedDB</p>
+        <p id="kpi-total" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">0</p>
+        <p id="kpi-filtered-note" class="text-xs text-slate-500 mt-1">Loading database...</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Peer-Reviewed</p>
+        <p class="text-2xl sm:text-3xl font-bold text-indigo-600 mt-1">100%</p>
+        <p class="text-xs text-slate-500 mt-1">Scopus / WoS / DOAJ</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Synced / Imported</p>
+        <p id="kpi-added" class="text-2xl sm:text-3xl font-bold text-sky-600 mt-1">0</p>
+        <p class="text-xs text-slate-500 mt-1">Beyond 6 baseline studies</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Bookmarked</p>
+        <p id="kpi-bookmarked" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">0</p>
+        <p id="kpi-notes-count" class="text-xs text-slate-500 mt-1">0 with personal notes</p>
+      </div>
+    </section>
+
+    <!-- Analytics Panel -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-600"></i>
+          <h2 class="text-sm font-semibold text-slate-900">Repository Analytics</h2>
+        </div>
+        <button id="btn-toggle-charts" type="button" class="text-xs font-medium text-indigo-700 hover:text-indigo-800">
+          Hide Charts
+        </button>
+      </div>
+      <div id="charts-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div>
+          <p class="text-xs font-medium text-slate-500 mb-2">Peer-Reviewed Studies by Year</p>
+          <div class="relative h-56">
+            <canvas id="chart-years"></canvas>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-slate-500 mb-2">Studies by Criminological Subfield</p>
+          <div class="relative h-56">
+            <canvas id="chart-subfields"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-5 relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="input-search" type="text" placeholder="Search title, author, journal, BJMP, trafficking, DOI, or notes..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+        </div>
+        <div class="md:col-span-2">
+          <select id="select-year" aria-label="Filter by year"
+            class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Years</option>
+          </select>
+        </div>
+        <div class="md:col-span-3">
+          <select id="select-subfield" aria-label="Filter by subfield"
+            class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Subfields</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <select id="select-sort" aria-label="Sort studies"
+            class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="title">Title (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-filter-bookmarked" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+            <span>Bookmarked Only</span>
+          </button>
+          <button id="btn-reset-filters" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <p id="results-count" class="text-xs font-medium text-slate-500">Showing 0 studies</p>
+      </div>
+    </section>
+
+    <!-- Research Cards Grid -->
+    <section id="studies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center">
+      <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="search-x" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-base font-semibold text-slate-900">No matching peer-reviewed studies</h3>
+      <p class="text-sm text-slate-500 mt-1">Adjust your search filters or click Sync Online / Import JSON or CSV to add records.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Zamboanga Peninsula Criminological Research Repository · Offline-First PWA</span>
+      <span class="text-slate-400">IndexedDB + Service Worker + JSON/CSV Portability</span>
+    </div>
+  </footer>
+
+  <!-- Study Detail Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-white border-b border-slate-200 px-5 py-4 flex items-start justify-between gap-4">
+        <div>
+          <div id="detail-badges" class="flex flex-wrap items-center gap-1.5 mb-2"></div>
+          <h2 id="detail-title" class="text-lg font-bold text-slate-900 leading-snug"></h2>
+        </div>
+        <button id="btn-close-detail" type="button" aria-label="Close details"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-5 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 text-xs">
+          <div><span class="text-slate-500 block">Author(s)</span><span id="detail-authors" class="font-medium text-slate-900"></span></div>
+          <div><span class="text-slate-500 block">Journal &amp; Volume</span><span id="detail-journal" class="font-medium text-slate-900"></span></div>
+          <div><span class="text-slate-500 block">Publisher &amp; Indexing</span><span id="detail-indexing" class="font-medium text-indigo-700"></span></div>
+          <div><span class="text-slate-500 block">Study Locale</span><span id="detail-locale" class="font-medium text-slate-900"></span></div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Criminological Scope &amp; Key Findings</h3>
+          <p id="detail-summary" class="text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500">APA 7th Citation</h3>
+            <button id="btn-copy-citation" type="button"
+              class="inline-flex items-center gap-1 text-xs font-medium text-indigo-700 hover:text-indigo-800">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Citation</span>
+            </button>
+          </div>
+          <div id="detail-citation" class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-mono leading-relaxed break-words"></div>
+        </div>
+
+        <div>
+          <label for="detail-notes" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Personal Research Notes (Saved to IndexedDB)
+          </label>
+          <textarea id="detail-notes" rows="3" placeholder="Add synthesis notes, methodology observations, or policy takeaways..."
+            class="w-full p-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+          <div class="flex items-center gap-2">
+            <a id="detail-url" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Open Published Article</span>
+            </a>
+            <button id="detail-bookmark-btn" type="button"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+              <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+              <span id="detail-bookmark-label">Bookmark</span>
+            </button>
+          </div>
+          <button id="detail-delete-btn" type="button"
+            class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-rose-600 hover:bg-rose-50 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Remove Entry</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Study Modal -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-white border-b border-slate-200 px-5 py-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Add Peer-Reviewed Criminological Study</h2>
+          <p class="text-xs text-slate-500">Saved immediately to your local IndexedDB database</p>
+        </div>
+        <button id="btn-close-add" type="button" aria-label="Close add form"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-add-study" class="p-5 space-y-3.5 text-sm">
+        <div>
+          <label for="f-title" class="block text-xs font-semibold text-slate-700 mb-1">Article Title *</label>
+          <input id="f-title" type="text" required class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="f-authors" class="block text-xs font-semibold text-slate-700 mb-1">Author(s) *</label>
+            <input id="f-authors" type="text" required placeholder="e.g., Santos, M., & Reyes, J." class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="f-year" class="block text-xs font-semibold text-slate-700 mb-1">Publication Year *</label>
+            <input id="f-year" type="number" min="2022" max="2030" value="2026" required class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="f-journal" class="block text-xs font-semibold text-slate-700 mb-1">Peer-Reviewed Journal *</label>
+            <input id="f-journal" type="text" required placeholder="e.g., Asian Journal of Criminology" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="f-publisher" class="block text-xs font-semibold text-slate-700 mb-1">Publisher *</label>
+            <input id="f-publisher" type="text" required placeholder="e.g., Elsevier, Taylor & Francis, Emerald" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="f-indexing" class="block text-xs font-semibold text-slate-700 mb-1">Indexing Verification *</label>
+            <input id="f-indexing" type="text" required placeholder="e.g., Scopus, Web of Science, DOAJ" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="f-subfield" class="block text-xs font-semibold text-slate-700 mb-1">Criminological Subfield *</label>
+            <select id="f-subfield" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Penology & Corrections">Penology &amp; Corrections</option>
+              <option value="Human Trafficking & Conflict">Human Trafficking &amp; Conflict</option>
+              <option value="Victimology, GBV & Extremism">Victimology, GBV &amp; Extremism</option>
+              <option value="Community Safety & Peacebuilding">Community Safety &amp; Peacebuilding</option>
+              <option value="Policing & Law Enforcement">Policing &amp; Law Enforcement</option>
+              <option value="Juvenile Justice & Delinquency">Juvenile Justice &amp; Delinquency</option>
+              <option value="Cybercrime & Forensics">Cybercrime &amp; Forensics</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="f-locale" class="block text-xs font-semibold text-slate-700 mb-1">Zamboanga Peninsula Locale *</label>
+            <input id="f-locale" type="text" required placeholder="e.g., Dipolog City / Zamboanga City" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="f-doi" class="block text-xs font-semibold text-slate-700 mb-1">DOI</label>
+            <input id="f-doi" type="text" placeholder="e.g., 10.1080/..." class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label for="f-url" class="block text-xs font-semibold text-slate-700 mb-1">Article URL *</label>
+          <input id="f-url" type="url" required placeholder="https://..." class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="f-summary" class="block text-xs font-semibold text-slate-700 mb-1">Key Findings / Abstract *</label>
+          <textarea id="f-summary" rows="3" required class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-200">
+          <button id="btn-cancel-add" type="button" class="px-4 py-2 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 transition">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">Save to IndexedDB</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 max-w-sm">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-msg">Saved</span>
+  </div>
+
+
+  <!-- Install on iPad / Device Guide Modal -->
+  <div id="modal-install-guide" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+      <div class="bg-slate-950 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center">
+            <i data-lucide="tablet" class="w-4 h-4 text-emerald-300"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold">Install on iPad Home Screen</h3>
+            <p class="text-[11px] text-slate-400">iPadOS Safari · Full-Screen Offline App</p>
+          </div>
+        </div>
+        <button id="btn-close-install-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-sm text-slate-700">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          iPadOS installs Progressive Web Apps directly through Safari's Share menu so the app runs full-screen offline with dedicated IndexedDB storage.
+        </p>
+        <ol class="space-y-3 text-xs">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center shrink-0">1</span>
+            <div>
+              <p class="font-semibold text-slate-900">Open your hosted HTTPS link in Safari on iPad</p>
+              <p class="text-slate-500 mt-0.5">Host the unzipped PWA folder on Netlify Drop (app.netlify.com/drop) or GitHub Pages, then open that link in Safari.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center shrink-0">2</span>
+            <div>
+              <p class="font-semibold text-slate-900">Tap the Share icon in the top-right address bar</p>
+              <p class="text-slate-500 mt-0.5">Look for the square icon with an upward arrow next to the URL bar.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center shrink-0">3</span>
+            <div>
+              <p class="font-semibold text-slate-900">Tap "Add to Home Screen"</p>
+              <p class="text-slate-500 mt-0.5">Scroll down the Share sheet, select <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0">4</span>
+            <div>
+              <p class="font-semibold text-slate-900">Launch "ZamboCrim" from your iPad Home Screen</p>
+              <p class="text-slate-500 mt-0.5">Your local IndexedDB records, notes, and offline cache stay saved on your iPad even without Wi-Fi.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 flex items-start gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
+          <span><strong>Tip:</strong> On iPadOS, always launch from the Home Screen icon (not a regular browser tab) to access the same persistent IndexedDB database. Use <strong>Export JSON</strong> occasionally to back up to iCloud Drive.</span>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button id="btn-done-install-modal" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 transition">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_NAME = 'ZamboangaCriminologyDB';
+    const DB_VERSION = 1;
+    const STORE_STUDIES = 'studies';
+    const STORE_META = 'meta';
+
+    const DEFAULT_SYNC_API =
+      'https://api.openalex.org/works?search=%22Zamboanga%22+(crime+OR+policing+OR+prison+OR+jail+OR+trafficking+OR+criminology+OR+violence)&filter=publication_year:2022-2026,type:article,primary_location.source.type:journal,primary_location.source.is_in_doaj:true&per-page=15&sort=publication_year:desc';
+
+    const BASELINE_STUDIES = [
+      {
+        id: 'crim-2026-bandigan',
+        title: 'Confronting conflict and Psycho-Social adversities: leadership challenges and peacebuilding responses in Zamboanga peninsula Philippines',
+        authors: 'Elaine Yunting Bandigan',
+        year: 2026,
+        month: 'September 2026',
+        journal: 'Safer Communities',
+        volume: 'Vol. 25, Issue 4, pp. 384–397',
+        publisher: 'Emerald Publishing',
+        indexing: 'Peer-Reviewed · Scopus & Web of Science (ESCI)',
+        subfield: 'Community Safety & Peacebuilding',
+        locale: 'Remote conflict-affected communities, Zamboanga Peninsula',
+        doi: '10.1108/SC-11-2025-0073',
+        url: 'https://www.emerald.com/sc/article/doi/10.1108/SC-11-2025-0073/1395182',
+        summary: 'Examines the lived experiences of local leaders in remote, conflict-affected communities across the Zamboanga Peninsula, analyzing security challenges, psycho-social adversities, and community-level peacebuilding responses.',
+        sourceType: 'baseline',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'crim-2026-veloso',
+        title: 'Forced displacement and gendered violence in conflict zones in the southern Philippines: the experiences of internally displaced people from Zamboanga and Marawi',
+        authors: 'Diana Therese Montejo Veloso',
+        year: 2026,
+        month: 'September 2026',
+        journal: 'Frontiers in Sociology',
+        volume: 'Vol. 11, Article 1655806',
+        publisher: 'Frontiers Media',
+        indexing: 'Peer-Reviewed · Scopus & Web of Science (ESCI)',
+        subfield: 'Victimology, GBV & Extremism',
+        locale: 'Zamboanga City (35 survivor interviews, 8 duty-bearers, 24 FGDs) & Marawi',
+        doi: '10.3389/fsoc.2026.1655806',
+        url: 'https://www.frontiersin.org/journals/sociology/articles/10.3389/fsoc.2026.1655806/full',
+        summary: 'Analyzes victimization patterns among internally displaced persons from the Zamboanga Siege, exposing incidences of gender-based violence, vulnerability of women and children to domestic violence and human trafficking, and covert attempts to recruit men into extremist groups.',
+        sourceType: 'baseline',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'crim-2025-antojado',
+        title: 'Embodied overcrowding and sensory tensions: A carceral autoethnography of Philippine jails',
+        authors: 'Dwayne Antojado',
+        year: 2025,
+        month: 'December 2025',
+        journal: 'International Journal of Law, Crime and Justice',
+        volume: 'Vol. 83, Article 100773, pp. 1–9',
+        publisher: 'Elsevier',
+        indexing: 'Peer-Reviewed · Scopus Q1 & Web of Science (SSCI)',
+        subfield: 'Penology & Corrections',
+        locale: 'Zamboanga City Jail & Philippine Jails',
+        doi: '10.1016/j.ijlcj.2025.100773',
+        url: 'https://doi.org/10.1016/j.ijlcj.2025.100773',
+        summary: 'Carceral autoethnography examining extreme jail congestion—documenting Zamboanga City Jail operating at 300–400% beyond capacity with improvised sleeping arrangements and constrained "e-dalaw" electronic visitation—and its embodied and psychological impacts on detainees.',
+        sourceType: 'baseline',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'crim-2025-macaranas',
+        title: 'Behind bars: life world of lesbian and gay',
+        authors: 'Zoilo J. Macaranas Jr.',
+        year: 2025,
+        month: 'August 2025',
+        journal: 'Justice, Opportunities, and Rehabilitation',
+        volume: 'Vol. 64, Issue 7, pp. 465–481',
+        publisher: 'Taylor & Francis',
+        indexing: 'Peer-Reviewed · Scopus & Web of Science',
+        subfield: 'Penology & Corrections',
+        locale: 'Dipolog City Jail, Sindangan District Jail, Pagadian City Jail & Ipil District Jail (BJMP Region IX)',
+        doi: '10.1080/2997965X.2025.2537636',
+        url: 'https://www.tandfonline.com/doi/abs/10.1080/2997965X.2025.2537636',
+        summary: 'Transcendental phenomenological study of 10 LGBTQ+ Persons Deprived of Liberty (8 gay, 2 lesbian; 8 facing RA 9165 drug charges, 1 rape, 1 estafa) across four BJMP Region IX jails, revealing both appreciation for rehabilitation programs and acute vulnerability to gender-based victimization, discrimination, and emotional strain.',
+        sourceType: 'baseline',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'crim-2024-quintero',
+        title: 'Looking for Safe Haven in a City Torn Apart by War: Narratives of agency from internally displaced persons in the southern Philippines',
+        authors: 'Romeo Joe Quintero',
+        year: 2024,
+        month: 'April 2024',
+        journal: 'Anti-Trafficking Review',
+        volume: 'Issue 22 (Special Issue: Armed Conflicts: Migration, Trafficking, and Labour Markets)',
+        publisher: 'Global Alliance Against Traffic in Women (GAATW)',
+        indexing: 'Peer-Reviewed · Scopus Q1, Web of Science (ESCI) & DOAJ',
+        subfield: 'Human Trafficking & Conflict',
+        locale: 'Zamboanga City, Zamboanga Peninsula',
+        doi: '10.14197/atr.201224223',
+        url: 'https://antitraffickingreview.org/index.php/atrjournal/article/view/752',
+        summary: 'Investigates prolonged internal displacement, political violence, hostage-taking, and trafficking/exploitation vulnerabilities following the Zamboanga City siege, examining how class, gender, sexuality, and ethnicity shape displaced residents\' safety and survival strategies.',
+        sourceType: 'baseline',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'crim-2022-quintero-hari',
+        title: 'Queering Protracted Displacement: Lessons from Internally Displaced Persons in the Philippines',
+        authors: 'Romeo Joe Quintero & Amrita Hari',
+        year: 2022,
+        month: 'September 2022',
+        journal: 'Anti-Trafficking Review',
+        volume: 'Issue 19, pp. 125–129',
+        publisher: 'Global Alliance Against Traffic in Women (GAATW)',
+        indexing: 'Peer-Reviewed · Scopus Q1, Web of Science (ESCI) & DOAJ',
+        subfield: 'Human Trafficking & Conflict',
+        locale: 'Zamboanga City, Zamboanga Peninsula',
+        doi: '10.14197/atr.201222199',
+        url: 'https://www.antitraffickingreview.org/index.php/atrjournal/article/view/652',
+        summary: 'Applies an intersectional and queer lens to protracted displacement after the Zamboanga City siege, analyzing structural insecurity, institutional protection gaps, and exploitation vulnerabilities among marginalized displaced persons.',
+        sourceType: 'baseline',
+        bookmarked: false,
+        notes: ''
+      }
+    ];
+
+    let db = null;
+    let useMemoryFallback = false;
+    let deferredInstallPrompt = null;
+    let yearChart = null;
+    let subfieldChart = null;
+
+    let state = {
+      studies: [],
+      apiUrl: DEFAULT_SYNC_API,
+      lastSync: null,
+      search: '',
+      year: 'all',
+      subfield: 'all',
+      sort: 'newest',
+      bookmarkedOnly: false,
+      activeStudyId: null,
+      chartsVisible: true,
+      syncing: false
+    };
+
+    // --- IndexedDB Layer ---
+    function openDatabase() {
+      return new Promise((resolve) => {
+        if (!('indexedDB' in window)) {
+          useMemoryFallback = true;
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(STORE_STUDIES)) {
+              database.createObjectStore(STORE_STUDIES, { keyPath: 'id' });
+            }
+            if (!database.objectStoreNames.contains(STORE_META)) {
+              database.createObjectStore(STORE_META, { keyPath: 'key' });
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => {
+            useMemoryFallback = true;
+            resolve(null);
+          };
+        } catch (err) {
+          useMemoryFallback = true;
+          resolve(null);
+        }
+      });
+    }
+
+    function idbGetAll(storeName) {
+      return new Promise((resolve) => {
+        if (!db) return resolve([]);
+        try {
+          const tx = db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        } catch (e) {
+          resolve([]);
+        }
+      });
+    }
+
+    function idbPut(storeName, value) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(false);
+        try {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).put(value);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+
+    function idbDelete(storeName, key) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(false);
+        try {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function initDataStore() {
+      db = await openDatabase();
+      const dbLabel = document.getElementById('db-engine-label');
+
+      if (db && !useMemoryFallback) {
+        dbLabel.textContent = 'IndexedDB Active (Offline Persistent)';
+        let existing = await idbGetAll(STORE_STUDIES);
+        const existingIds = new Set(existing.map(s => s.id));
+
+        // Seed baseline studies without overwriting any user edits/notes
+        for (const base of BASELINE_STUDIES) {
+          if (!existingIds.has(base.id)) {
+            await idbPut(STORE_STUDIES, base);
+            existing.push(base);
+          }
+        }
+        state.studies = existing;
+
+        const metaList = await idbGetAll(STORE_META);
+        const metaMap = Object.fromEntries(metaList.map(m => [m.key, m.value]));
+        if (metaMap.apiUrl) state.apiUrl = metaMap.apiUrl;
+        if (metaMap.lastSync) state.lastSync = metaMap.lastSync;
+      } else {
+        dbLabel.textContent = 'Memory Fallback (Use Export to Save)';
+        state.studies = BASELINE_STUDIES.map(s => ({ ...s }));
+      }
+
+      document.getElementById('input-api-url').value = state.apiUrl;
+      updateSyncMetaLabel();
+      renderAll();
+    }
+
+    function updateSyncMetaLabel() {
+      const el = document.getElementById('last-sync-label');
+      if (!state.lastSync) {
+        el.textContent = 'Last API sync: Not synced yet';
+      } else {
+        const dt = new Date(state.lastSync);
+        el.textContent = 'Last API sync: ' + (isNaN(dt.getTime()) ? state.lastSync : dt.toLocaleString());
+      }
+    }
+
+    // --- Utilities ---
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeKey(str) {
+      return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function formatApaCitation(study) {
+      const volPart = study.volume ? `, ${study.volume}` : '';
+      const doiPart = study.doi ? ` https://doi.org/${study.doi.replace(/^https?:\/\/doi\.org\//i, '')}` : (study.url ? ` ${study.url}` : '');
+      return `${study.authors} (${study.year}). ${study.title}. ${study.journal}${volPart}.${doiPart}`;
+    }
+
+    function copyTextToClipboard(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Copy unavailable');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // --- RFC-4180 CSV Parser ---
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(field.trim());
+            field = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
+      return rows.slice(1).filter(r => r.some(c => c !== '')).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = r[idx] || ''; });
+        return obj;
+      });
+    }
+
+    function normalizeIncomingRecord(raw, defaultSource) {
+      if (!raw || typeof raw !== 'object') return null;
+      const title = String(raw.title || raw.articletitle || '').trim();
+      if (!title) return null;
+      const yearNum = parseInt(raw.year || raw.publicationyear || '2025', 10);
+      const doiClean = String(raw.doi || '').replace(/^https?:\/\/doi\.org\//i, '').trim();
+      return {
+        id: raw.id || (defaultSource + '-' + normalizeKey(doiClean || title).slice(0, 28) + '-' + (isNaN(yearNum) ? 2025 : yearNum)),
+        title,
+        authors: String(raw.authors || raw.author || 'Unknown Author').trim(),
+        year: isNaN(yearNum) ? 2025 : yearNum,
+        month: String(raw.month || raw.publicationdate || (isNaN(yearNum) ? '2025' : yearNum)),
+        journal: String(raw.journal || raw.source || 'Peer-Reviewed Journal').trim(),
+        volume: String(raw.volume || raw.volumepages || '').trim(),
+        publisher: String(raw.publisher || 'Academic Publisher').trim(),
+        indexing: String(raw.indexing || raw.indexingverification || 'Peer-Reviewed').trim(),
+        subfield: String(raw.subfield || raw.discipline || 'Criminology & Criminal Justice').trim(),
+        locale: String(raw.locale || raw.studylocale || 'Zamboanga Peninsula').trim(),
+        doi: doiClean,
+        url: String(raw.url || raw.articleurl || (doiClean ? 'https://doi.org/' + doiClean : '')).trim() || 'https://openalex.org/',
+        summary: String(raw.summary || raw.keyfindings || raw.abstract || 'Imported peer-reviewed criminological record.').trim(),
+        sourceType: raw.sourceType || defaultSource,
+        bookmarked: raw.bookmarked === true || String(raw.bookmarked || '').toLowerCase() === 'yes',
+        notes: String(raw.notes || raw.personalnotes || '').trim()
+      };
+    }
+
+    async function mergeStudiesIntoDB(records, sourceLabel) {
+      const existingById = new Set(state.studies.map(s => s.id));
+      const existingByDoi = new Set(state.studies.map(s => normalizeKey(s.doi)).filter(Boolean));
+      const existingByTitle = new Set(state.studies.map(s => normalizeKey(s.title)));
+
+      let added = 0;
+      for (const raw of records) {
+        const rec = normalizeIncomingRecord(raw, sourceLabel);
+        if (!rec) continue;
+        const doiKey = normalizeKey(rec.doi);
+        const titleKey = normalizeKey(rec.title);
+        if (existingById.has(rec.id) || (doiKey && existingByDoi.has(doiKey)) || existingByTitle.has(titleKey)) {
+          continue;
+        }
+        await idbPut(STORE_STUDIES, rec);
+        state.studies.unshift(rec);
+        existingById.add(rec.id);
+        if (doiKey) existingByDoi.add(doiKey);
+        existingByTitle.add(titleKey);
+        added++;
+      }
+      renderAll();
+      return added;
+    }
+
+    // --- OpenAlex Abstract Reconstructor ---
+    function reconstructOpenAlexAbstract(invertedIndex) {
+      if (!invertedIndex || typeof invertedIndex !== 'object') return '';
+      const words = [];
+      for (const [word, positions] of Object.entries(invertedIndex)) {
+        if (Array.isArray(positions)) {
+          positions.forEach(pos => { words[pos] = word; });
+        }
+      }
+      return words.filter(Boolean).join(' ').slice(0, 420);
+    }
+
+    function mapOpenAlexWork(work) {
+      const title = work.display_name || work.title;
+      if (!title) return null;
+      const source = work.primary_location && work.primary_location.source;
+      const journal = (source && source.display_name) || 'Peer-Reviewed Journal';
+      const publisher = (source && source.host_organization_name) || 'DOAJ-Indexed Publisher';
+      const authors = Array.isArray(work.authorships) && work.authorships.length
+        ? work.authorships.slice(0, 5).map(a => a.author && a.author.display_name).filter(Boolean).join(', ')
+        : 'Listed Authors';
+      const doi = String(work.doi || '').replace(/^https?:\/\/doi\.org\//i, '');
+      const url = (work.primary_location && work.primary_location.landing_page_url) || work.doi || work.id;
+      const abstractText = reconstructOpenAlexAbstract(work.abstract_inverted_index);
+      return {
+        id: 'sync-' + String(work.id || '').split('/').pop(),
+        title,
+        authors,
+        year: Number(work.publication_year) || 2025,
+        month: String(work.publication_date || work.publication_year || 2025),
+        journal,
+        volume: work.biblio && work.biblio.volume ? `Vol. ${work.biblio.volume}` : '',
+        publisher,
+        indexing: 'Peer-Reviewed · DOAJ / OpenAlex Verified Journal',
+        subfield: 'Criminology & Security (Synced)',
+        locale: 'Zamboanga Peninsula, Philippines',
+        doi,
+        url,
+        summary: abstractText || 'Peer-reviewed journal article pulled via OpenAlex API sync. Open the published article link for full findings.',
+        sourceType: 'synced',
+        bookmarked: false,
+        notes: ''
+      };
+    }
+
+    // --- Online API Sync ---
+    async function syncFromOnlineApi() {
+      if (state.syncing) return;
+      if (!navigator.onLine) {
+        showToast('You are offline. Connect to the internet to sync new records.');
+        return;
+      }
+      state.syncing = true;
+      const icon = document.getElementById('sync-icon');
+      const label = document.getElementById('sync-label');
+      icon.classList.add('animate-spin-fast');
+      label.textContent = 'Syncing...';
+
+      try {
+        const res = await fetch(state.apiUrl, { headers: { Accept: 'application/json, text/csv, text/plain' } });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const contentType = res.headers.get('content-type') || '';
+        const text = await res.text();
+
+        let incoming = [];
+        if (contentType.includes('csv') || (!text.trim().startsWith('{') && !text.trim().startsWith('['))) {
+          incoming = parseCSV(text);
+        } else {
+          const json = JSON.parse(text);
+          if (Array.isArray(json.results)) {
+            // OpenAlex response
+            incoming = json.results.map(mapOpenAlexWork).filter(Boolean);
+          } else if (Array.isArray(json.studies)) {
+            incoming = json.studies;
+          } else if (Array.isArray(json)) {
+            incoming = json;
+          }
+        }
+
+        const added = await mergeStudiesIntoDB(incoming, 'synced');
+        state.lastSync = new Date().toISOString();
+        await idbPut(STORE_META, { key: 'lastSync', value: state.lastSync });
+        updateSyncMetaLabel();
+        showToast(added > 0
+          ? `Synced ${added} new peer-reviewed ${added === 1 ? 'record' : 'records'} into IndexedDB`
+          : 'Repository is already up to date (0 new records)');
+      } catch (err) {
+        showToast('Sync failed: check your internet connection or API URL');
+      } finally {
+        state.syncing = false;
+        icon.classList.remove('animate-spin-fast');
+        label.textContent = 'Sync Online';
+      }
+    }
+
+    // --- Export / Import ---
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        database: DB_NAME,
+        studies: state.studies
+      };
+      downloadFile('zamboanga_criminology_repository.json', JSON.stringify(payload, null, 2), 'application/json');
+      showToast(`Exported ${state.studies.length} studies as JSON`);
+    }
+
+    function exportCsv() {
+      const headers = ['Year', 'Title', 'Authors', 'Journal', 'Volume', 'Publisher', 'Indexing', 'Subfield', 'Locale', 'DOI', 'URL', 'Summary', 'Bookmarked', 'Personal Notes'];
+      const esc = v => `"${String(v || '').replace(/"/g, '""')}"`;
+      const rows = state.studies.map(s => [
+        s.year, s.title, s.authors, s.journal, s.volume || '', s.publisher, s.indexing,
+        s.subfield, s.locale, s.doi || '', s.url, s.summary,
+        s.bookmarked ? 'Yes' : 'No', s.notes || ''
+      ].map(esc).join(','));
+      downloadFile('zamboanga_criminology_repository.csv', [headers.map(esc).join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+      showToast(`Exported ${state.studies.length} studies as CSV`);
+    }
+
+    // --- Rendering ---
+    function populateFilterOptions() {
+      const years = [...new Set(state.studies.map(s => Number(s.year)))].filter(Boolean).sort((a, b) => b - a);
+      const subfields = [...new Set(state.studies.map(s => s.subfield))].filter(Boolean).sort();
+
+      const yearSelect = document.getElementById('select-year');
+      const prevYear = state.year;
+      yearSelect.innerHTML = '<option value="all">All Years</option>' +
+        years.map(y => `<option value="${y}">${y}</option>`).join('');
+      yearSelect.value = years.map(String).includes(prevYear) ? prevYear : 'all';
+
+      const subSelect = document.getElementById('select-subfield');
+      const prevSub = state.subfield;
+      subSelect.innerHTML = '<option value="all">All Subfields</option>' +
+        subfields.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+      subSelect.value = subfields.includes(prevSub) ? prevSub : 'all';
+    }
+
+    function getFilteredStudies() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.studies.filter(s => {
+        if (state.year !== 'all' && String(s.year) !== String(state.year)) return false;
+        if (state.subfield !== 'all' && s.subfield !== state.subfield) return false;
+        if (state.bookmarkedOnly && !s.bookmarked) return false;
+        if (q) {
+          const hay = [s.title, s.authors, s.journal, s.publisher, s.indexing, s.subfield, s.locale, s.doi, s.summary, s.notes || '']
+            .join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === 'newest') list.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+      else if (state.sort === 'oldest') list.sort((a, b) => a.year - b.year || a.title.localeCompare(b.title));
+      else list.sort((a, b) => a.title.localeCompare(b.title));
+      return list;
+    }
+
+    function renderKPIs(filtered) {
+      const total = state.studies.length;
+      const addedCount = state.studies.filter(s => s.sourceType !== 'baseline').length;
+      const bookmarkedCount = state.studies.filter(s => s.bookmarked).length;
+      const notesCount = state.studies.filter(s => s.notes && s.notes.trim()).length;
+
+      document.getElementById('kpi-total').textContent = String(total);
+      document.getElementById('kpi-filtered-note').textContent =
+        filtered.length === total ? 'Showing all records' : `Showing ${filtered.length} filtered`;
+      document.getElementById('kpi-added').textContent = String(addedCount);
+      document.getElementById('kpi-bookmarked').textContent = String(bookmarkedCount);
+      document.getElementById('kpi-notes-count').textContent = `${notesCount} with personal notes`;
+      document.getElementById('results-count').textContent =
+        `Showing ${filtered.length} of ${total} peer-reviewed ${total === 1 ? 'study' : 'studies'}`;
+    }
+
+    function renderCharts() {
+      const yearLabels = ['2022', '2023', '2024', '2025', '2026'];
+      const yearCounts = yearLabels.map(y => state.studies.filter(s => String(s.year) === y).length);
+
+      const subMap = {};
+      state.studies.forEach(s => { subMap[s.subfield] = (subMap[s.subfield] || 0) + 1; });
+      const subLabels = Object.keys(subMap);
+      const subCounts = subLabels.map(k => subMap[k]);
+
+      if (yearChart) yearChart.destroy();
+      if (subfieldChart) subfieldChart.destroy();
+
+      if (typeof Chart === 'undefined') return;
+
+      const ctxY = document.getElementById('chart-years').getContext('2d');
+      yearChart = new Chart(ctxY, {
+        type: 'bar',
+        data: {
+          labels: yearLabels,
+          datasets: [{
+            label: 'Peer-Reviewed Articles',
+            data: yearCounts,
+            backgroundColor: '#4f46e5',
+            borderRadius: 6,
+            maxBarThickness: 42
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 }, grid: { color: '#f1f5f9' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      const ctxS = document.getElementById('chart-subfields').getContext('2d');
+      subfieldChart = new Chart(ctxS, {
+        type: 'bar',
+        data: {
+          labels: subLabels,
+          datasets: [{
+            label: 'Studies',
+            data: subCounts,
+            backgroundColor: ['#4338ca', '#0d9488', '#e11d48', '#d97706', '#0284c7', '#7c3aed', '#16a34a'],
+            borderRadius: 6,
+            maxBarThickness: 28
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { beginAtZero: true, ticks: { stepSize: 1, precision: 0 }, grid: { color: '#f1f5f9' } },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function sourceBadgeHtml(sourceType) {
+      if (sourceType === 'synced') return '<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-50 text-sky-700 border border-sky-200">API Synced</span>';
+      if (sourceType === 'imported') return '<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">Imported</span>';
+      if (sourceType === 'user') return '<span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-purple-50 text-purple-700 border border-purple-200">User Added</span>';
+      return '';
+    }
+
+    function renderGrid(filtered) {
+      const grid = document.getElementById('studies-grid');
+      const empty = document.getElementById('empty-state');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(study => {
+        const hasNote = !!(study.notes && study.notes.trim());
+        return `
+          <article class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900 text-white">${escapeHtml(study.year)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">${escapeHtml(study.subfield)}</span>
+                  ${sourceBadgeHtml(study.sourceType)}
+                </div>
+                <button type="button" data-action="bookmark" data-id="${escapeHtml(study.id)}" aria-label="Toggle bookmark"
+                  class="p-1.5 rounded-lg transition shrink-0 ${study.bookmarked ? 'text-amber-500 bg-amber-50' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-100'}">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${study.bookmarked ? 'fill-current' : ''}"></i>
+                </button>
+              </div>
+
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                <button type="button" data-action="detail" data-id="${escapeHtml(study.id)}" class="text-left hover:text-indigo-700 transition">
+                  ${escapeHtml(study.title)}
+                </button>
+              </h3>
+
+              <p class="text-xs text-slate-600 font-medium">${escapeHtml(study.authors)}</p>
+
+              <div class="text-xs text-slate-500 space-y-1">
+                <p class="flex items-center gap-1.5">
+                  <i data-lucide="book-marked" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                  <span class="truncate"><strong class="text-slate-700">${escapeHtml(study.journal)}</strong> · ${escapeHtml(study.publisher)}</span>
+                </p>
+                <p class="flex items-center gap-1.5">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                  <span class="truncate">${escapeHtml(study.locale)}</span>
+                </p>
+              </div>
+
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${escapeHtml(study.summary)}</p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="inline-flex items-center gap-1 text-indigo-700 font-medium truncate">
+                  <i data-lucide="badge-check" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="truncate">${escapeHtml(study.indexing)}</span>
+                </span>
+                ${hasNote ? '<span class="text-amber-600 font-medium shrink-0">Has Notes</span>' : ''}
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" data-action="detail" data-id="${escapeHtml(study.id)}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
+                  Details &amp; Cite
+                </button>
+                <a href="${escapeHtml(study.url)}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-700 hover:bg-indigo-50 transition">
+                  <span>Source</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderAll() {
+      populateFilterOptions();
+      const filtered = getFilteredStudies();
+      renderKPIs(filtered);
+      renderGrid(filtered);
+      if (state.chartsVisible) renderCharts();
+
+      const bmBtn = document.getElementById('btn-filter-bookmarked');
+      if (state.bookmarkedOnly) {
+        bmBtn.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-800');
+        bmBtn.classList.remove('bg-white', 'border-slate-200', 'text-slate-700');
+      } else {
+        bmBtn.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-800');
+        bmBtn.classList.add('bg-white', 'border-slate-200', 'text-slate-700');
+      }
+    }
+
+    function openDetailModal(id) {
+      const study = state.studies.find(s => s.id === id);
+      if (!study) return;
+      state.activeStudyId = id;
+
+      document.getElementById('detail-badges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900 text-white">${escapeHtml(study.month || study.year)}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">${escapeHtml(study.subfield)}</span>
+      `;
+      document.getElementById('detail-title').textContent = study.title;
+      document.getElementById('detail-authors').textContent = study.authors;
+      document.getElementById('detail-journal').textContent = study.volume ? `${study.journal} (${study.volume})` : study.journal;
+      document.getElementById('detail-indexing').textContent = `${study.publisher} · ${study.indexing}`;
+      document.getElementById('detail-locale').textContent = study.locale;
+      document.getElementById('detail-summary').textContent = study.summary;
+      document.getElementById('detail-citation').textContent = formatApaCitation(study);
+      document.getElementById('detail-notes').value = study.notes || '';
+      document.getElementById('detail-url').href = study.url;
+      document.getElementById('detail-bookmark-label').textContent = study.bookmarked ? 'Bookmarked' : 'Bookmark';
+      document.getElementById('detail-delete-btn').classList.toggle('hidden', study.sourceType === 'baseline');
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.activeStudyId = null;
+    }
+
+    async function toggleBookmark(id) {
+      const study = state.studies.find(s => s.id === id);
+      if (!study) return;
+      study.bookmarked = !study.bookmarked;
+      await idbPut(STORE_STUDIES, study);
+      renderAll();
+      if (state.activeStudyId === id) {
+        document.getElementById('detail-bookmark-label').textContent = study.bookmarked ? 'Bookmarked' : 'Bookmark';
+      }
+      showToast(study.bookmarked ? 'Bookmarked in IndexedDB' : 'Removed from bookmarks');
+    }
+
+    function updateConnectionBadge() {
+      const badge = document.getElementById('badge-connection');
+      if (navigator.onLine) {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Online</span>';
+      } else {
+        badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30 shrink-0';
+        badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Offline Mode</span>';
+      }
+    }
+
+    // --- Event Listeners ---
+    window.addEventListener('online', () => { updateConnectionBadge(); showToast('Back online — ready to sync'); });
+    window.addEventListener('offline', () => { updateConnectionBadge(); showToast('Offline mode active — IndexedDB available'); });
+
+    const isAppleTouchDevice = () =>
+      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    const isStandaloneInstalled = () =>
+      window.navigator.standalone === true ||
+      window.matchMedia('(display-mode: standalone)').matches;
+
+    function openInstallGuideModal() {
+      const m = document.getElementById('modal-install-guide');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeInstallGuideModal() {
+      const m = document.getElementById('modal-install-guide');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function initInstallButton() {
+      const btn = document.getElementById('btn-install-pwa');
+      const label = document.getElementById('btn-install-label');
+      if (isStandaloneInstalled()) {
+        btn.classList.add('hidden');
+      } else if (isAppleTouchDevice()) {
+        label.textContent = 'Install on iPad';
+        btn.classList.remove('hidden');
+      } else {
+        label.textContent = 'Install App';
+        btn.classList.remove('hidden');
+      }
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(() => {});
+      }
+    }
+
+    initInstallButton();
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('btn-install-pwa');
+      const label = document.getElementById('btn-install-label');
+      label.textContent = 'Install App';
+      btn.classList.remove('hidden');
+    });
+
+    document.getElementById('btn-install-pwa').addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') showToast('App installed to your device');
+        deferredInstallPrompt = null;
+        document.getElementById('btn-install-pwa').classList.add('hidden');
+      } else {
+        openInstallGuideModal();
+      }
+    });
+
+    document.getElementById('btn-close-install-modal').addEventListener('click', closeInstallGuideModal);
+    document.getElementById('btn-done-install-modal').addEventListener('click', closeInstallGuideModal);
+    document.getElementById('modal-install-guide').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-install-guide') closeInstallGuideModal();
+    });
+
+    document.getElementById('btn-sync-api').addEventListener('click', syncFromOnlineApi);
+
+    document.getElementById('btn-toggle-sync-config').addEventListener('click', () => {
+      document.getElementById('sync-config-panel').classList.toggle('hidden');
+    });
+    document.getElementById('btn-save-api').addEventListener('click', async () => {
+      const val = document.getElementById('input-api-url').value.trim();
+      if (!val) return;
+      state.apiUrl = val;
+      await idbPut(STORE_META, { key: 'apiUrl', value: val });
+      showToast('Sync API endpoint saved to IndexedDB');
+    });
+    document.getElementById('btn-reset-api').addEventListener('click', async () => {
+      state.apiUrl = DEFAULT_SYNC_API;
+      document.getElementById('input-api-url').value = DEFAULT_SYNC_API;
+      await idbPut(STORE_META, { key: 'apiUrl', value: DEFAULT_SYNC_API });
+      showToast('Reset to default OpenAlex Peer-Reviewed API');
+    });
+
+    document.getElementById('input-import-file').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const text = String(reader.result || '');
+          let rows = [];
+          if (file.name.toLowerCase().endsWith('.csv') || (!text.trim().startsWith('{') && !text.trim().startsWith('['))) {
+            rows = parseCSV(text);
+          } else {
+            const parsed = JSON.parse(text);
+            rows = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.studies) ? parsed.studies : (Array.isArray(parsed.customStudies) ? parsed.customStudies : []));
+          }
+          const added = await mergeStudiesIntoDB(rows, 'imported');
+          showToast(added > 0
+            ? `Imported ${added} new ${added === 1 ? 'record' : 'records'} into IndexedDB`
+            : 'No new unique records found in file');
+        } catch (err) {
+          showToast('Could not parse file — check JSON or CSV format');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', exportJson);
+    document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+
+    document.getElementById('input-search').addEventListener('input', e => { state.search = e.target.value; renderAll(); });
+    document.getElementById('select-year').addEventListener('change', e => { state.year = e.target.value; renderAll(); });
+    document.getElementById('select-subfield').addEventListener('change', e => { state.subfield = e.target.value; renderAll(); });
+    document.getElementById('select-sort').addEventListener('change', e => { state.sort = e.target.value; renderAll(); });
+    document.getElementById('btn-filter-bookmarked').addEventListener('click', () => { state.bookmarkedOnly = !state.bookmarkedOnly; renderAll(); });
+    document.getElementById('btn-reset-filters').addEventListener('click', () => {
+      state.search = '';
+      state.year = 'all';
+      state.subfield = 'all';
+      state.sort = 'newest';
+      state.bookmarkedOnly = false;
+      document.getElementById('input-search').value = '';
+      document.getElementById('select-sort').value = 'newest';
+      renderAll();
+    });
+
+    document.getElementById('btn-toggle-charts').addEventListener('click', () => {
+      state.chartsVisible = !state.chartsVisible;
+      const container = document.getElementById('charts-container');
+      const btn = document.getElementById('btn-toggle-charts');
+      container.classList.toggle('hidden', !state.chartsVisible);
+      btn.textContent = state.chartsVisible ? 'Hide Charts' : 'Show Charts';
+      if (state.chartsVisible) renderCharts();
+    });
+
+    document.getElementById('studies-grid').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-action');
+      const id = btn.getAttribute('data-id');
+      if (action === 'bookmark') toggleBookmark(id);
+      if (action === 'detail') openDetailModal(id);
+    });
+
+    document.getElementById('btn-close-detail').addEventListener('click', closeDetailModal);
+    document.getElementById('detail-modal').addEventListener('click', e => { if (e.target.id === 'detail-modal') closeDetailModal(); });
+    document.getElementById('btn-copy-citation').addEventListener('click', () => {
+      copyTextToClipboard(document.getElementById('detail-citation').textContent, 'APA citation copied');
+    });
+    document.getElementById('detail-bookmark-btn').addEventListener('click', () => {
+      if (state.activeStudyId) toggleBookmark(state.activeStudyId);
+    });
+    document.getElementById('detail-notes').addEventListener('input', async e => {
+      const study = state.studies.find(s => s.id === state.activeStudyId);
+      if (!study) return;
+      study.notes = e.target.value;
+      await idbPut(STORE_STUDIES, study);
+      renderKPIs(getFilteredStudies());
+      renderGrid(getFilteredStudies());
+    });
+    document.getElementById('detail-delete-btn').addEventListener('click', async () => {
+      if (!state.activeStudyId) return;
+      await idbDelete(STORE_STUDIES, state.activeStudyId);
+      state.studies = state.studies.filter(s => s.id !== state.activeStudyId);
+      closeDetailModal();
+      renderAll();
+      showToast('Removed entry from IndexedDB');
+    });
+
+    const addModal = document.getElementById('add-modal');
+    function closeAddModal() { addModal.classList.add('hidden'); addModal.classList.remove('flex'); }
+    document.getElementById('btn-open-add').addEventListener('click', () => { addModal.classList.remove('hidden'); addModal.classList.add('flex'); });
+    document.getElementById('btn-close-add').addEventListener('click', closeAddModal);
+    document.getElementById('btn-cancel-add').addEventListener('click', closeAddModal);
+    addModal.addEventListener('click', e => { if (e.target.id === 'add-modal') closeAddModal(); });
+
+    document.getElementById('form-add-study').addEventListener('submit', async e => {
+      e.preventDefault();
+      const newStudy = {
+        id: 'user-' + Date.now(),
+        title: document.getElementById('f-title').value.trim(),
+        authors: document.getElementById('f-authors').value.trim(),
+        year: Number(document.getElementById('f-year').value),
+        month: String(document.getElementById('f-year').value),
+        journal: document.getElementById('f-journal').value.trim(),
+        volume: '',
+        publisher: document.getElementById('f-publisher').value.trim(),
+        indexing: 'Peer-Reviewed · ' + document.getElementById('f-indexing').value.trim(),
+        subfield: document.getElementById('f-subfield').value,
+        locale: document.getElementById('f-locale').value.trim(),
+        doi: document.getElementById('f-doi').value.trim(),
+        url: document.getElementById('f-url').value.trim(),
+        summary: document.getElementById('f-summary').value.trim(),
+        sourceType: 'user',
+        bookmarked: false,
+        notes: ''
+      };
+      await idbPut(STORE_STUDIES, newStudy);
+      state.studies.unshift(newStudy);
+      e.target.reset();
+      document.getElementById('f-year').value = '2026';
+      closeAddModal();
+      renderAll();
+      showToast('Study saved to IndexedDB');
+    });
+
+    // --- Service Worker Registration ---
+    function registerServiceWorker() {
+      const swLabel = document.getElementById('sw-status-label');
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => { swLabel.textContent = 'Service Worker: Active (Offline Ready)'; })
+          .catch(() => { swLabel.textContent = 'Service Worker: Ready on HTTPS host'; });
+      } else {
+        swLabel.textContent = 'Service Worker: Activates on HTTPS deploy';
+      }
+    }
+
+    // Boot
+    updateConnectionBadge();
+    registerServiceWorker();
+    initDataStore();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
