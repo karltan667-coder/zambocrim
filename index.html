@@ -63,9 +63,10 @@
           <span id="btn-install-label">Install on iPad</span>
         </button>
         <button id="btn-sync-api" type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/40 hover:bg-sky-500/30 transition">
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 hover:bg-sky-400 transition shadow-sm"
+          title="Search OpenAlex and Crossref across the web for new peer-reviewed Zamboanga Peninsula criminological studies (2022–present)">
           <i id="sync-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-          <span id="sync-label">Sync Online</span>
+          <span id="sync-label">Update &amp; Search Web</span>
         </button>
         <button id="btn-open-add" type="button"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-500 text-white hover:bg-indigo-400 transition shadow-sm">
@@ -135,13 +136,21 @@
         </a>
       </div>
 
+      <div id="web-update-banner" class="hidden bg-sky-50 border border-sky-200 rounded-xl px-3.5 py-2.5 text-xs text-sky-900 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <i data-lucide="globe" class="w-4 h-4 text-sky-600 shrink-0"></i>
+          <span id="web-update-summary">Ready to search OpenAlex &amp; Crossref for new peer-reviewed studies.</span>
+        </div>
+        <button id="btn-dismiss-update-banner" type="button" class="text-sky-700 hover:text-sky-950 font-semibold">Dismiss</button>
+      </div>
+
       <div id="sync-config-panel" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5 text-xs">
         <div class="flex items-center justify-between">
-          <p class="font-semibold text-slate-800">Online Sync API Endpoint</p>
-          <button id="btn-reset-api" type="button" class="text-indigo-700 hover:underline font-medium">Use Default OpenAlex Peer-Reviewed API</button>
+          <p class="font-semibold text-slate-800">Web Update &amp; Sync Source</p>
+          <button id="btn-reset-api" type="button" class="text-indigo-700 hover:underline font-medium">Use Default Multi-Index Web Search</button>
         </div>
         <p class="text-slate-500">
-          By default, Sync pulls newly published peer-reviewed journal articles (2022–2026) mentioning Zamboanga crime/policing/corrections/trafficking from the public OpenAlex API (filtering out preprints and non-journal sources). You can also paste any CORS-enabled JSON or CSV feed URL below.
+          By default, <strong>Update &amp; Search Web</strong> queries both <strong>OpenAlex</strong> and <strong>Crossref</strong> for peer-reviewed journal articles (2022–present) on Zamboanga Peninsula criminology, policing, jails, trafficking, and conflict—automatically filtering out preprints and predatory journals. You can also paste a custom JSON or CSV feed URL below.
         </p>
         <div class="flex flex-col sm:flex-row gap-2">
           <input id="input-api-url" type="url"
@@ -497,8 +506,7 @@
     const STORE_STUDIES = 'studies';
     const STORE_META = 'meta';
 
-    const DEFAULT_SYNC_API =
-      'https://api.openalex.org/works?search=%22Zamboanga%22+(crime+OR+policing+OR+prison+OR+jail+OR+trafficking+OR+criminology+OR+violence)&filter=publication_year:2022-2026,type:article,primary_location.source.type:journal,primary_location.source.is_in_doaj:true&per-page=15&sort=publication_year:desc';
+    const DEFAULT_SYNC_API = 'AUTO_MULTI_INDEX_WEB_SEARCH';
 
     const BASELINE_STUDIES = [
       {
@@ -958,37 +966,169 @@
       };
     }
 
-    // --- Online API Sync ---
+    // --- Peer-Reviewed & Non-Predatory Quality Filters for Live Web Updates ---
+    const PREDATORY_OR_PREPRINT_PATTERNS = [
+      /\bssrn\b/i, /researchgate/i, /\barxiv\b/i, /\bzenodo\b/i, /\bosf\b/i, /preprint/i,
+      /figshare/i, /socarxiv/i, /thesis/i, /dissertation/i,
+      /\bijriss\b/i, /\bijrsi\b/i, /\bijmra\b/i, /\bijmrp\b/i, /\bsjahss\b/i,
+      /sprin\s*publisher/i, /horizon\s*research/i, /innspub/i, /\bijsr\b/i, /\bijcrt\b/i,
+      /\bijariit\b/i, /\bijera\b/i, /\bijert\b/i, /\bomics\b/i, /\bscirp\b/i,
+      /scientific\s*research\s*publishing/i, /david\s*publishing/i, /global\s*journals/i,
+      /scholars\s*middle\s*east/i, /international\s*journal\s*of\s*research\s*and\s*innovation/i,
+      /international\s*journal\s*of\s*multidisciplinary\s*research/i
+    ];
+
+    const REPUTABLE_PUBLISHER_PATTERNS = [
+      /elsevier/i, /taylor\s*&\s*francis/i, /routledge/i, /emerald/i, /springer/i, /nature/i,
+      /sage\b/i, /wiley/i, /oxford\s*university\s*press/i, /cambridge\s*university\s*press/i,
+      /frontiers/i, /plos\b/i, /gaatw/i, /anti-trafficking\s*review/i, /university\s*press/i,
+      /brill/i, /de\s*gruyter/i, /palgrave/i, /american\s*psychological/i, /ateneo/i, /up\s*press/i
+    ];
+
+    const ZAMPEN_LOCALE_REGEX = /(zamboanga|dipolog|dapitan|pagadian|ipil|sindangan|region\s*ix|zampen)/i;
+    const CRIM_TOPIC_REGEX = /(criminolog|crime|criminal|polic|jail|prison|inmate|detain|carceral|pdl|bjmp|traffick|violence|conflict|peacebuild|homicide|robbery|drug|narcotic|juvenile|delinquen|forensic|justice|offend|victim|abuse|insurgen|terrorism|extremis|kidnap|smuggl|maritime\s*security|cybercrime)/i;
+
+    function isPredatoryOrPreprint(journal, publisher, url) {
+      const hay = `${journal || ''} ${publisher || ''} ${url || ''}`;
+      return PREDATORY_OR_PREPRINT_PATTERNS.some(rx => rx.test(hay));
+    }
+
+    function isTrustedPeerReviewedSource(journal, publisher, isDoaj) {
+      if (isDoaj) return true;
+      const hay = `${journal || ''} ${publisher || ''}`;
+      return REPUTABLE_PUBLISHER_PATTERNS.some(rx => rx.test(hay));
+    }
+
+    function isRelevantZamboangaCriminology(title, summary) {
+      const text = `${title || ''} ${summary || ''}`;
+      return ZAMPEN_LOCALE_REGEX.test(text) && CRIM_TOPIC_REGEX.test(text);
+    }
+
+    function mapCrossrefWork(item) {
+      const title = Array.isArray(item.title) ? item.title[0] : item.title;
+      if (!title) return null;
+      const journal = Array.isArray(item['container-title']) ? item['container-title'][0] : (item['container-title'] || '');
+      const publisher = item.publisher || '';
+      const doi = String(item.DOI || '').trim();
+      const url = item.URL || (doi ? 'https://doi.org/' + doi : '');
+      const yearParts = (item.published && item.published['date-parts'] && item.published['date-parts'][0])
+        || (item.issued && item.issued['date-parts'] && item.issued['date-parts'][0])
+        || [];
+      const year = Number(yearParts[0]) || new Date().getFullYear();
+      if (year < 2022) return null;
+      const rawAbstract = String(item.abstract || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420);
+      if (isPredatoryOrPreprint(journal, publisher, url)) return null;
+      if (!isTrustedPeerReviewedSource(journal, publisher, false)) return null;
+      if (!isRelevantZamboangaCriminology(title, rawAbstract)) return null;
+
+      const authors = Array.isArray(item.author) && item.author.length
+        ? item.author.slice(0, 5).map(a => [a.given, a.family].filter(Boolean).join(' ')).filter(Boolean).join(', ')
+        : 'Listed Authors';
+      return {
+        id: 'xref-' + (doi ? doi.replace(/[^a-z0-9]/gi, '').slice(-14) : Math.random().toString(36).slice(2, 10)),
+        title: String(title).trim(),
+        authors,
+        year,
+        month: yearParts.length >= 2 ? `${year}-${String(yearParts[1]).padStart(2, '0')}` : String(year),
+        journal: journal || 'Peer-Reviewed Journal',
+        volume: item.volume ? `Vol. ${item.volume}` : '',
+        publisher: publisher || 'Verified Academic Publisher',
+        indexing: 'Peer-Reviewed · Crossref Verified Publisher',
+        subfield: 'Criminology & Criminal Justice (Web Update)',
+        locale: 'Zamboanga Peninsula, Philippines',
+        doi,
+        url,
+        summary: rawAbstract || 'Peer-reviewed journal article discovered via live Crossref web search. Open the published article link for full findings.',
+        sourceType: 'synced',
+        bookmarked: false,
+        notes: ''
+      };
+    }
+
+    function filterOpenAlexWork(work) {
+      const mapped = mapOpenAlexWork(work);
+      if (!mapped) return null;
+      const source = work.primary_location && work.primary_location.source;
+      const isDoaj = Boolean(source && source.is_in_doaj);
+      if (mapped.year < 2022) return null;
+      if (isPredatoryOrPreprint(mapped.journal, mapped.publisher, mapped.url)) return null;
+      if (!isTrustedPeerReviewedSource(mapped.journal, mapped.publisher, isDoaj)) return null;
+      if (!isRelevantZamboangaCriminology(mapped.title, mapped.summary)) return null;
+      return mapped;
+    }
+
+    // --- Live Web Update & Online API Sync ---
     async function syncFromOnlineApi() {
       if (state.syncing) return;
       if (!navigator.onLine) {
-        showToast('You are offline. Connect to the internet to sync new records.');
+        showToast('You are offline. Connect to the internet to search the web for updates.');
         return;
       }
       state.syncing = true;
       const icon = document.getElementById('sync-icon');
       const label = document.getElementById('sync-label');
+      const banner = document.getElementById('web-update-banner');
+      const bannerText = document.getElementById('web-update-summary');
       icon.classList.add('animate-spin-fast');
-      label.textContent = 'Syncing...';
+      label.textContent = 'Searching Web...';
 
       try {
-        const res = await fetch(state.apiUrl, { headers: { Accept: 'application/json, text/csv, text/plain' } });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const contentType = res.headers.get('content-type') || '';
-        const text = await res.text();
-
         let incoming = [];
-        if (contentType.includes('csv') || (!text.trim().startsWith('{') && !text.trim().startsWith('['))) {
-          incoming = parseCSV(text);
+        let rawExamined = 0;
+        let sourcesChecked = 0;
+        const currentYear = Math.max(2026, new Date().getFullYear());
+
+        const useDefaultMultiSearch =
+          !state.apiUrl ||
+          state.apiUrl === DEFAULT_SYNC_API ||
+          state.apiUrl.includes('api.openalex.org/works?search=%22Zamboanga%22');
+
+        if (useDefaultMultiSearch) {
+          const urls = [
+            `https://api.openalex.org/works?search=%22Zamboanga%22+(crime+OR+policing+OR+prison+OR+jail+OR+trafficking+OR+criminology+OR+violence+OR+conflict)&filter=publication_year:2022-${currentYear},type:article,primary_location.source.type:journal,primary_location.source.is_in_doaj:true&per-page=25&sort=publication_year:desc`,
+            `https://api.openalex.org/works?search=(%22Zamboanga+Peninsula%22+OR+%22Zamboanga+City%22+OR+%22Dipolog%22+OR+%22Pagadian%22)+(criminology+OR+policing+OR+jail+OR+prison+OR+crime+OR+trafficking+OR+peacebuilding)&filter=publication_year:2022-${currentYear},type:article,primary_location.source.type:journal&per-page=25&sort=publication_year:desc`,
+            `https://api.crossref.org/works?query=Zamboanga+Peninsula+criminology+crime+policing+jail+trafficking&filter=from-pub-date:2022-01-01,type:journal-article&rows=20&sort=published&order=desc`
+          ];
+
+          const settled = await Promise.allSettled(
+            urls.map(u => fetch(u, { headers: { Accept: 'application/json' } }).then(r => {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.json();
+            }))
+          );
+
+          settled.forEach((result, idx) => {
+            if (result.status !== 'fulfilled' || !result.value) return;
+            sourcesChecked++;
+            const data = result.value;
+            if (idx < 2 && Array.isArray(data.results)) {
+              rawExamined += data.results.length;
+              incoming.push(...data.results.map(filterOpenAlexWork).filter(Boolean));
+            } else if (idx === 2 && data.message && Array.isArray(data.message.items)) {
+              rawExamined += data.message.items.length;
+              incoming.push(...data.message.items.map(mapCrossrefWork).filter(Boolean));
+            }
+          });
+
+          if (sourcesChecked === 0) throw new Error('All web indexes unreachable');
         } else {
-          const json = JSON.parse(text);
-          if (Array.isArray(json.results)) {
-            // OpenAlex response
-            incoming = json.results.map(mapOpenAlexWork).filter(Boolean);
-          } else if (Array.isArray(json.studies)) {
-            incoming = json.studies;
-          } else if (Array.isArray(json)) {
-            incoming = json;
+          const res = await fetch(state.apiUrl, { headers: { Accept: 'application/json, text/csv, text/plain' } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          sourcesChecked = 1;
+          const contentType = res.headers.get('content-type') || '';
+          const text = await res.text();
+          if (contentType.includes('csv') || (!text.trim().startsWith('{') && !text.trim().startsWith('['))) {
+            incoming = parseCSV(text);
+          } else {
+            const json = JSON.parse(text);
+            if (Array.isArray(json.results)) {
+              rawExamined = json.results.length;
+              incoming = json.results.map(filterOpenAlexWork).filter(Boolean);
+            } else if (Array.isArray(json.studies)) {
+              incoming = json.studies;
+            } else if (Array.isArray(json)) {
+              incoming = json;
+            }
           }
         }
 
@@ -996,15 +1136,25 @@
         state.lastSync = new Date().toISOString();
         await idbPut(STORE_META, { key: 'lastSync', value: state.lastSync });
         updateSyncMetaLabel();
+
+        const filteredOut = Math.max(0, rawExamined - incoming.length);
+        const summaryMsg = useDefaultMultiSearch
+          ? `Web search complete (2022–${currentYear}): checked ${sourcesChecked} academic indexes (OpenAlex & Crossref), screened ${rawExamined} candidates, filtered out ${filteredOut} predatory/preprint/off-topic hits, and saved ${added} new peer-reviewed ${added === 1 ? 'study' : 'studies'} to IndexedDB.`
+          : `Custom feed sync complete: saved ${added} new ${added === 1 ? 'record' : 'records'} to IndexedDB.`;
+
+        bannerText.textContent = summaryMsg;
+        banner.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+
         showToast(added > 0
-          ? `Synced ${added} new peer-reviewed ${added === 1 ? 'record' : 'records'} into IndexedDB`
-          : 'Repository is already up to date (0 new records)');
+          ? `Added ${added} new peer-reviewed ${added === 1 ? 'study' : 'studies'} from the web`
+          : 'Web search complete — repository is already up to date (0 new studies)');
       } catch (err) {
-        showToast('Sync failed: check your internet connection or API URL');
+        showToast('Web update failed: check your internet connection or API URL');
       } finally {
         state.syncing = false;
         icon.classList.remove('animate-spin-fast');
-        label.textContent = 'Sync Online';
+        label.textContent = 'Update & Search Web';
       }
     }
 
@@ -1402,11 +1552,14 @@
       await idbPut(STORE_META, { key: 'apiUrl', value: val });
       showToast('Sync API endpoint saved to IndexedDB');
     });
+    document.getElementById('btn-dismiss-update-banner').addEventListener('click', () => {
+      document.getElementById('web-update-banner').classList.add('hidden');
+    });
     document.getElementById('btn-reset-api').addEventListener('click', async () => {
       state.apiUrl = DEFAULT_SYNC_API;
       document.getElementById('input-api-url').value = DEFAULT_SYNC_API;
       await idbPut(STORE_META, { key: 'apiUrl', value: DEFAULT_SYNC_API });
-      showToast('Reset to default OpenAlex Peer-Reviewed API');
+      showToast('Reset to default Multi-Index Web Search (OpenAlex + Crossref)');
     });
 
     document.getElementById('input-import-file').addEventListener('change', e => {

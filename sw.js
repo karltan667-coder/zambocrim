@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zampen-crim-repo-pwa-v2';
+const CACHE_NAME = 'zampen-crim-repo-pwa-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -33,7 +33,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
 
   // Network-first for live academic API calls
-  if (url.hostname.includes('openalex.org') || url.pathname.includes('/api/')) {
+  if (url.hostname.includes('openalex.org') || url.hostname.includes('crossref.org') || url.pathname.includes('/api/')) {
     event.respondWith(
       fetch(req).catch(() => new Response(JSON.stringify({ offline: true, results: [] }), {
         headers: { 'Content-Type': 'application/json' }
