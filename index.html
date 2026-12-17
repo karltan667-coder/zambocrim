@@ -259,8 +259,39 @@
       </div>
     </section>
 
-    <!-- Research Cards Grid -->
-    <section id="studies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+    <!-- Section 1: Verified Non-Predatory Peer-Reviewed Journals -->
+    <section id="section-non-predatory" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50/80 border border-emerald-200 rounded-2xl px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-emerald-950">Non-Predatory Peer-Reviewed Journals</h2>
+            <p class="text-xs text-emerald-800">Verified in Scopus, Web of Science, and/or DOAJ with established academic publishers</p>
+          </div>
+        </div>
+        <span id="count-non-predatory" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shrink-0">0 studies</span>
+      </div>
+      <div id="studies-grid-non-predatory" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Section 2: Peer-Reviewed Studies in Predatory / Questionable Journals -->
+    <section id="section-predatory" class="space-y-4 pt-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-amber-950">Predatory / Questionable Journals (Peer-Reviewed)</h2>
+            <p class="text-xs text-amber-900/90">Listed separately after non-predatory journals — these journals advertise peer review but are not indexed in Scopus, Web of Science, or DOAJ and show rapid-acceptance/predatory indicators. Verify methodology before academic citation.</p>
+          </div>
+        </div>
+        <span id="count-predatory" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white shrink-0">0 studies</span>
+      </div>
+      <div id="studies-grid-predatory" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
 
     <!-- Empty State -->
     <section id="empty-state" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center">
@@ -391,6 +422,13 @@
           <div>
             <label for="f-indexing" class="block text-xs font-semibold text-slate-700 mb-1">Indexing Verification *</label>
             <input id="f-indexing" type="text" required placeholder="e.g., Scopus, Web of Science, DOAJ" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-journal-tier" class="block text-xs font-semibold text-slate-700 mb-1">Journal Classification *</label>
+            <select id="f-journal-tier" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="non-predatory">Non-Predatory Journal (Verified Peer-Reviewed)</option>
+              <option value="predatory">Predatory / Questionable Journal (Peer-Reviewed)</option>
+            </select>
           </div>
           <div>
             <label for="f-subfield" class="block text-xs font-semibold text-slate-700 mb-1">Criminological Subfield *</label>
@@ -620,6 +658,67 @@
         url: 'https://www.antitraffickingreview.org/index.php/atrjournal/article/view/652',
         summary: 'Applies an intersectional and queer lens to protracted displacement after the Zamboanga City siege, analyzing structural insecurity, institutional protection gaps, and exploitation vulnerabilities among marginalized displaced persons.',
         sourceType: 'baseline',
+        journalTier: 'non-predatory',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'crim-2026-buco-ijriss',
+        title: 'Police Transparency and Community Perception of Law Enforcement Credibility: A Correlational Study',
+        authors: 'Alvin Jay D. Buco, Kristian P. Mangulare, Jovert T. Baylon, Jay B. Sordilla, Wilmer Dayagdag, Criseljosa W. Lacapag, & Nancy E. Aranjuez',
+        year: 2026,
+        month: 'March 2026',
+        journal: 'International Journal of Research and Innovation in Social Science (IJRISS)',
+        volume: 'Vol. 10, Issue 2, pp. 4007–4017',
+        publisher: 'RSIS International',
+        indexing: 'Claims Peer Review · Not in Scopus/WoS/DOAJ (5-day acceptance)',
+        subfield: 'Policing & Community Relations',
+        locale: 'Pagadian City, Zamboanga del Sur',
+        doi: '10.47772/IJRISS.2026.10200293',
+        url: 'https://rsisinternational.org/journals/ijriss/view/police-transparency-and-community-perception-of-law-enforcement-credibility-a-correlational-study',
+        summary: 'Descriptive-correlational survey of 80 barangay officials and police personnel in selected Pagadian City barangays examining media presence, community engagement, and body-worn cameras in relation to perceived police credibility.',
+        sourceType: 'baseline',
+        journalTier: 'predatory',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'crim-2026-buenaflor-ijriss',
+        title: 'Crossing the Line: The Lived Experiences of First Time Offenders in the Context of Crime and Consequence',
+        authors: 'Jurielyn B. Buenaflor & Angelita B. Alvarico',
+        year: 2026,
+        month: 'June 2026',
+        journal: 'International Journal of Research and Innovation in Social Science (IJRISS)',
+        volume: 'Vol. 10, Issue 6, pp. 6471–6494',
+        publisher: 'RSIS International',
+        indexing: 'Claims Peer Review · Not in Scopus/WoS/DOAJ (5-day acceptance)',
+        subfield: 'Corrections & Rehabilitation',
+        locale: 'Zamboanga del Sur (BJMP Context)',
+        doi: '10.47772/IJRISS.2026.100600447',
+        url: 'https://rsisinternational.org/journals/ijriss/view/crossing-the-line-the-lived-experiences-of-first-time-offenders-in-the-context-of-crime-and-consequence',
+        summary: 'Hermeneutic phenomenological study of 10 first-time offenders in Zamboanga del Sur detailing emotional turmoil, disrupted relationships, and recommendations for culturally responsive BJMP rehabilitation and post-release support.',
+        sourceType: 'baseline',
+        journalTier: 'predatory',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'crim-2025-sotto-ijrsi',
+        title: 'PNP Patrol Operations: Experiences, Aspirations, and Policy Insights',
+        authors: 'Gerald Rich H. Sotto',
+        year: 2025,
+        month: 'November 2025',
+        journal: 'International Journal of Research and Scientific Innovation (IJRSI)',
+        volume: 'Vol. 12, Issue 10, pp. 2071–2077',
+        publisher: 'RSIS International',
+        indexing: 'Claims Peer Review · Not in Scopus/WoS/DOAJ (6-day acceptance)',
+        subfield: 'Policing & Patrol Operations',
+        locale: 'Dipolog City, Dapitan City & 1st PMFC, Zamboanga del Norte',
+        doi: '10.51244/IJRSI.2025.1210000183',
+        url: 'https://rsisinternational.org/journals/ijrsi/view/pnp-patrol-operations-experiences-aspirations-and-policy-insights',
+        summary: 'Transcendental phenomenological study of 10 experienced PNP patrol officers across Dipolog City, Dapitan City, and the 1st Provincial Mobile Force Company exploring patrol challenges, procedural fairness, and mental health support needs.',
+        sourceType: 'baseline',
+        journalTier: 'predatory',
         bookmarked: false,
         notes: ''
       }
@@ -891,6 +990,12 @@
         url: String(raw.url || raw.articleurl || (doiClean ? 'https://doi.org/' + doiClean : '')).trim() || 'https://openalex.org/',
         summary: String(raw.summary || raw.keyfindings || raw.abstract || 'Imported peer-reviewed criminological record.').trim(),
         sourceType: raw.sourceType || defaultSource,
+        journalTier: (function() {
+          const explicit = String(raw.journalTier || raw.journalclassification || raw.tier || '').toLowerCase();
+          if (explicit.includes('predatory') && !explicit.includes('non-predatory') && !explicit.includes('non predatory')) return 'predatory';
+          if (explicit.includes('non-predatory') || explicit.includes('non predatory')) return 'non-predatory';
+          return isPredatoryJournal(raw.journal, raw.publisher, raw.url) ? 'predatory' : 'non-predatory';
+        })(),
         bookmarked: raw.bookmarked === true || String(raw.bookmarked || '').toLowerCase() === 'yes',
         notes: String(raw.notes || raw.personalnotes || '').trim()
       };
@@ -966,15 +1071,19 @@
       };
     }
 
-    // --- Peer-Reviewed & Non-Predatory Quality Filters for Live Web Updates ---
-    const PREDATORY_OR_PREPRINT_PATTERNS = [
+    // --- Peer-Reviewed Classification Filters (Non-Predatory vs. Predatory/Questionable) ---
+    const PREPRINT_PATTERNS = [
       /\bssrn\b/i, /researchgate/i, /\barxiv\b/i, /\bzenodo\b/i, /\bosf\b/i, /preprint/i,
-      /figshare/i, /socarxiv/i, /thesis/i, /dissertation/i,
-      /\bijriss\b/i, /\bijrsi\b/i, /\bijmra\b/i, /\bijmrp\b/i, /\bsjahss\b/i,
+      /figshare/i, /socarxiv/i, /thesis/i, /dissertation/i
+    ];
+
+    const PREDATORY_JOURNAL_PATTERNS = [
+      /\bijriss\b/i, /\bijrsi\b/i, /rsis\s*international/i, /\bijmra\b/i, /\bijmrp\b/i, /\bsjahss\b/i,
       /sprin\s*publisher/i, /horizon\s*research/i, /innspub/i, /\bijsr\b/i, /\bijcrt\b/i,
       /\bijariit\b/i, /\bijera\b/i, /\bijert\b/i, /\bomics\b/i, /\bscirp\b/i,
       /scientific\s*research\s*publishing/i, /david\s*publishing/i, /global\s*journals/i,
       /scholars\s*middle\s*east/i, /international\s*journal\s*of\s*research\s*and\s*innovation/i,
+      /international\s*journal\s*of\s*research\s*and\s*scientific\s*innovation/i,
       /international\s*journal\s*of\s*multidisciplinary\s*research/i
     ];
 
@@ -988,12 +1097,18 @@
     const ZAMPEN_LOCALE_REGEX = /(zamboanga|dipolog|dapitan|pagadian|ipil|sindangan|region\s*ix|zampen)/i;
     const CRIM_TOPIC_REGEX = /(criminolog|crime|criminal|polic|jail|prison|inmate|detain|carceral|pdl|bjmp|traffick|violence|conflict|peacebuild|homicide|robbery|drug|narcotic|juvenile|delinquen|forensic|justice|offend|victim|abuse|insurgen|terrorism|extremis|kidnap|smuggl|maritime\s*security|cybercrime)/i;
 
-    function isPredatoryOrPreprint(journal, publisher, url) {
+    function isPreprintSource(journal, publisher, url) {
       const hay = `${journal || ''} ${publisher || ''} ${url || ''}`;
-      return PREDATORY_OR_PREPRINT_PATTERNS.some(rx => rx.test(hay));
+      return PREPRINT_PATTERNS.some(rx => rx.test(hay));
+    }
+
+    function isPredatoryJournal(journal, publisher, url) {
+      const hay = `${journal || ''} ${publisher || ''} ${url || ''}`;
+      return PREDATORY_JOURNAL_PATTERNS.some(rx => rx.test(hay));
     }
 
     function isTrustedPeerReviewedSource(journal, publisher, isDoaj) {
+      if (isPredatoryJournal(journal, publisher, '')) return false;
       if (isDoaj) return true;
       const hay = `${journal || ''} ${publisher || ''}`;
       return REPUTABLE_PUBLISHER_PATTERNS.some(rx => rx.test(hay));
@@ -1002,6 +1117,12 @@
     function isRelevantZamboangaCriminology(title, summary) {
       const text = `${title || ''} ${summary || ''}`;
       return ZAMPEN_LOCALE_REGEX.test(text) && CRIM_TOPIC_REGEX.test(text);
+    }
+
+    function getStudyTier(study) {
+      if (study && study.journalTier === 'predatory') return 'predatory';
+      if (study && study.journalTier === 'non-predatory') return 'non-predatory';
+      return isPredatoryJournal(study && study.journal, study && study.publisher, study && study.url) ? 'predatory' : 'non-predatory';
     }
 
     function mapCrossrefWork(item) {
@@ -1017,10 +1138,11 @@
       const year = Number(yearParts[0]) || new Date().getFullYear();
       if (year < 2022) return null;
       const rawAbstract = String(item.abstract || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420);
-      if (isPredatoryOrPreprint(journal, publisher, url)) return null;
-      if (!isTrustedPeerReviewedSource(journal, publisher, false)) return null;
+      if (isPreprintSource(journal, publisher, url)) return null;
       if (!isRelevantZamboangaCriminology(title, rawAbstract)) return null;
 
+      const trusted = isTrustedPeerReviewedSource(journal, publisher, false);
+      const journalTier = trusted ? 'non-predatory' : 'predatory';
       const authors = Array.isArray(item.author) && item.author.length
         ? item.author.slice(0, 5).map(a => [a.given, a.family].filter(Boolean).join(' ')).filter(Boolean).join(', ')
         : 'Listed Authors';
@@ -1032,14 +1154,15 @@
         month: yearParts.length >= 2 ? `${year}-${String(yearParts[1]).padStart(2, '0')}` : String(year),
         journal: journal || 'Peer-Reviewed Journal',
         volume: item.volume ? `Vol. ${item.volume}` : '',
-        publisher: publisher || 'Verified Academic Publisher',
-        indexing: 'Peer-Reviewed · Crossref Verified Publisher',
+        publisher: publisher || 'Journal Publisher',
+        indexing: trusted ? 'Peer-Reviewed · Crossref Verified Publisher' : 'Claims Peer Review · Questionable / Unverified Journal',
         subfield: 'Criminology & Criminal Justice (Web Update)',
         locale: 'Zamboanga Peninsula, Philippines',
         doi,
         url,
-        summary: rawAbstract || 'Peer-reviewed journal article discovered via live Crossref web search. Open the published article link for full findings.',
+        summary: rawAbstract || 'Journal article discovered via live Crossref web search. Open the published article link for full findings.',
         sourceType: 'synced',
+        journalTier,
         bookmarked: false,
         notes: ''
       };
@@ -1051,9 +1174,14 @@
       const source = work.primary_location && work.primary_location.source;
       const isDoaj = Boolean(source && source.is_in_doaj);
       if (mapped.year < 2022) return null;
-      if (isPredatoryOrPreprint(mapped.journal, mapped.publisher, mapped.url)) return null;
-      if (!isTrustedPeerReviewedSource(mapped.journal, mapped.publisher, isDoaj)) return null;
+      if (isPreprintSource(mapped.journal, mapped.publisher, mapped.url)) return null;
       if (!isRelevantZamboangaCriminology(mapped.title, mapped.summary)) return null;
+
+      const trusted = isTrustedPeerReviewedSource(mapped.journal, mapped.publisher, isDoaj);
+      mapped.journalTier = trusted ? 'non-predatory' : 'predatory';
+      if (!trusted) {
+        mapped.indexing = 'Claims Peer Review · Questionable / Unverified Journal';
+      }
       return mapped;
     }
 
@@ -1138,8 +1266,10 @@
         updateSyncMetaLabel();
 
         const filteredOut = Math.max(0, rawExamined - incoming.length);
+        const nonPredCount = incoming.filter(x => getStudyTier(x) === 'non-predatory').length;
+        const predCount = incoming.filter(x => getStudyTier(x) === 'predatory').length;
         const summaryMsg = useDefaultMultiSearch
-          ? `Web search complete (2022–${currentYear}): checked ${sourcesChecked} academic indexes (OpenAlex & Crossref), screened ${rawExamined} candidates, filtered out ${filteredOut} predatory/preprint/off-topic hits, and saved ${added} new peer-reviewed ${added === 1 ? 'study' : 'studies'} to IndexedDB.`
+          ? `Web search complete (2022–${currentYear}): checked ${sourcesChecked} indexes (OpenAlex & Crossref), screened ${rawExamined} candidates (${nonPredCount} non-predatory, ${predCount} questionable/predatory matched; ${filteredOut} preprints/off-topic excluded), and saved ${added} new ${added === 1 ? 'study' : 'studies'} to IndexedDB.`
           : `Custom feed sync complete: saved ${added} new ${added === 1 ? 'record' : 'records'} to IndexedDB.`;
 
         bannerText.textContent = summaryMsg;
@@ -1182,10 +1312,12 @@
     }
 
     function exportCsv() {
-      const headers = ['Year', 'Title', 'Authors', 'Journal', 'Volume', 'Publisher', 'Indexing', 'Subfield', 'Locale', 'DOI', 'URL', 'Summary', 'Bookmarked', 'Personal Notes'];
+      const headers = ['Year', 'Journal Classification', 'Title', 'Authors', 'Journal', 'Volume', 'Publisher', 'Indexing', 'Subfield', 'Locale', 'DOI', 'URL', 'Summary', 'Bookmarked', 'Personal Notes'];
       const esc = v => `"${String(v || '').replace(/"/g, '""')}"`;
       const rows = state.studies.map(s => [
-        s.year, s.title, s.authors, s.journal, s.volume || '', s.publisher, s.indexing,
+        s.year,
+        getStudyTier(s) === 'predatory' ? 'Predatory / Questionable Journal (Peer-Reviewed)' : 'Non-Predatory Journal',
+        s.title, s.authors, s.journal, s.volume || '', s.publisher, s.indexing,
         s.subfield, s.locale, s.doi || '', s.url, s.summary,
         s.bookmarked ? 'Yes' : 'No', s.notes || ''
       ].map(esc).join(','));
@@ -1318,79 +1450,115 @@
       return '';
     }
 
+    function renderStudyCard(study) {
+      const hasNote = !!(study.notes && study.notes.trim());
+      const isPredatory = getStudyTier(study) === 'predatory';
+      const tierBadge = isPredatory
+        ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300"><i data-lucide="alert-triangle" class="w-3 h-3"></i><span>Predatory / Questionable Journal</span></span>'
+        : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300"><i data-lucide="shield-check" class="w-3 h-3"></i><span>Non-Predatory Journal</span></span>';
+
+      return `
+        <article class="bg-white border ${isPredatory ? 'border-amber-200 hover:border-amber-400' : 'border-slate-200 hover:border-indigo-300'} rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900 text-white">${escapeHtml(study.year)}</span>
+                ${tierBadge}
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">${escapeHtml(study.subfield)}</span>
+                ${sourceBadgeHtml(study.sourceType)}
+              </div>
+              <button type="button" data-action="bookmark" data-id="${escapeHtml(study.id)}" aria-label="Toggle bookmark"
+                class="p-1.5 rounded-lg transition shrink-0 ${study.bookmarked ? 'text-amber-500 bg-amber-50' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-100'}">
+                <i data-lucide="bookmark" class="w-4 h-4 ${study.bookmarked ? 'fill-current' : ''}"></i>
+              </button>
+            </div>
+
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+              <button type="button" data-action="detail" data-id="${escapeHtml(study.id)}" class="text-left hover:text-indigo-700 transition">
+                ${escapeHtml(study.title)}
+              </button>
+            </h3>
+
+            <p class="text-xs text-slate-600 font-medium">${escapeHtml(study.authors)}</p>
+
+            <div class="text-xs text-slate-500 space-y-1">
+              <p class="flex items-center gap-1.5">
+                <i data-lucide="book-marked" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <span class="truncate"><strong class="text-slate-700">${escapeHtml(study.journal)}</strong> · ${escapeHtml(study.publisher)}</span>
+              </p>
+              <p class="flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <span class="truncate">${escapeHtml(study.locale)}</span>
+              </p>
+            </div>
+
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${escapeHtml(study.summary)}</p>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="inline-flex items-center gap-1 ${isPredatory ? 'text-amber-700' : 'text-indigo-700'} font-medium truncate">
+                <i data-lucide="${isPredatory ? 'alert-circle' : 'badge-check'}" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">${escapeHtml(study.indexing)}</span>
+              </span>
+              ${hasNote ? '<span class="text-amber-600 font-medium shrink-0">Has Notes</span>' : ''}
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" data-action="detail" data-id="${escapeHtml(study.id)}"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
+                Details &amp; Cite
+              </button>
+              <a href="${escapeHtml(study.url)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-700 hover:bg-indigo-50 transition">
+                <span>Source</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
     function renderGrid(filtered) {
-      const grid = document.getElementById('studies-grid');
+      const secNonPred = document.getElementById('section-non-predatory');
+      const secPred = document.getElementById('section-predatory');
+      const gridNonPred = document.getElementById('studies-grid-non-predatory');
+      const gridPred = document.getElementById('studies-grid-predatory');
+      const countNonPred = document.getElementById('count-non-predatory');
+      const countPred = document.getElementById('count-predatory');
       const empty = document.getElementById('empty-state');
 
       if (filtered.length === 0) {
-        grid.innerHTML = '';
+        secNonPred.classList.add('hidden');
+        secPred.classList.add('hidden');
+        gridNonPred.innerHTML = '';
+        gridPred.innerHTML = '';
         empty.classList.remove('hidden');
         return;
       }
       empty.classList.add('hidden');
 
-      grid.innerHTML = filtered.map(study => {
-        const hasNote = !!(study.notes && study.notes.trim());
-        return `
-          <article class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between gap-4">
-            <div class="space-y-2.5">
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900 text-white">${escapeHtml(study.year)}</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">${escapeHtml(study.subfield)}</span>
-                  ${sourceBadgeHtml(study.sourceType)}
-                </div>
-                <button type="button" data-action="bookmark" data-id="${escapeHtml(study.id)}" aria-label="Toggle bookmark"
-                  class="p-1.5 rounded-lg transition shrink-0 ${study.bookmarked ? 'text-amber-500 bg-amber-50' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-100'}">
-                  <i data-lucide="bookmark" class="w-4 h-4 ${study.bookmarked ? 'fill-current' : ''}"></i>
-                </button>
-              </div>
+      const nonPredList = filtered.filter(s => getStudyTier(s) !== 'predatory');
+      const predList = filtered.filter(s => getStudyTier(s) === 'predatory');
 
-              <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                <button type="button" data-action="detail" data-id="${escapeHtml(study.id)}" class="text-left hover:text-indigo-700 transition">
-                  ${escapeHtml(study.title)}
-                </button>
-              </h3>
+      countNonPred.textContent = `${nonPredList.length} ${nonPredList.length === 1 ? 'study' : 'studies'}`;
+      countPred.textContent = `${predList.length} ${predList.length === 1 ? 'study' : 'studies'}`;
 
-              <p class="text-xs text-slate-600 font-medium">${escapeHtml(study.authors)}</p>
+      if (nonPredList.length > 0) {
+        secNonPred.classList.remove('hidden');
+        gridNonPred.innerHTML = nonPredList.map(renderStudyCard).join('');
+      } else {
+        secNonPred.classList.add('hidden');
+        gridNonPred.innerHTML = '';
+      }
 
-              <div class="text-xs text-slate-500 space-y-1">
-                <p class="flex items-center gap-1.5">
-                  <i data-lucide="book-marked" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                  <span class="truncate"><strong class="text-slate-700">${escapeHtml(study.journal)}</strong> · ${escapeHtml(study.publisher)}</span>
-                </p>
-                <p class="flex items-center gap-1.5">
-                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                  <span class="truncate">${escapeHtml(study.locale)}</span>
-                </p>
-              </div>
-
-              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${escapeHtml(study.summary)}</p>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 space-y-2.5">
-              <div class="flex items-center justify-between gap-2 text-[11px]">
-                <span class="inline-flex items-center gap-1 text-indigo-700 font-medium truncate">
-                  <i data-lucide="badge-check" class="w-3.5 h-3.5 shrink-0"></i>
-                  <span class="truncate">${escapeHtml(study.indexing)}</span>
-                </span>
-                ${hasNote ? '<span class="text-amber-600 font-medium shrink-0">Has Notes</span>' : ''}
-              </div>
-              <div class="flex items-center justify-between gap-2">
-                <button type="button" data-action="detail" data-id="${escapeHtml(study.id)}"
-                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 transition">
-                  Details &amp; Cite
-                </button>
-                <a href="${escapeHtml(study.url)}" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-700 hover:bg-indigo-50 transition">
-                  <span>Source</span>
-                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+      if (predList.length > 0) {
+        secPred.classList.remove('hidden');
+        gridPred.innerHTML = predList.map(renderStudyCard).join('');
+      } else {
+        secPred.classList.add('hidden');
+        gridPred.innerHTML = '';
+      }
 
       if (window.lucide) lucide.createIcons();
     }
@@ -1616,13 +1784,15 @@
       if (state.chartsVisible) renderCharts();
     });
 
-    document.getElementById('studies-grid').addEventListener('click', e => {
-      const btn = e.target.closest('button[data-action]');
-      if (!btn) return;
-      const action = btn.getAttribute('data-action');
-      const id = btn.getAttribute('data-id');
-      if (action === 'bookmark') toggleBookmark(id);
-      if (action === 'detail') openDetailModal(id);
+    ['studies-grid-non-predatory', 'studies-grid-predatory'].forEach(gridId => {
+      document.getElementById(gridId).addEventListener('click', e => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        if (action === 'bookmark') toggleBookmark(id);
+        if (action === 'detail') openDetailModal(id);
+      });
     });
 
     document.getElementById('btn-close-detail').addEventListener('click', closeDetailModal);
@@ -1675,6 +1845,7 @@
         url: document.getElementById('f-url').value.trim(),
         summary: document.getElementById('f-summary').value.trim(),
         sourceType: 'user',
+        journalTier: document.getElementById('f-journal-tier').value || 'non-predatory',
         bookmarked: false,
         notes: ''
       };
