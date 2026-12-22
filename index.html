@@ -293,6 +293,23 @@
       <div id="studies-grid-predatory" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
+    <!-- Section 3: Not Peer-Reviewed (Preprints, Working Papers & Questionable / Unverified Outlets) -->
+    <section id="section-non-peer-reviewed" class="space-y-4 pt-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="file-warning" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-rose-950">Not Peer-Reviewed (Preprints, Working Papers &amp; Questionable Outlets)</h2>
+            <p class="text-xs text-rose-900/90">Unrefereed preprints, working papers, and non-peer-reviewed articles in questionable or unverified outlets. Included for local situational awareness only — not formally peer-reviewed.</p>
+          </div>
+        </div>
+        <span id="count-non-peer-reviewed" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-600 text-white shrink-0">0 studies</span>
+      </div>
+      <div id="studies-grid-non-peer-reviewed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
     <!-- Empty State -->
     <section id="empty-state" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center">
       <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
@@ -330,6 +347,10 @@
           <div><span class="text-slate-500 block">Journal &amp; Volume</span><span id="detail-journal" class="font-medium text-slate-900"></span></div>
           <div><span class="text-slate-500 block">Publisher &amp; Indexing</span><span id="detail-indexing" class="font-medium text-indigo-700"></span></div>
           <div><span class="text-slate-500 block">Study Locale</span><span id="detail-locale" class="font-medium text-slate-900"></span></div>
+          <div class="sm:col-span-2 pt-2 border-t border-slate-200/70">
+            <span class="text-slate-500 block">Publication Timeline</span>
+            <span id="detail-timeline" class="font-medium text-slate-900"></span>
+          </div>
         </div>
 
         <div>
@@ -424,11 +445,16 @@
             <input id="f-indexing" type="text" required placeholder="e.g., Scopus, Web of Science, DOAJ" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div class="sm:col-span-2">
-            <label for="f-journal-tier" class="block text-xs font-semibold text-slate-700 mb-1">Journal Classification *</label>
+            <label for="f-journal-tier" class="block text-xs font-semibold text-slate-700 mb-1">Journal &amp; Peer-Review Classification *</label>
             <select id="f-journal-tier" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="non-predatory">Non-Predatory Journal (Verified Peer-Reviewed)</option>
               <option value="predatory">Predatory / Questionable Journal (Peer-Reviewed)</option>
+              <option value="non-peer-reviewed">Not Peer-Reviewed (Preprint / Working Paper / Questionable Outlet)</option>
             </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-timeline" class="block text-xs font-semibold text-slate-700 mb-1">Publication Timeline</label>
+            <input id="f-timeline" type="text" placeholder="e.g., Received: Jan 2026 → Accepted: Jun 2026 → Published: Aug 2026" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
             <label for="f-subfield" class="block text-xs font-semibold text-slate-700 mb-1">Criminological Subfield *</label>
@@ -549,6 +575,7 @@
     const BASELINE_STUDIES = [
       {
         id: 'crim-2026-bandigan',
+        timeline: 'Received: Nov 15, 2025 → Revised: May 4, 2026 → Accepted: Aug 10, 2026 → Published: Sep 7, 2026 (~9.7 mos)',
         title: 'Confronting conflict and Psycho-Social adversities: leadership challenges and peacebuilding responses in Zamboanga peninsula Philippines',
         authors: 'Elaine Yunting Bandigan',
         year: 2026,
@@ -568,6 +595,7 @@
       },
       {
         id: 'crim-2026-veloso',
+        timeline: 'Received: Jun 28, 2025 → Revised: Jun 26, 2026 → Accepted: Jun 30, 2026 → Published: Sep 3, 2026 (~14 mos)',
         title: 'Forced displacement and gendered violence in conflict zones in the southern Philippines: the experiences of internally displaced people from Zamboanga and Marawi',
         authors: 'Diana Therese Montejo Veloso',
         year: 2026,
@@ -587,6 +615,7 @@
       },
       {
         id: 'crim-2025-antojado',
+        timeline: 'Received: Feb 17, 2025 → Revised: Jul 7, 2025 → Accepted: Aug 26, 2025 → Online: Sep 2, 2025 (~6.5 mos)',
         title: 'Embodied overcrowding and sensory tensions: A carceral autoethnography of Philippine jails',
         authors: 'Dwayne Antojado',
         year: 2025,
@@ -606,6 +635,7 @@
       },
       {
         id: 'crim-2025-macaranas',
+        timeline: 'Published online: Aug 20, 2025 (Vol. 64, Issue 7; submission/acceptance dates not publicly listed)',
         title: 'Behind bars: life world of lesbian and gay',
         authors: 'Zoilo J. Macaranas Jr.',
         year: 2025,
@@ -625,6 +655,7 @@
       },
       {
         id: 'crim-2024-quintero',
+        timeline: 'Published: Apr 29, 2024 (Issue 22; submission/acceptance dates not publicly listed by journal)',
         title: 'Looking for Safe Haven in a City Torn Apart by War: Narratives of agency from internally displaced persons in the southern Philippines',
         authors: 'Romeo Joe Quintero',
         year: 2024,
@@ -644,6 +675,7 @@
       },
       {
         id: 'crim-2022-quintero-hari',
+        timeline: 'Published: Sep 27, 2022 (Issue 19; submission/acceptance dates not publicly listed by journal)',
         title: 'Queering Protracted Displacement: Lessons from Internally Displaced Persons in the Philippines',
         authors: 'Romeo Joe Quintero & Amrita Hari',
         year: 2022,
@@ -664,6 +696,7 @@
       },
       {
         id: 'crim-2026-buco-ijriss',
+        timeline: 'Submitted: Feb 17, 2026 → Accepted: Feb 22, 2026 (5-day turnaround) → Published: Mar 2026',
         title: 'Police Transparency and Community Perception of Law Enforcement Credibility: A Correlational Study',
         authors: 'Alvin Jay D. Buco, Kristian P. Mangulare, Jovert T. Baylon, Jay B. Sordilla, Wilmer Dayagdag, Criseljosa W. Lacapag, & Nancy E. Aranjuez',
         year: 2026,
@@ -684,6 +717,7 @@
       },
       {
         id: 'crim-2026-buenaflor-ijriss',
+        timeline: 'Submitted: Jun 11, 2026 → Accepted: Jun 16, 2026 (5-day turnaround) → Published: Jun 2026',
         title: 'Crossing the Line: The Lived Experiences of First Time Offenders in the Context of Crime and Consequence',
         authors: 'Jurielyn B. Buenaflor & Angelita B. Alvarico',
         year: 2026,
@@ -704,6 +738,7 @@
       },
       {
         id: 'crim-2025-sotto-ijrsi',
+        timeline: 'Submitted: Oct 2, 2025 → Accepted: Oct 8, 2025 (6-day turnaround) → Published: Nov 2025',
         title: 'PNP Patrol Operations: Experiences, Aspirations, and Policy Insights',
         authors: 'Gerald Rich H. Sotto',
         year: 2025,
@@ -719,6 +754,48 @@
         summary: 'Transcendental phenomenological study of 10 experienced PNP patrol officers across Dipolog City, Dapitan City, and the 1st Provincial Mobile Force Company exploring patrol challenges, procedural fairness, and mental health support needs.',
         sourceType: 'baseline',
         journalTier: 'predatory',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'crim-2023-tendero-ssrn',
+        timeline: 'Posted: Jul 2023 (Preprint repository — no formal peer-review stage)',
+        title: 'Child Trafficking Prevention and Risk Management in Zamboanga Peninsula (Region IX), Philippines',
+        authors: 'Emerissa Jane Lahaman Tendero',
+        year: 2023,
+        month: 'July 2023',
+        journal: 'SSRN Electronic Journal (Preprint / Working Paper)',
+        volume: 'SSRN Abstract 4532880',
+        publisher: 'Social Science Research Network (SSRN)',
+        indexing: 'Not Peer-Reviewed · Preprint / Working Paper',
+        subfield: 'Human Trafficking & Child Protection',
+        locale: 'Zamboanga Peninsula (Region IX), Philippines',
+        doi: '10.2139/ssrn.4532880',
+        url: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4532880',
+        summary: 'Working paper examining child trafficking prevention and risk management across Region IX, recommending stronger interagency coordination, resource allocation, data collection, and support services for at-risk children.',
+        sourceType: 'baseline',
+        journalTier: 'non-peer-reviewed',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'crim-2023-tang-ssrn',
+        timeline: 'Posted: 2023 (Preprint repository — no formal peer-review stage)',
+        title: 'Policy Analysis of the Administration of Child Protection Services in Zamboanga City, Philippines',
+        authors: 'L. A. Tang',
+        year: 2023,
+        month: '2023',
+        journal: 'SSRN Electronic Journal (Preprint / Working Paper)',
+        volume: 'SSRN Abstract 4518734',
+        publisher: 'Social Science Research Network (SSRN)',
+        indexing: 'Not Peer-Reviewed · Preprint / Working Paper',
+        subfield: 'Child Protection & Local Policy',
+        locale: 'Zamboanga City, Zamboanga Peninsula',
+        doi: '10.2139/ssrn.4518734',
+        url: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4518734',
+        summary: 'Unrefereed policy analysis working paper reviewing the local administration and implementation of child protection services in Zamboanga City.',
+        sourceType: 'baseline',
+        journalTier: 'non-peer-reviewed',
         bookmarked: false,
         notes: ''
       }
@@ -826,11 +903,18 @@
         let existing = await idbGetAll(STORE_STUDIES);
         const existingIds = new Set(existing.map(s => s.id));
 
-        // Seed baseline studies without overwriting any user edits/notes
+        // Seed baseline studies and enrich existing baseline records with timeline/tier without overwriting user notes/bookmarks
+        const existingMap = new Map(existing.map(s => [s.id, s]));
         for (const base of BASELINE_STUDIES) {
-          if (!existingIds.has(base.id)) {
+          if (!existingMap.has(base.id)) {
             await idbPut(STORE_STUDIES, base);
             existing.push(base);
+          } else {
+            const cur = existingMap.get(base.id);
+            let changed = false;
+            if (!cur.timeline && base.timeline) { cur.timeline = base.timeline; changed = true; }
+            if (!cur.journalTier && base.journalTier) { cur.journalTier = base.journalTier; changed = true; }
+            if (changed) await idbPut(STORE_STUDIES, cur);
           }
         }
         state.studies = existing;
@@ -989,11 +1073,14 @@
         doi: doiClean,
         url: String(raw.url || raw.articleurl || (doiClean ? 'https://doi.org/' + doiClean : '')).trim() || 'https://openalex.org/',
         summary: String(raw.summary || raw.keyfindings || raw.abstract || 'Imported peer-reviewed criminological record.').trim(),
+        timeline: String(raw.timeline || raw.publicationtimeline || (raw.month ? 'Published: ' + raw.month : 'Published: ' + (raw.year || 'N/A'))).trim(),
         sourceType: raw.sourceType || defaultSource,
         journalTier: (function() {
           const explicit = String(raw.journalTier || raw.journalclassification || raw.tier || '').toLowerCase();
+          if (explicit.includes('not peer') || explicit.includes('non-peer') || explicit.includes('preprint') || explicit.includes('unrefereed')) return 'non-peer-reviewed';
           if (explicit.includes('predatory') && !explicit.includes('non-predatory') && !explicit.includes('non predatory')) return 'predatory';
           if (explicit.includes('non-predatory') || explicit.includes('non predatory')) return 'non-predatory';
+          if (isPreprintSource(raw.journal, raw.publisher, raw.url)) return 'non-peer-reviewed';
           return isPredatoryJournal(raw.journal, raw.publisher, raw.url) ? 'predatory' : 'non-predatory';
         })(),
         bookmarked: raw.bookmarked === true || String(raw.bookmarked || '').toLowerCase() === 'yes',
@@ -1120,8 +1207,10 @@
     }
 
     function getStudyTier(study) {
+      if (study && study.journalTier === 'non-peer-reviewed') return 'non-peer-reviewed';
       if (study && study.journalTier === 'predatory') return 'predatory';
       if (study && study.journalTier === 'non-predatory') return 'non-predatory';
+      if (isPreprintSource(study && study.journal, study && study.publisher, study && study.url)) return 'non-peer-reviewed';
       return isPredatoryJournal(study && study.journal, study && study.publisher, study && study.url) ? 'predatory' : 'non-predatory';
     }
 
@@ -1138,29 +1227,40 @@
       const year = Number(yearParts[0]) || new Date().getFullYear();
       if (year < 2022) return null;
       const rawAbstract = String(item.abstract || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420);
-      if (isPreprintSource(journal, publisher, url)) return null;
       if (!isRelevantZamboangaCriminology(title, rawAbstract)) return null;
 
-      const trusted = isTrustedPeerReviewedSource(journal, publisher, false);
-      const journalTier = trusted ? 'non-predatory' : 'predatory';
+      const isPreprint = isPreprintSource(journal, publisher, url) || String(item.type || '').includes('posted-content');
+      const trusted = !isPreprint && isTrustedPeerReviewedSource(journal, publisher, false);
+      const journalTier = isPreprint ? 'non-peer-reviewed' : (trusted ? 'non-predatory' : 'predatory');
+      const pubDateStr = yearParts.length >= 3
+        ? `${yearParts[0]}-${String(yearParts[1]).padStart(2, '0')}-${String(yearParts[2]).padStart(2, '0')}`
+        : (yearParts.length >= 2 ? `${yearParts[0]}-${String(yearParts[1]).padStart(2, '0')}` : String(year));
+      const createdDate = item.created && item.created['date-time'] ? String(item.created['date-time']).slice(0, 10) : '';
+      const timeline = isPreprint
+        ? `Posted: ${pubDateStr} (Preprint — no formal peer-review stage)`
+        : (createdDate && createdDate !== pubDateStr ? `Published: ${pubDateStr} (Indexed: ${createdDate})` : `Published: ${pubDateStr}`);
+
       const authors = Array.isArray(item.author) && item.author.length
         ? item.author.slice(0, 5).map(a => [a.given, a.family].filter(Boolean).join(' ')).filter(Boolean).join(', ')
         : 'Listed Authors';
       return {
         id: 'xref-' + (doi ? doi.replace(/[^a-z0-9]/gi, '').slice(-14) : Math.random().toString(36).slice(2, 10)),
+        timeline,
         title: String(title).trim(),
         authors,
         year,
-        month: yearParts.length >= 2 ? `${year}-${String(yearParts[1]).padStart(2, '0')}` : String(year),
-        journal: journal || 'Peer-Reviewed Journal',
+        month: pubDateStr,
+        journal: journal || (isPreprint ? 'Preprint Repository' : 'Journal'),
         volume: item.volume ? `Vol. ${item.volume}` : '',
         publisher: publisher || 'Journal Publisher',
-        indexing: trusted ? 'Peer-Reviewed · Crossref Verified Publisher' : 'Claims Peer Review · Questionable / Unverified Journal',
+        indexing: isPreprint
+          ? 'Not Peer-Reviewed · Preprint / Working Paper'
+          : (trusted ? 'Peer-Reviewed · Crossref Verified Publisher' : 'Claims Peer Review · Questionable / Unverified Journal'),
         subfield: 'Criminology & Criminal Justice (Web Update)',
         locale: 'Zamboanga Peninsula, Philippines',
         doi,
         url,
-        summary: rawAbstract || 'Journal article discovered via live Crossref web search. Open the published article link for full findings.',
+        summary: rawAbstract || 'Record discovered via live Crossref web search. Open the source link for full details.',
         sourceType: 'synced',
         journalTier,
         bookmarked: false,
@@ -1174,12 +1274,18 @@
       const source = work.primary_location && work.primary_location.source;
       const isDoaj = Boolean(source && source.is_in_doaj);
       if (mapped.year < 2022) return null;
-      if (isPreprintSource(mapped.journal, mapped.publisher, mapped.url)) return null;
       if (!isRelevantZamboangaCriminology(mapped.title, mapped.summary)) return null;
 
-      const trusted = isTrustedPeerReviewedSource(mapped.journal, mapped.publisher, isDoaj);
-      mapped.journalTier = trusted ? 'non-predatory' : 'predatory';
-      if (!trusted) {
+      const isPreprint = isPreprintSource(mapped.journal, mapped.publisher, mapped.url) || String(work.type || '').includes('preprint');
+      const trusted = !isPreprint && isTrustedPeerReviewedSource(mapped.journal, mapped.publisher, isDoaj);
+      mapped.journalTier = isPreprint ? 'non-peer-reviewed' : (trusted ? 'non-predatory' : 'predatory');
+      const pubDate = work.publication_date || String(mapped.year);
+      mapped.timeline = isPreprint
+        ? `Posted: ${pubDate} (Preprint — no formal peer-review stage)`
+        : `Published: ${pubDate} (via OpenAlex metadata)`;
+      if (isPreprint) {
+        mapped.indexing = 'Not Peer-Reviewed · Preprint / Unverified Source';
+      } else if (!trusted) {
         mapped.indexing = 'Claims Peer Review · Questionable / Unverified Journal';
       }
       return mapped;
@@ -1268,8 +1374,9 @@
         const filteredOut = Math.max(0, rawExamined - incoming.length);
         const nonPredCount = incoming.filter(x => getStudyTier(x) === 'non-predatory').length;
         const predCount = incoming.filter(x => getStudyTier(x) === 'predatory').length;
+        const nonPrCount = incoming.filter(x => getStudyTier(x) === 'non-peer-reviewed').length;
         const summaryMsg = useDefaultMultiSearch
-          ? `Web search complete (2022–${currentYear}): checked ${sourcesChecked} indexes (OpenAlex & Crossref), screened ${rawExamined} candidates (${nonPredCount} non-predatory, ${predCount} questionable/predatory matched; ${filteredOut} preprints/off-topic excluded), and saved ${added} new ${added === 1 ? 'study' : 'studies'} to IndexedDB.`
+          ? `Web search complete (2022–${currentYear}): checked ${sourcesChecked} indexes (OpenAlex & Crossref), screened ${rawExamined} candidates (${nonPredCount} non-predatory, ${predCount} predatory/questionable, ${nonPrCount} non-peer-reviewed; ${filteredOut} off-topic excluded), and saved ${added} new ${added === 1 ? 'study' : 'studies'} to IndexedDB.`
           : `Custom feed sync complete: saved ${added} new ${added === 1 ? 'record' : 'records'} to IndexedDB.`;
 
         bannerText.textContent = summaryMsg;
@@ -1312,11 +1419,15 @@
     }
 
     function exportCsv() {
-      const headers = ['Year', 'Journal Classification', 'Title', 'Authors', 'Journal', 'Volume', 'Publisher', 'Indexing', 'Subfield', 'Locale', 'DOI', 'URL', 'Summary', 'Bookmarked', 'Personal Notes'];
+      const headers = ['Year', 'Journal Classification', 'Publication Timeline', 'Title', 'Authors', 'Journal', 'Volume', 'Publisher', 'Indexing', 'Subfield', 'Locale', 'DOI', 'URL', 'Summary', 'Bookmarked', 'Personal Notes'];
       const esc = v => `"${String(v || '').replace(/"/g, '""')}"`;
+      const tierLabel = t => t === 'non-peer-reviewed'
+        ? 'Not Peer-Reviewed (Preprint / Questionable Outlet)'
+        : (t === 'predatory' ? 'Predatory / Questionable Journal (Peer-Reviewed)' : 'Non-Predatory Journal');
       const rows = state.studies.map(s => [
         s.year,
-        getStudyTier(s) === 'predatory' ? 'Predatory / Questionable Journal (Peer-Reviewed)' : 'Non-Predatory Journal',
+        tierLabel(getStudyTier(s)),
+        s.timeline || ('Published: ' + (s.month || s.year)),
         s.title, s.authors, s.journal, s.volume || '', s.publisher, s.indexing,
         s.subfield, s.locale, s.doi || '', s.url, s.summary,
         s.bookmarked ? 'Yes' : 'No', s.notes || ''
@@ -1452,13 +1563,26 @@
 
     function renderStudyCard(study) {
       const hasNote = !!(study.notes && study.notes.trim());
-      const isPredatory = getStudyTier(study) === 'predatory';
-      const tierBadge = isPredatory
-        ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300"><i data-lucide="alert-triangle" class="w-3 h-3"></i><span>Predatory / Questionable Journal</span></span>'
-        : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300"><i data-lucide="shield-check" class="w-3 h-3"></i><span>Non-Predatory Journal</span></span>';
+      const tier = getStudyTier(study);
+      const isNonPR = tier === 'non-peer-reviewed';
+      const isPredatory = tier === 'predatory';
+
+      const tierBadge = isNonPR
+        ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-900 border border-rose-300"><i data-lucide="file-warning" class="w-3 h-3"></i><span>Not Peer-Reviewed</span></span>'
+        : (isPredatory
+            ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300"><i data-lucide="alert-triangle" class="w-3 h-3"></i><span>Predatory / Questionable Journal</span></span>'
+            : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300"><i data-lucide="shield-check" class="w-3 h-3"></i><span>Non-Predatory Journal</span></span>');
+
+      const borderClass = isNonPR
+        ? 'border-rose-200 hover:border-rose-400'
+        : (isPredatory ? 'border-amber-200 hover:border-amber-400' : 'border-slate-200 hover:border-indigo-300');
+
+      const indexColor = isNonPR ? 'text-rose-700' : (isPredatory ? 'text-amber-700' : 'text-indigo-700');
+      const indexIcon = isNonPR ? 'file-warning' : (isPredatory ? 'alert-circle' : 'badge-check');
+      const timelineText = study.timeline || ('Published: ' + (study.month || study.year));
 
       return `
-        <article class="bg-white border ${isPredatory ? 'border-amber-200 hover:border-amber-400' : 'border-slate-200 hover:border-indigo-300'} rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+        <article class="bg-white border ${borderClass} rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
           <div class="space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -1492,13 +1616,18 @@
               </p>
             </div>
 
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-2.5 py-2 text-[11px] text-slate-700 flex items-start gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5"></i>
+              <span class="leading-snug"><strong class="text-slate-800">Timeline:</strong> ${escapeHtml(timelineText)}</span>
+            </div>
+
             <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${escapeHtml(study.summary)}</p>
           </div>
 
           <div class="pt-3 border-t border-slate-100 space-y-2.5">
             <div class="flex items-center justify-between gap-2 text-[11px]">
-              <span class="inline-flex items-center gap-1 ${isPredatory ? 'text-amber-700' : 'text-indigo-700'} font-medium truncate">
-                <i data-lucide="${isPredatory ? 'alert-circle' : 'badge-check'}" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="inline-flex items-center gap-1 ${indexColor} font-medium truncate">
+                <i data-lucide="${indexIcon}" class="w-3.5 h-3.5 shrink-0"></i>
                 <span class="truncate">${escapeHtml(study.indexing)}</span>
               </span>
               ${hasNote ? '<span class="text-amber-600 font-medium shrink-0">Has Notes</span>' : ''}
@@ -1522,27 +1651,34 @@
     function renderGrid(filtered) {
       const secNonPred = document.getElementById('section-non-predatory');
       const secPred = document.getElementById('section-predatory');
+      const secNonPR = document.getElementById('section-non-peer-reviewed');
       const gridNonPred = document.getElementById('studies-grid-non-predatory');
       const gridPred = document.getElementById('studies-grid-predatory');
+      const gridNonPR = document.getElementById('studies-grid-non-peer-reviewed');
       const countNonPred = document.getElementById('count-non-predatory');
       const countPred = document.getElementById('count-predatory');
+      const countNonPR = document.getElementById('count-non-peer-reviewed');
       const empty = document.getElementById('empty-state');
 
       if (filtered.length === 0) {
         secNonPred.classList.add('hidden');
         secPred.classList.add('hidden');
+        secNonPR.classList.add('hidden');
         gridNonPred.innerHTML = '';
         gridPred.innerHTML = '';
+        gridNonPR.innerHTML = '';
         empty.classList.remove('hidden');
         return;
       }
       empty.classList.add('hidden');
 
-      const nonPredList = filtered.filter(s => getStudyTier(s) !== 'predatory');
+      const nonPredList = filtered.filter(s => getStudyTier(s) === 'non-predatory');
       const predList = filtered.filter(s => getStudyTier(s) === 'predatory');
+      const nonPRList = filtered.filter(s => getStudyTier(s) === 'non-peer-reviewed');
 
       countNonPred.textContent = `${nonPredList.length} ${nonPredList.length === 1 ? 'study' : 'studies'}`;
       countPred.textContent = `${predList.length} ${predList.length === 1 ? 'study' : 'studies'}`;
+      countNonPR.textContent = `${nonPRList.length} ${nonPRList.length === 1 ? 'study' : 'studies'}`;
 
       if (nonPredList.length > 0) {
         secNonPred.classList.remove('hidden');
@@ -1558,6 +1694,14 @@
       } else {
         secPred.classList.add('hidden');
         gridPred.innerHTML = '';
+      }
+
+      if (nonPRList.length > 0) {
+        secNonPR.classList.remove('hidden');
+        gridNonPR.innerHTML = nonPRList.map(renderStudyCard).join('');
+      } else {
+        secNonPR.classList.add('hidden');
+        gridNonPR.innerHTML = '';
       }
 
       if (window.lucide) lucide.createIcons();
@@ -1593,6 +1737,7 @@
       document.getElementById('detail-authors').textContent = study.authors;
       document.getElementById('detail-journal').textContent = study.volume ? `${study.journal} (${study.volume})` : study.journal;
       document.getElementById('detail-indexing').textContent = `${study.publisher} · ${study.indexing}`;
+      document.getElementById('detail-timeline').textContent = study.timeline || ('Published: ' + (study.month || study.year));
       document.getElementById('detail-locale').textContent = study.locale;
       document.getElementById('detail-summary').textContent = study.summary;
       document.getElementById('detail-citation').textContent = formatApaCitation(study);
@@ -1784,7 +1929,7 @@
       if (state.chartsVisible) renderCharts();
     });
 
-    ['studies-grid-non-predatory', 'studies-grid-predatory'].forEach(gridId => {
+    ['studies-grid-non-predatory', 'studies-grid-predatory', 'studies-grid-non-peer-reviewed'].forEach(gridId => {
       document.getElementById(gridId).addEventListener('click', e => {
         const btn = e.target.closest('button[data-action]');
         if (!btn) return;
@@ -1844,6 +1989,7 @@
         doi: document.getElementById('f-doi').value.trim(),
         url: document.getElementById('f-url').value.trim(),
         summary: document.getElementById('f-summary').value.trim(),
+        timeline: document.getElementById('f-timeline').value.trim() || ('Published: ' + document.getElementById('f-year').value),
         sourceType: 'user',
         journalTier: document.getElementById('f-journal-tier').value || 'non-predatory',
         bookmarked: false,
