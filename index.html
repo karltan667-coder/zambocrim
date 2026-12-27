@@ -77,6 +77,30 @@
     </div>
   </header>
 
+  <!-- Excel-Style Worksheet Tab Bar -->
+  <nav id="worksheet-tabs" aria-label="Research Worksheets" class="bg-slate-200/90 border-b border-slate-300 sticky top-[61px] sm:top-[69px] z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 flex items-end gap-1.5 overflow-x-auto">
+      <button type="button" data-sheet="zamboanga" id="tab-sheet-zamboanga" role="tab" aria-selected="true"
+        class="worksheet-tab group relative inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold border border-b-0 transition whitespace-nowrap bg-slate-50 text-slate-950 border-slate-300 shadow-xs">
+        <span class="tab-accent absolute inset-x-0 top-0 h-0.5 rounded-t-xl bg-indigo-600"></span>
+        <i data-lucide="map-pinned" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+        <span>Zamboanga Peninsula</span>
+        <span id="tab-count-zamboanga" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800">0</span>
+      </button>
+      <button type="button" data-sheet="philippines" id="tab-sheet-philippines" role="tab" aria-selected="false"
+        class="worksheet-tab group relative inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold border border-b-0 transition whitespace-nowrap bg-slate-200/70 text-slate-600 border-transparent hover:bg-slate-100 hover:text-slate-900">
+        <span class="tab-accent hidden absolute inset-x-0 top-0 h-0.5 rounded-t-xl bg-indigo-600"></span>
+        <i data-lucide="globe-2" class="w-4 h-4 text-slate-500 shrink-0"></i>
+        <span>Philippines (National)</span>
+        <span id="tab-count-philippines" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-300/80 text-slate-700">0</span>
+      </button>
+      <div class="ml-auto hidden md:flex items-center gap-1.5 pb-2 text-[11px] text-slate-600 font-medium">
+        <i data-lucide="layers" class="w-3.5 h-3.5 text-slate-500"></i>
+        <span id="active-sheet-indicator">Active Sheet: Zamboanga Peninsula (Region IX)</span>
+      </div>
+    </div>
+  </nav>
+
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
     <!-- IndexedDB, Import/Export & API Sync Control Bar -->
     <section class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
@@ -445,6 +469,13 @@
             <input id="f-indexing" type="text" required placeholder="e.g., Scopus, Web of Science, DOAJ" class="w-full px-3 py-2 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div class="sm:col-span-2">
+            <label for="f-scope" class="block text-xs font-semibold text-slate-700 mb-1">Worksheet Tab (Geographic Scope) *</label>
+            <select id="f-scope" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="zamboanga">Zamboanga Peninsula (Region IX)</option>
+              <option value="philippines">Philippines (National)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
             <label for="f-journal-tier" class="block text-xs font-semibold text-slate-700 mb-1">Journal &amp; Peer-Review Classification *</label>
             <select id="f-journal-tier" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="non-predatory">Non-Predatory Journal (Verified Peer-Reviewed)</option>
@@ -794,6 +825,184 @@
         doi: '10.2139/ssrn.4518734',
         url: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4518734',
         summary: 'Unrefereed policy analysis working paper reviewing the local administration and implementation of child protection services in Zamboanga City.',
+        scope: 'zamboanga',
+        sourceType: 'baseline',
+        journalTier: 'non-peer-reviewed',
+        bookmarked: false,
+        notes: ''
+      },
+      // --- Philippines (National) Worksheet Baseline Studies ---
+      {
+        id: 'ph-2026-antojado-ijcacj',
+        scope: 'philippines',
+        timeline: 'Received: May 11, 2025 → Accepted: Apr 21, 2026 → Published online: Apr 27, 2026 (~11.5 mos)',
+        title: 'Punishment in the Philippines: colonial legacies, carceral realities, and relational alternatives',
+        authors: 'Dwayne Antojado',
+        year: 2026,
+        month: 'April 2026',
+        journal: 'International Journal of Comparative and Applied Criminal Justice',
+        volume: 'Latest Articles (2026)',
+        publisher: 'Taylor & Francis',
+        indexing: 'Peer-Reviewed · Scopus & Web of Science',
+        subfield: 'Penology & Corrections',
+        locale: 'Philippines (National)',
+        doi: '10.1080/01924036.2026.2665440',
+        url: 'https://www.tandfonline.com/doi/full/10.1080/01924036.2026.2665440',
+        summary: 'Examines punishment in the Philippines through historical and postcolonial criminology, tracing Spanish and American colonial retributive legacies to contemporary jail overcrowding, pre-trial detention, and relational justice alternatives rooted in Sikolohiyang Pilipino.',
+        sourceType: 'baseline',
+        journalTier: 'non-predatory',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'ph-2026-sangco-sta',
+        scope: 'philippines',
+        timeline: 'Published: Jun 30, 2026 (Vol. 31, No. 2; submission/acceptance dates not publicly listed)',
+        title: 'A Spatial Analysis of Crime Trends and Solution Efficiency across Philippine Police Regional Offices',
+        authors: 'Resa Mae Sangco, Honylee Fritz Gumanoy, Felvic Vienes, Lady Sol Suazo, & Romeo Patan',
+        year: 2026,
+        month: 'June 2026',
+        journal: 'Science & Technology Asia',
+        volume: 'Vol. 31, No. 2, pp. 159–171',
+        publisher: 'Thammasat University',
+        indexing: 'Peer-Reviewed · Scopus & TCI Indexed',
+        subfield: 'Crime Mapping & Policing',
+        locale: 'All Philippine Police Regional Offices (National)',
+        doi: '10.70730/sta.v31i2.261745',
+        url: 'https://ph02.tci-thaijo.org/index.php/SciTechAsia/article/view/261745',
+        summary: 'Applies hotspot mapping, Global Moran’s I, and Spatial Lag Modeling to nationwide PNP crime data (Jan 2022–Sep 2023), identifying high spatial clustering in NCR, CALABARZON, and Central Visayas and linking crime trends to unemployment, population, and station density.',
+        sourceType: 'baseline',
+        journalTier: 'non-predatory',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'ph-2025-antojado-cjr',
+        scope: 'philippines',
+        timeline: 'Published: 2025 (Vol. 28, Issue 4; submission/acceptance dates not publicly listed on summary)',
+        title: "Towards 'sensorial justice': Autoethnographic reflections on the sensory politics of Duterte's war on drugs in the Philippines",
+        authors: 'Dwayne Antojado',
+        year: 2025,
+        month: '2025',
+        journal: 'Contemporary Justice Review',
+        volume: 'Vol. 28, Issue 4, pp. 379–394',
+        publisher: 'Taylor & Francis',
+        indexing: 'Peer-Reviewed · Scopus & Web of Science',
+        subfield: 'Drug Policy & Criminal Justice',
+        locale: 'Philippines (National)',
+        doi: '10.1080/10282580.2025.2527618',
+        url: 'https://doi.org/10.1080/10282580.2025.2527618',
+        summary: 'Autoethnographic criminological inquiry analyzing the sensory politics, fear, and everyday policing impacts of the Philippine anti-drug campaign, proposing a sensorial justice lens for penal reform.',
+        sourceType: 'baseline',
+        journalTier: 'non-predatory',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'ph-2024-deinla-ps',
+        scope: 'philippines',
+        timeline: 'Published: 2024 (Punishment & Society; submission/acceptance dates not publicly listed on summary)',
+        title: 'Punitiveness and atrocity: Why do some Filipinos support mass violence?',
+        authors: 'Imelda B. Deinla, Jurel K. Yap, Gabrielle Ann S. Mendoza, Kenneth J. Ballar, & C. L. Domingo',
+        year: 2024,
+        month: '2024',
+        journal: 'Punishment & Society',
+        volume: 'Vol. 27, Issue 2, pp. 296–314',
+        publisher: 'SAGE Publications',
+        indexing: 'Peer-Reviewed · Scopus Q1 & Web of Science (SSCI)',
+        subfield: 'Penal Populism & Violence',
+        locale: 'Philippines (National)',
+        doi: '10.1177/14624745241304967',
+        url: 'https://doi.org/10.1177/14624745241304967',
+        summary: 'Investigates the drivers of punitive public attitudes and support for harsh anti-crime violence in the Philippines, linking institutional distrust, perceived insecurity, and penal populism.',
+        sourceType: 'baseline',
+        journalTier: 'non-predatory',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'ph-2026-dizon-ijriss',
+        scope: 'philippines',
+        timeline: 'Submitted: Mar 20, 2026 → Accepted: Mar 25, 2026 (5-day turnaround) → Published: Apr 4, 2026',
+        title: 'Effectiveness of Body-Worn Cameras and Alternative Recording Devices in Law Enforcement Operations: Basis for Policy Enhancement',
+        authors: 'Nelson C. Dizon, Domingo P. Cabauatan Jr., & Cecille Mae C. Canilon',
+        year: 2026,
+        month: 'April 2026',
+        journal: 'International Journal of Research and Innovation in Social Science (IJRISS)',
+        volume: 'Vol. 10, Issue 3, pp. 3842–3852',
+        publisher: 'RSIS International',
+        indexing: 'Claims Peer Review · Not in Scopus/WoS/DOAJ (5-day acceptance)',
+        subfield: 'Policing & Law Enforcement Tech',
+        locale: 'North Caloocan City, Metro Manila, Philippines',
+        doi: '10.47772/IJRISS.2026.100300285',
+        url: 'https://rsisinternational.org/journals/ijriss/view/effectiveness-of-body-worn-cameras-and-alternative-recording-devices-in-law-enforcement-operations-basis-for-policy-enhancement',
+        summary: 'Quantitative survey of 150 PNP patrollers, investigators, and community stakeholders evaluating body-worn camera effectiveness under Supreme Court A.M. No. 21-06-08-SC, noting gains in documentation accuracy alongside acquisition, storage, and activation challenges.',
+        sourceType: 'baseline',
+        journalTier: 'predatory',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'ph-2026-padigos-ijriss',
+        scope: 'philippines',
+        timeline: 'Submitted: Jun 6, 2026 → Accepted: Jun 11, 2026 (5-day turnaround) → Published: Jun 16, 2026',
+        title: 'Challenges and Coping Strategies in the Implementation of College Education Behind Bars at Davao Prison and Penal Farm',
+        authors: 'Jenny Glen B. Padigos & Marilou D. Junsay',
+        year: 2026,
+        month: 'June 2026',
+        journal: 'International Journal of Research and Innovation in Social Science (IJRISS)',
+        volume: 'Vol. 10, Issue 6, pp. 29–45',
+        publisher: 'RSIS International',
+        indexing: 'Claims Peer Review · Not in Scopus/WoS/DOAJ (5-day acceptance)',
+        subfield: 'Corrections & Rehabilitation',
+        locale: 'Davao Prison and Penal Farm, Davao del Norte, Philippines',
+        doi: '10.47772/IJRISS.2026.100600004',
+        url: 'https://rsisinternational.org/journals/ijriss/view/challenges-and-coping-strategies-in-the-implementation-of-college-education-behind-bars-at-davao-prison-and-penal-farm',
+        summary: 'Qualitative case study interviewing 8 program coordinators and faculty delivering College Education Behind Bars (CEBB) at Davao Prison and Penal Farm, detailing funding, security, and workload barriers plus printed-module coping strategies.',
+        sourceType: 'baseline',
+        journalTier: 'predatory',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'ph-2026-marinduque-rg',
+        scope: 'philippines',
+        timeline: 'Posted on ResearchGate (No formal peer-review stage)',
+        title: 'Crime Reporting in Small Philippine Communities: The Role of Public Trust in Law Enforcement',
+        authors: 'ResearchGate Listed Authors (Gasan, Marinduque Study)',
+        year: 2025,
+        month: '2025',
+        journal: 'ResearchGate Upload (Working Paper / Unrefereed)',
+        volume: 'Publication ID 396928824',
+        publisher: 'ResearchGate',
+        indexing: 'Not Peer-Reviewed · Unrefereed Repository Upload',
+        subfield: 'Policing & Community Relations',
+        locale: 'Gasan, Marinduque, Philippines',
+        doi: '',
+        url: 'https://www.researchgate.net/publication/396928824_Crime_Reporting_in_Small_Philippine_Communities_The_Role_of_Public_Trust_in_Law_Enforcement',
+        summary: 'Descriptive-correlational survey examining how residents’ perceptions of PNP fairness, integrity, and effectiveness shape crime-reporting behavior and underreporting in a small Philippine municipality.',
+        sourceType: 'baseline',
+        journalTier: 'non-peer-reviewed',
+        bookmarked: false,
+        notes: ''
+      },
+      {
+        id: 'ph-2026-stamaria-rg',
+        scope: 'philippines',
+        timeline: 'Posted: Dec 8, 2026 (ResearchGate — unverified peer-review status)',
+        title: 'Level of Curfew Hour Implementation and Public Safety and Law Enforcement in Sta. Maria, Davao Occidental',
+        authors: 'ResearchGate Listed Authors (Davao Occidental Study)',
+        year: 2026,
+        month: 'December 2026',
+        journal: 'ResearchGate Upload (Unverified / Questionable Outlet)',
+        volume: 'Publication ID 394725101',
+        publisher: 'ResearchGate',
+        indexing: 'Not Peer-Reviewed · Unverified Repository Upload',
+        subfield: 'Juvenile Justice & Public Safety',
+        locale: 'Sta. Maria, Davao Occidental, Philippines',
+        doi: '',
+        url: 'https://www.researchgate.net/publication/394725101_Level_Of_Curfew_Hour_Implementation_and_Public_Safety_and_Law_Enforcement_in_Sta_Maria_Davao_Occidental',
+        summary: 'Correlational study assessing local minor-curfew implementation and perceived public safety and law enforcement performance in Sta. Maria, Davao Occidental.',
         sourceType: 'baseline',
         journalTier: 'non-peer-reviewed',
         bookmarked: false,
@@ -809,6 +1018,7 @@
 
     let state = {
       studies: [],
+      activeSheet: 'zamboanga',
       apiUrl: DEFAULT_SYNC_API,
       lastSync: null,
       search: '',
@@ -914,7 +1124,15 @@
             let changed = false;
             if (!cur.timeline && base.timeline) { cur.timeline = base.timeline; changed = true; }
             if (!cur.journalTier && base.journalTier) { cur.journalTier = base.journalTier; changed = true; }
+            if (!cur.scope) { cur.scope = base.scope || 'zamboanga'; changed = true; }
             if (changed) await idbPut(STORE_STUDIES, cur);
+          }
+        }
+        // Ensure any custom user/synced studies from prior versions default to zamboanga sheet
+        for (const rec of existing) {
+          if (!rec.scope) {
+            rec.scope = 'zamboanga';
+            await idbPut(STORE_STUDIES, rec);
           }
         }
         state.studies = existing;
@@ -923,6 +1141,9 @@
         const metaMap = Object.fromEntries(metaList.map(m => [m.key, m.value]));
         if (metaMap.apiUrl) state.apiUrl = metaMap.apiUrl;
         if (metaMap.lastSync) state.lastSync = metaMap.lastSync;
+        if (metaMap.activeSheet === 'philippines' || metaMap.activeSheet === 'zamboanga') {
+          state.activeSheet = metaMap.activeSheet;
+        }
       } else {
         dbLabel.textContent = 'Memory Fallback (Use Export to Save)';
         state.studies = BASELINE_STUDIES.map(s => ({ ...s }));
@@ -1073,6 +1294,12 @@
         doi: doiClean,
         url: String(raw.url || raw.articleurl || (doiClean ? 'https://doi.org/' + doiClean : '')).trim() || 'https://openalex.org/',
         summary: String(raw.summary || raw.keyfindings || raw.abstract || 'Imported peer-reviewed criminological record.').trim(),
+        scope: (function() {
+          const sc = String(raw.scope || raw.worksheet || raw.sheet || '').toLowerCase();
+          if (sc.includes('philippines') || sc.includes('national')) return 'philippines';
+          if (sc.includes('zamboanga') || sc.includes('region ix') || sc.includes('zampen')) return 'zamboanga';
+          return state.activeSheet || 'zamboanga';
+        })(),
         timeline: String(raw.timeline || raw.publicationtimeline || (raw.month ? 'Published: ' + raw.month : 'Published: ' + (raw.year || 'N/A'))).trim(),
         sourceType: raw.sourceType || defaultSource,
         journalTier: (function() {
@@ -1148,7 +1375,8 @@
         publisher,
         indexing: 'Peer-Reviewed · DOAJ / OpenAlex Verified Journal',
         subfield: 'Criminology & Security (Synced)',
-        locale: 'Zamboanga Peninsula, Philippines',
+        scope,
+        locale: scope === 'philippines' ? 'Philippines (National)' : 'Zamboanga Peninsula, Philippines',
         doi,
         url,
         summary: abstractText || 'Peer-reviewed journal article pulled via OpenAlex API sync. Open the published article link for full findings.',
@@ -1182,7 +1410,16 @@
     ];
 
     const ZAMPEN_LOCALE_REGEX = /(zamboanga|dipolog|dapitan|pagadian|ipil|sindangan|region\s*ix|zampen)/i;
-    const CRIM_TOPIC_REGEX = /(criminolog|crime|criminal|polic|jail|prison|inmate|detain|carceral|pdl|bjmp|traffick|violence|conflict|peacebuild|homicide|robbery|drug|narcotic|juvenile|delinquen|forensic|justice|offend|victim|abuse|insurgen|terrorism|extremis|kidnap|smuggl|maritime\s*security|cybercrime)/i;
+    const PH_LOCALE_REGEX = /(philippine|filipino|manila|cebu|davao|luzon|visayas|mindanao|barangay|\bpnp\b|\bbjmp\b|\bbucor\b|caloocan|quezon\s*city|ilocos|bicol|cagayan|zamboanga|marinduque|cavite|laguna)/i;
+    const CRIM_TOPIC_REGEX = /(criminolog|crime|criminal|polic|jail|prison|inmate|detain|carceral|pdl|bjmp|traffick|violence|conflict|peacebuild|homicide|robbery|drug|narcotic|juvenile|delinquen|forensic|justice|offend|victim|abuse|insurgen|terrorism|extremis|kidnap|smuggl|maritime\s*security|cybercrime|punishment|curfew)/i;
+
+    function getStudyScope(study) {
+      return (study && study.scope === 'philippines') ? 'philippines' : 'zamboanga';
+    }
+
+    function getActiveSheetStudies() {
+      return state.studies.filter(s => getStudyScope(s) === state.activeSheet);
+    }
 
     function isPreprintSource(journal, publisher, url) {
       const hay = `${journal || ''} ${publisher || ''} ${url || ''}`;
@@ -1201,9 +1438,11 @@
       return REPUTABLE_PUBLISHER_PATTERNS.some(rx => rx.test(hay));
     }
 
-    function isRelevantZamboangaCriminology(title, summary) {
+    function isRelevantZamboangaCriminology(title, summary, targetScope) {
       const text = `${title || ''} ${summary || ''}`;
-      return ZAMPEN_LOCALE_REGEX.test(text) && CRIM_TOPIC_REGEX.test(text);
+      const scope = targetScope || state.activeSheet || 'zamboanga';
+      const geoRx = scope === 'philippines' ? PH_LOCALE_REGEX : ZAMPEN_LOCALE_REGEX;
+      return geoRx.test(text) && CRIM_TOPIC_REGEX.test(text);
     }
 
     function getStudyTier(study) {
@@ -1214,7 +1453,8 @@
       return isPredatoryJournal(study && study.journal, study && study.publisher, study && study.url) ? 'predatory' : 'non-predatory';
     }
 
-    function mapCrossrefWork(item) {
+    function mapCrossrefWork(item, targetScope) {
+      const scope = targetScope || state.activeSheet || 'zamboanga';
       const title = Array.isArray(item.title) ? item.title[0] : item.title;
       if (!title) return null;
       const journal = Array.isArray(item['container-title']) ? item['container-title'][0] : (item['container-title'] || '');
@@ -1227,7 +1467,7 @@
       const year = Number(yearParts[0]) || new Date().getFullYear();
       if (year < 2022) return null;
       const rawAbstract = String(item.abstract || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420);
-      if (!isRelevantZamboangaCriminology(title, rawAbstract)) return null;
+      if (!isRelevantZamboangaCriminology(title, rawAbstract, scope)) return null;
 
       const isPreprint = isPreprintSource(journal, publisher, url) || String(item.type || '').includes('posted-content');
       const trusted = !isPreprint && isTrustedPeerReviewedSource(journal, publisher, false);
@@ -1257,7 +1497,8 @@
           ? 'Not Peer-Reviewed · Preprint / Working Paper'
           : (trusted ? 'Peer-Reviewed · Crossref Verified Publisher' : 'Claims Peer Review · Questionable / Unverified Journal'),
         subfield: 'Criminology & Criminal Justice (Web Update)',
-        locale: 'Zamboanga Peninsula, Philippines',
+        scope,
+        locale: scope === 'philippines' ? 'Philippines (National)' : 'Zamboanga Peninsula, Philippines',
         doi,
         url,
         summary: rawAbstract || 'Record discovered via live Crossref web search. Open the source link for full details.',
@@ -1268,13 +1509,16 @@
       };
     }
 
-    function filterOpenAlexWork(work) {
+    function filterOpenAlexWork(work, targetScope) {
+      const scope = targetScope || state.activeSheet || 'zamboanga';
       const mapped = mapOpenAlexWork(work);
       if (!mapped) return null;
       const source = work.primary_location && work.primary_location.source;
       const isDoaj = Boolean(source && source.is_in_doaj);
       if (mapped.year < 2022) return null;
-      if (!isRelevantZamboangaCriminology(mapped.title, mapped.summary)) return null;
+      if (!isRelevantZamboangaCriminology(mapped.title, mapped.summary, scope)) return null;
+      mapped.scope = scope;
+      mapped.locale = scope === 'philippines' ? 'Philippines (National)' : 'Zamboanga Peninsula, Philippines';
 
       const isPreprint = isPreprintSource(mapped.journal, mapped.publisher, mapped.url) || String(work.type || '').includes('preprint');
       const trusted = !isPreprint && isTrustedPeerReviewedSource(mapped.journal, mapped.publisher, isDoaj);
@@ -1317,12 +1561,21 @@
           state.apiUrl === DEFAULT_SYNC_API ||
           state.apiUrl.includes('api.openalex.org/works?search=%22Zamboanga%22');
 
+        const targetScope = state.activeSheet || 'zamboanga';
+        const scopeLabel = targetScope === 'philippines' ? 'Philippines (National)' : 'Zamboanga Peninsula';
+
         if (useDefaultMultiSearch) {
-          const urls = [
-            `https://api.openalex.org/works?search=%22Zamboanga%22+(crime+OR+policing+OR+prison+OR+jail+OR+trafficking+OR+criminology+OR+violence+OR+conflict)&filter=publication_year:2022-${currentYear},type:article,primary_location.source.type:journal,primary_location.source.is_in_doaj:true&per-page=25&sort=publication_year:desc`,
-            `https://api.openalex.org/works?search=(%22Zamboanga+Peninsula%22+OR+%22Zamboanga+City%22+OR+%22Dipolog%22+OR+%22Pagadian%22)+(criminology+OR+policing+OR+jail+OR+prison+OR+crime+OR+trafficking+OR+peacebuilding)&filter=publication_year:2022-${currentYear},type:article,primary_location.source.type:journal&per-page=25&sort=publication_year:desc`,
-            `https://api.crossref.org/works?query=Zamboanga+Peninsula+criminology+crime+policing+jail+trafficking&filter=from-pub-date:2022-01-01,type:journal-article&rows=20&sort=published&order=desc`
-          ];
+          const urls = targetScope === 'philippines'
+            ? [
+                `https://api.openalex.org/works?search=%22Philippines%22+(criminology+OR+policing+OR+prison+OR+jail+OR+crime+OR+trafficking+OR+%22Philippine+National+Police%22)&filter=publication_year:2022-${currentYear},type:article,primary_location.source.type:journal,primary_location.source.is_in_doaj:true&per-page=25&sort=publication_year:desc`,
+                `https://api.openalex.org/works?search=(%22Philippines%22+OR+%22Philippine+National+Police%22+OR+%22Philippine+jails%22)+(criminology+OR+policing+OR+incarceration+OR+crime+OR+punishment+OR+rehabilitation)&filter=publication_year:2022-${currentYear},type:article,primary_location.source.type:journal&per-page=25&sort=publication_year:desc`,
+                `https://api.crossref.org/works?query=Philippines+criminology+policing+crime+prison+jail+BJMP+PNP&filter=from-pub-date:2022-01-01,type:journal-article&rows=20&sort=published&order=desc`
+              ]
+            : [
+                `https://api.openalex.org/works?search=%22Zamboanga%22+(crime+OR+policing+OR+prison+OR+jail+OR+trafficking+OR+criminology+OR+violence+OR+conflict)&filter=publication_year:2022-${currentYear},type:article,primary_location.source.type:journal,primary_location.source.is_in_doaj:true&per-page=25&sort=publication_year:desc`,
+                `https://api.openalex.org/works?search=(%22Zamboanga+Peninsula%22+OR+%22Zamboanga+City%22+OR+%22Dipolog%22+OR+%22Pagadian%22)+(criminology+OR+policing+OR+jail+OR+prison+OR+crime+OR+trafficking+OR+peacebuilding)&filter=publication_year:2022-${currentYear},type:article,primary_location.source.type:journal&per-page=25&sort=publication_year:desc`,
+                `https://api.crossref.org/works?query=Zamboanga+Peninsula+criminology+crime+policing+jail+trafficking&filter=from-pub-date:2022-01-01,type:journal-article&rows=20&sort=published&order=desc`
+              ];
 
           const settled = await Promise.allSettled(
             urls.map(u => fetch(u, { headers: { Accept: 'application/json' } }).then(r => {
@@ -1337,10 +1590,10 @@
             const data = result.value;
             if (idx < 2 && Array.isArray(data.results)) {
               rawExamined += data.results.length;
-              incoming.push(...data.results.map(filterOpenAlexWork).filter(Boolean));
+              incoming.push(...data.results.map(w => filterOpenAlexWork(w, targetScope)).filter(Boolean));
             } else if (idx === 2 && data.message && Array.isArray(data.message.items)) {
               rawExamined += data.message.items.length;
-              incoming.push(...data.message.items.map(mapCrossrefWork).filter(Boolean));
+              incoming.push(...data.message.items.map(item => mapCrossrefWork(item, targetScope)).filter(Boolean));
             }
           });
 
@@ -1376,7 +1629,7 @@
         const predCount = incoming.filter(x => getStudyTier(x) === 'predatory').length;
         const nonPrCount = incoming.filter(x => getStudyTier(x) === 'non-peer-reviewed').length;
         const summaryMsg = useDefaultMultiSearch
-          ? `Web search complete (2022–${currentYear}): checked ${sourcesChecked} indexes (OpenAlex & Crossref), screened ${rawExamined} candidates (${nonPredCount} non-predatory, ${predCount} predatory/questionable, ${nonPrCount} non-peer-reviewed; ${filteredOut} off-topic excluded), and saved ${added} new ${added === 1 ? 'study' : 'studies'} to IndexedDB.`
+          ? `[${scopeLabel}] Web search complete (2022–${currentYear}): checked ${sourcesChecked} indexes (OpenAlex & Crossref), screened ${rawExamined} candidates (${nonPredCount} non-predatory, ${predCount} predatory/questionable, ${nonPrCount} non-peer-reviewed; ${filteredOut} off-topic excluded), and saved ${added} new ${added === 1 ? 'study' : 'studies'} to IndexedDB.`
           : `Custom feed sync complete: saved ${added} new ${added === 1 ? 'record' : 'records'} to IndexedDB.`;
 
         bannerText.textContent = summaryMsg;
@@ -1419,12 +1672,16 @@
     }
 
     function exportCsv() {
-      const headers = ['Year', 'Journal Classification', 'Publication Timeline', 'Title', 'Authors', 'Journal', 'Volume', 'Publisher', 'Indexing', 'Subfield', 'Locale', 'DOI', 'URL', 'Summary', 'Bookmarked', 'Personal Notes'];
+      const sheetStudies = getActiveSheetStudies();
+      const sheetName = state.activeSheet === 'philippines' ? 'Philippines (National)' : 'Zamboanga Peninsula';
+      const fileSlug = state.activeSheet === 'philippines' ? 'philippines_criminology_repository.csv' : 'zamboanga_criminology_repository.csv';
+      const headers = ['Worksheet', 'Year', 'Journal Classification', 'Publication Timeline', 'Title', 'Authors', 'Journal', 'Volume', 'Publisher', 'Indexing', 'Subfield', 'Locale', 'DOI', 'URL', 'Summary', 'Bookmarked', 'Personal Notes'];
       const esc = v => `"${String(v || '').replace(/"/g, '""')}"`;
       const tierLabel = t => t === 'non-peer-reviewed'
         ? 'Not Peer-Reviewed (Preprint / Questionable Outlet)'
         : (t === 'predatory' ? 'Predatory / Questionable Journal (Peer-Reviewed)' : 'Non-Predatory Journal');
-      const rows = state.studies.map(s => [
+      const rows = sheetStudies.map(s => [
+        getStudyScope(s) === 'philippines' ? 'Philippines (National)' : 'Zamboanga Peninsula',
         s.year,
         tierLabel(getStudyTier(s)),
         s.timeline || ('Published: ' + (s.month || s.year)),
@@ -1432,36 +1689,70 @@
         s.subfield, s.locale, s.doi || '', s.url, s.summary,
         s.bookmarked ? 'Yes' : 'No', s.notes || ''
       ].map(esc).join(','));
-      downloadFile('zamboanga_criminology_repository.csv', [headers.map(esc).join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
-      showToast(`Exported ${state.studies.length} studies as CSV`);
+      downloadFile(fileSlug, [headers.map(esc).join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+      showToast(`Exported ${sheetStudies.length} ${sheetName} studies as CSV`);
     }
 
     // --- Rendering ---
+    function updateWorksheetTabsUI() {
+      const zCount = state.studies.filter(s => getStudyScope(s) === 'zamboanga').length;
+      const phCount = state.studies.filter(s => getStudyScope(s) === 'philippines').length;
+      document.getElementById('tab-count-zamboanga').textContent = String(zCount);
+      document.getElementById('tab-count-philippines').textContent = String(phCount);
+
+      ['zamboanga', 'philippines'].forEach(sheet => {
+        const btn = document.getElementById('tab-sheet-' + sheet);
+        const accent = btn.querySelector('.tab-accent');
+        const badge = document.getElementById('tab-count-' + sheet);
+        const isActive = state.activeSheet === sheet;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive) {
+          btn.className = 'worksheet-tab group relative inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold border border-b-0 transition whitespace-nowrap bg-slate-50 text-slate-950 border-slate-300 shadow-xs';
+          accent.classList.remove('hidden');
+          badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800';
+        } else {
+          btn.className = 'worksheet-tab group relative inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-xs sm:text-sm font-semibold border border-b-0 transition whitespace-nowrap bg-slate-200/70 text-slate-600 border-transparent hover:bg-slate-100 hover:text-slate-900';
+          accent.classList.add('hidden');
+          badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-300/80 text-slate-700';
+        }
+      });
+
+      const indicator = document.getElementById('active-sheet-indicator');
+      if (indicator) {
+        indicator.textContent = state.activeSheet === 'philippines'
+          ? 'Active Sheet: Philippines (National)'
+          : 'Active Sheet: Zamboanga Peninsula (Region IX)';
+      }
+    }
+
     function populateFilterOptions() {
-      const years = [...new Set(state.studies.map(s => Number(s.year)))].filter(Boolean).sort((a, b) => b - a);
-      const subfields = [...new Set(state.studies.map(s => s.subfield))].filter(Boolean).sort();
+      const sheetStudies = getActiveSheetStudies();
+      const years = [...new Set(sheetStudies.map(s => Number(s.year)))].filter(Boolean).sort((a, b) => b - a);
+      const subfields = [...new Set(sheetStudies.map(s => s.subfield))].filter(Boolean).sort();
 
       const yearSelect = document.getElementById('select-year');
       const prevYear = state.year;
       yearSelect.innerHTML = '<option value="all">All Years</option>' +
         years.map(y => `<option value="${y}">${y}</option>`).join('');
       yearSelect.value = years.map(String).includes(prevYear) ? prevYear : 'all';
+      state.year = yearSelect.value;
 
       const subSelect = document.getElementById('select-subfield');
       const prevSub = state.subfield;
       subSelect.innerHTML = '<option value="all">All Subfields</option>' +
         subfields.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
       subSelect.value = subfields.includes(prevSub) ? prevSub : 'all';
+      state.subfield = subSelect.value;
     }
 
     function getFilteredStudies() {
       const q = state.search.trim().toLowerCase();
-      let list = state.studies.filter(s => {
+      let list = getActiveSheetStudies().filter(s => {
         if (state.year !== 'all' && String(s.year) !== String(state.year)) return false;
         if (state.subfield !== 'all' && s.subfield !== state.subfield) return false;
         if (state.bookmarkedOnly && !s.bookmarked) return false;
         if (q) {
-          const hay = [s.title, s.authors, s.journal, s.publisher, s.indexing, s.subfield, s.locale, s.doi, s.summary, s.notes || '']
+          const hay = [s.title, s.authors, s.journal, s.publisher, s.indexing, s.subfield, s.locale, s.doi, s.summary, s.timeline || '', s.notes || '']
             .join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -1475,10 +1766,11 @@
     }
 
     function renderKPIs(filtered) {
-      const total = state.studies.length;
-      const addedCount = state.studies.filter(s => s.sourceType !== 'baseline').length;
-      const bookmarkedCount = state.studies.filter(s => s.bookmarked).length;
-      const notesCount = state.studies.filter(s => s.notes && s.notes.trim()).length;
+      const sheetStudies = getActiveSheetStudies();
+      const total = sheetStudies.length;
+      const addedCount = sheetStudies.filter(s => s.sourceType !== 'baseline').length;
+      const bookmarkedCount = sheetStudies.filter(s => s.bookmarked).length;
+      const notesCount = sheetStudies.filter(s => s.notes && s.notes.trim()).length;
 
       document.getElementById('kpi-total').textContent = String(total);
       document.getElementById('kpi-filtered-note').textContent =
@@ -1486,16 +1778,18 @@
       document.getElementById('kpi-added').textContent = String(addedCount);
       document.getElementById('kpi-bookmarked').textContent = String(bookmarkedCount);
       document.getElementById('kpi-notes-count').textContent = `${notesCount} with personal notes`;
+      const sheetLabel = state.activeSheet === 'philippines' ? 'Philippines' : 'Zamboanga Peninsula';
       document.getElementById('results-count').textContent =
-        `Showing ${filtered.length} of ${total} peer-reviewed ${total === 1 ? 'study' : 'studies'}`;
+        `Showing ${filtered.length} of ${total} ${sheetLabel} ${total === 1 ? 'study' : 'studies'}`;
     }
 
     function renderCharts() {
+      const sheetStudies = getActiveSheetStudies();
       const yearLabels = ['2022', '2023', '2024', '2025', '2026'];
-      const yearCounts = yearLabels.map(y => state.studies.filter(s => String(s.year) === y).length);
+      const yearCounts = yearLabels.map(y => sheetStudies.filter(s => String(s.year) === y).length);
 
       const subMap = {};
-      state.studies.forEach(s => { subMap[s.subfield] = (subMap[s.subfield] || 0) + 1; });
+      sheetStudies.forEach(s => { subMap[s.subfield] = (subMap[s.subfield] || 0) + 1; });
       const subLabels = Object.keys(subMap);
       const subCounts = subLabels.map(k => subMap[k]);
 
@@ -1708,6 +2002,7 @@
     }
 
     function renderAll() {
+      updateWorksheetTabsUI();
       populateFilterOptions();
       const filtered = getFilteredStudies();
       renderKPIs(filtered);
@@ -1967,7 +2262,24 @@
 
     const addModal = document.getElementById('add-modal');
     function closeAddModal() { addModal.classList.add('hidden'); addModal.classList.remove('flex'); }
-    document.getElementById('btn-open-add').addEventListener('click', () => { addModal.classList.remove('hidden'); addModal.classList.add('flex'); });
+    document.querySelectorAll('.worksheet-tab').forEach(tabBtn => {
+      tabBtn.addEventListener('click', async () => {
+        const nextSheet = tabBtn.getAttribute('data-sheet');
+        if (!nextSheet || nextSheet === state.activeSheet) return;
+        state.activeSheet = nextSheet;
+        state.year = 'all';
+        state.subfield = 'all';
+        await idbPut(STORE_META, { key: 'activeSheet', value: nextSheet });
+        renderAll();
+      });
+    });
+
+    document.getElementById('btn-open-add').addEventListener('click', () => {
+      const scopeSel = document.getElementById('f-scope');
+      if (scopeSel) scopeSel.value = state.activeSheet || 'zamboanga';
+      addModal.classList.remove('hidden');
+      addModal.classList.add('flex');
+    });
     document.getElementById('btn-close-add').addEventListener('click', closeAddModal);
     document.getElementById('btn-cancel-add').addEventListener('click', closeAddModal);
     addModal.addEventListener('click', e => { if (e.target.id === 'add-modal') closeAddModal(); });
@@ -1976,6 +2288,7 @@
       e.preventDefault();
       const newStudy = {
         id: 'user-' + Date.now(),
+        scope: document.getElementById('f-scope').value || state.activeSheet || 'zamboanga',
         title: document.getElementById('f-title').value.trim(),
         authors: document.getElementById('f-authors').value.trim(),
         year: Number(document.getElementById('f-year').value),
