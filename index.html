@@ -208,13 +208,13 @@
       </div>
       <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
         <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Peer-Reviewed</p>
-        <p class="text-2xl sm:text-3xl font-bold text-indigo-600 mt-1">100%</p>
+        <p id="kpi-peer-reviewed-pct" class="text-2xl sm:text-3xl font-bold text-indigo-600 mt-1">100%</p>
         <p class="text-xs text-slate-500 mt-1">Scopus / WoS / DOAJ</p>
       </div>
       <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
         <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Synced / Imported</p>
         <p id="kpi-added" class="text-2xl sm:text-3xl font-bold text-sky-600 mt-1">0</p>
-        <p class="text-xs text-slate-500 mt-1">Beyond 6 baseline studies</p>
+        <p id="kpi-baseline-note" class="text-xs text-slate-500 mt-1">Beyond baseline studies</p>
       </div>
       <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
         <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Bookmarked</p>
@@ -1612,7 +1612,8 @@
       return words.filter(Boolean).join(' ').slice(0, 420);
     }
 
-    function mapOpenAlexWork(work) {
+    function mapOpenAlexWork(work, targetScope) {
+      const scope = targetScope || state.activeSheet || 'zamboanga';
       const title = work.display_name || work.title;
       if (!title) return null;
       const source = work.primary_location && work.primary_location.source;
@@ -1807,7 +1808,7 @@
 
     function filterOpenAlexWork(work, targetScope) {
       const scope = targetScope || state.activeSheet || 'zamboanga';
-      const mapped = mapOpenAlexWork(work);
+      const mapped = mapOpenAlexWork(work, scope);
       if (!mapped) return null;
       const source = work.primary_location && work.primary_location.source;
       const isDoaj = Boolean(source && source.is_in_doaj);
@@ -1886,22 +1887,32 @@
           const urls = scopeUrlMap[targetScope] || scopeUrlMap['zamboanga'];
 
           const settled = await Promise.allSettled(
-            urls.map(u => fetch(u, { headers: { Accept: 'application/json' } }).then(r => {
+            urls.map(u => fetch(u).then(r => {
               if (!r.ok) throw new Error('HTTP ' + r.status);
               return r.json();
             }))
           );
 
           settled.forEach((result, idx) => {
-            if (result.status !== 'fulfilled' || !result.value) return;
+            if (result.status !== 'fulfilled' || !result.value || result.value.offline) return;
             sourcesChecked++;
             const data = result.value;
             if (idx < 2 && Array.isArray(data.results)) {
               rawExamined += data.results.length;
-              incoming.push(...data.results.map(w => filterOpenAlexWork(w, targetScope)).filter(Boolean));
+              data.results.forEach(w => {
+                try {
+                  const mapped = filterOpenAlexWork(w, targetScope);
+                  if (mapped) incoming.push(mapped);
+                } catch (_) {}
+              });
             } else if (idx === 2 && data.message && Array.isArray(data.message.items)) {
               rawExamined += data.message.items.length;
-              incoming.push(...data.message.items.map(item => mapCrossrefWork(item, targetScope)).filter(Boolean));
+              data.message.items.forEach(item => {
+                try {
+                  const mapped = mapCrossrefWork(item, targetScope);
+                  if (mapped) incoming.push(mapped);
+                } catch (_) {}
+              });
             }
           });
 
@@ -1918,7 +1929,7 @@
             const json = JSON.parse(text);
             if (Array.isArray(json.results)) {
               rawExamined = json.results.length;
-              incoming = json.results.map(filterOpenAlexWork).filter(Boolean);
+              incoming = json.results.map(w => filterOpenAlexWork(w, targetScope)).filter(Boolean);
             } else if (Array.isArray(json.studies)) {
               incoming = json.studies;
             } else if (Array.isArray(json)) {
@@ -1948,7 +1959,7 @@
           ? `Added ${added} new peer-reviewed ${added === 1 ? 'study' : 'studies'} from the web`
           : 'Web search complete — repository is already up to date (0 new studies)');
       } catch (err) {
-        showToast('Web update failed: check your internet connection or API URL');
+        showToast('Web update failed: ' + (err && err.message ? err.message : 'check your internet connection or API URL'));
       } finally {
         state.syncing = false;
         icon.classList.remove('animate-spin-fast');
@@ -2081,6 +2092,13 @@
       document.getElementById('kpi-total').textContent = String(total);
       document.getElementById('kpi-filtered-note').textContent =
         filtered.length === total ? 'Showing all records' : `Showing ${filtered.length} filtered`;
+      const baselineCount = sheetStudies.filter(s => s.sourceType === 'baseline').length;
+      const peerReviewedCount = sheetStudies.filter(s => getStudyTier(s) !== 'non-peer-reviewed').length;
+      const prPct = total ? Math.round((peerReviewedCount / total) * 100) : 0;
+      const prEl = document.getElementById('kpi-peer-reviewed-pct');
+      if (prEl) prEl.textContent = prPct + '%';
+      const baseNoteEl = document.getElementById('kpi-baseline-note');
+      if (baseNoteEl) baseNoteEl.textContent = `Beyond ${baselineCount} baseline ${baselineCount === 1 ? 'study' : 'studies'}`;
       document.getElementById('kpi-added').textContent = String(addedCount);
       document.getElementById('kpi-bookmarked').textContent = String(bookmarkedCount);
       document.getElementById('kpi-notes-count').textContent = `${notesCount} with personal notes`;
