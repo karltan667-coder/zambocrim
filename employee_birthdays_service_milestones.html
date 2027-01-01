@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Milestones" />
+  <meta name="theme-color" content="#059669" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23047857%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%2242%22%20width%3D%22112%22%20height%3D%22106%22%20rx%3D%2218%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M34%2060a18%2018%200%200%201%2018-18h76a18%2018%200%200%201%2018%2018v18H34V60z%22%20fill%3D%22%23065f46%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2230%22%20width%3D%2210%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23d1fae5%22%2F%3E%3Crect%20x%3D%22112%22%20y%3D%2230%22%20width%3D%2210%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23d1fae5%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22112%22%20r%3D%2220%22%20fill%3D%22%23fef3c7%22%2F%3E%3Cpath%20d%3D%22M90%2098l4.5%209.1%2010%201.5-7.2%207%201.7%2010-9-4.7-9%204.7%201.7-10-7.2-7%2010-1.5L90%2098z%22%20fill%3D%22%23d97706%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23059669%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23047857%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%2242%22%20width%3D%22112%22%20height%3D%22106%22%20rx%3D%2218%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M34%2060a18%2018%200%200%201%2018-18h76a18%2018%200%200%201%2018%2018v18H34V60z%22%20fill%3D%22%23065f46%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%2230%22%20width%3D%2210%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23d1fae5%22%2F%3E%3Crect%20x%3D%22112%22%20y%3D%2230%22%20width%3D%2210%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23d1fae5%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22112%22%20r%3D%2220%22%20fill%3D%22%23fef3c7%22%2F%3E%3Cpath%20d%3D%22M90%2098l4.5%209.1%2010%201.5-7.2%207%201.7%2010-9-4.7-9%204.7%201.7-10-7.2-7%2010-1.5L90%2098z%22%20fill%3D%22%23d97706%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Employee%20Records%20%26%20Milestones%22%2C%20%22short_name%22%3A%20%22Milestones%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23f3f6f4%22%2C%20%22theme_color%22%3A%20%22%23059669%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520180%2520180%2522%253E%253Cdefs%253E%253ClinearGradient%2520id%253D%2522g%2522%2520x1%253D%25220%2522%2520y1%253D%25220%2522%2520x2%253D%25221%2522%2520y2%253D%25221%2522%253E%253Cstop%2520offset%253D%25220%2525%2522%2520stop-color%253D%2522%2523059669%2522%252F%253E%253Cstop%2520offset%253D%2522100%2525%2522%2520stop-color%253D%2522%2523047857%2522%252F%253E%253C%252FlinearGradient%253E%253C%252Fdefs%253E%253Crect%2520width%253D%2522180%2522%2520height%253D%2522180%2522%2520rx%253D%252240%2522%2520fill%253D%2522url%2528%2523g%2529%2522%252F%253E%253Crect%2520x%253D%252234%2522%2520y%253D%252242%2522%2520width%253D%2522112%2522%2520height%253D%2522106%2522%2520rx%253D%252218%2522%2520fill%253D%2522%2523ffffff%2522%252F%253E%253Cpath%2520d%253D%2522M34%252060a18%252018%25200%25200%25201%252018-18h76a18%252018%25200%25200%25201%252018%252018v18H34V60z%2522%2520fill%253D%2522%2523065f46%2522%252F%253E%253Crect%2520x%253D%252258%2522%2520y%253D%252230%2522%2520width%253D%252210%2522%2520height%253D%252224%2522%2520rx%253D%25225%2522%2520fill%253D%2522%2523d1fae5%2522%252F%253E%253Crect%2520x%253D%2522112%2522%2520y%253D%252230%2522%2520width%253D%252210%2522%2520height%253D%252224%2522%2520rx%253D%25225%2522%2520fill%253D%2522%2523d1fae5%2522%252F%253E%253Ccircle%2520cx%253D%252290%2522%2520cy%253D%2522112%2522%2520r%253D%252220%2522%2520fill%253D%2522%2523fef3c7%2522%252F%253E%253Cpath%2520d%253D%2522M90%252098l4.5%25209.1%252010%25201.5-7.2%25207%25201.7%252010-9-4.7-9%25204.7%25201.7-10-7.2-7%252010-1.5L90%252098z%2522%2520fill%253D%2522%2523d97706%2522%252F%253E%253C%252Fsvg%253E%22%2C%20%22sizes%22%3A%20%22180x180%20512x512%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D" />
+  <title>Employee Birthdays & Service Milestones</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f3f6f4;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-tap-highlight-color: transparent;
+    }
+    header {
+      padding-top: env(safe-area-inset-top);
+    }
+
+    /* Live Tear-Off Calendar Icon */
+    .cal-icon-btn {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      width: 56px;
+      height: 58px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 -2px 0 rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .cal-icon-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+      border-color: #059669;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.18), inset 0 -2px 0 rgba(15, 23, 42, 0.06);
+    }
+    .cal-icon-btn:active {
+      transform: scale(0.97);
+    }
+    .cal-icon-btn .cal-rings {
+      position: absolute;
+      top: 2px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 0 11px;
+      z-index: 2;
+    }
+    .cal-icon-btn .cal-ring {
+      width: 4px;
+      height: 7px;
+      background: #ffffff;
+      border-radius: 99px;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+    }
+    .cal-icon-top {
+      width: 100%;
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-top: 7px;
+      padding-bottom: 2px;
+      text-align: center;
+      line-height: 1;
+    }
+    .cal-icon-day {
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.08;
+      margin-top: 3px;
+    }
+    .cal-icon-dow {
+      font-size: 8px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    /* Expanding Calendar Modal Animation */
+    .cal-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .cal-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .cal-modal-card {
+      width: 100%;
+      max-width: 410px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.35);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      transform: scale(0.28) translate(-120px, -120px);
+      opacity: 0;
+      transition: transform 0.32s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.22s ease;
+    }
+    .cal-modal-backdrop.open .cal-modal-card {
+      transform: scale(1) translate(0, 0);
+      opacity: 1;
+    }
+
+    /* Excel-like Spreadsheet Grid */
+    .sheet-scroll {
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: calc(100vh - 280px);
+      min-height: 260px;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.excel-table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+      min-width: 720px;
+      font-size: 13px;
+    }
+    table.excel-table th,
+    table.excel-table td {
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    table.excel-table th:last-child,
+    table.excel-table td:last-child {
+      border-right: none;
+    }
+    table.excel-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #e2e8f0;
+      border-top: 1px solid #cbd5e1;
+      border-bottom: 2px solid #cbd5e1;
+      color: #334155;
+      font-weight: 700;
+      font-size: 12px;
+      text-align: left;
+      padding: 10px 12px;
+    }
+    table.excel-table tbody td {
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+    table.excel-table tbody tr:hover td {
+      background: #f8fafc;
+    }
+    .col-sticky-num {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+      width: 44px;
+      min-width: 44px;
+      text-align: center !important;
+      background: #f8fafc !important;
+    }
+    thead th.col-sticky-num {
+      z-index: 30;
+      background: #e2e8f0 !important;
+    }
+    @keyframes bellPulse {
+      0%, 100% { transform: rotate(0deg); }
+      15% { transform: rotate(14deg); }
+      30% { transform: rotate(-12deg); }
+      45% { transform: rotate(8deg); }
+      60% { transform: rotate(-6deg); }
+      75% { transform: rotate(0deg); }
+    }
+    .bell-ringing {
+      animation: bellPulse 1.8s ease-in-out infinite;
+    }
+    .sheet-scroll::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    .sheet-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .sheet-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 99px;
+    }
+    .sheet-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast-item {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: toastIn 0.2s ease;
+    }
+    @keyframes toastIn {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @media (max-width: 640px) {
+      .cal-modal-card {
+        transform: scale(0.45) translateY(-60px);
+      }
+      .sheet-scroll {
+        max-height: calc(100vh - 330px);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-[1400px] mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Expanding Calendar Icon + Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="calendarIconBtn"
+          type="button"
+          class="cal-icon-btn"
+          title="Tap to expand calendar & choose a date"
+          aria-label="Open calendar date picker"
+        >
+          <span class="cal-rings">
+            <span class="cal-ring"></span>
+            <span class="cal-ring"></span>
+          </span>
+          <span id="calIconMonth" class="cal-icon-top">JAN</span>
+          <span id="calIconDay" class="cal-icon-day">1</span>
+          <span id="calIconDow" class="cal-icon-dow">FRI</span>
+        </button>
+
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight truncate">
+            Employee Records & Milestones
+          </h1>
+          <div class="flex items-center gap-1.5 mt-0.5 flex-wrap text-xs sm:text-sm">
+            <span class="text-slate-500">Checking alerts from:</span>
+            <span id="refDateLabel" class="font-semibold text-slate-800"></span>
+            <span class="text-slate-300">•</span>
+            <button id="jumpTodayBtn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition" title="Sync date with this device">
+              <span id="deviceSyncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="deviceSyncLabel">Synced to device</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Primary Actions -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="installHelpBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-700 border border-slate-300 text-xs font-semibold transition" title="How to install on iPad">
+          <i data-lucide="tablet-smartphone" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Install on iPad</span>
+        </button>
+        <button id="alertsBellBtn" type="button" class="relative inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white hover:bg-amber-50 text-slate-700 border border-slate-300 transition" title="Upcoming Birthdays & 5-Year Service Milestones">
+          <i id="alertsBellIcon" data-lucide="bell" class="w-4 h-4"></i>
+          <span id="alertsBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+        </button>
+        <button id="openAddEmpBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <span>Add Employee</span>
+        </button>
+        <input id="importExcelInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+        <button id="importExcelBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-emerald-50 text-emerald-700 border border-emerald-300 text-xs sm:text-sm font-semibold transition" title="Import from Excel (.xlsx, .xls) or CSV">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Import Excel</span>
+        </button>
+        <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Export CSV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[1400px] w-full mx-auto px-3 sm:px-6 py-4 flex-1 flex flex-col gap-3">
+
+    <!-- KPI Summary Row -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+      <div class="bg-white rounded-xl border border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm">
+        <div>
+          <p class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Total Employees</p>
+          <p id="kpiTotalEmp" class="text-2xl font-bold text-slate-900 leading-tight mt-0.5">0</p>
+        </div>
+        <div class="w-10 h-10 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+          <i data-lucide="users" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-amber-200 px-4 py-3 flex items-center justify-between shadow-sm">
+        <div>
+          <p class="text-[11px] font-medium text-amber-700 uppercase tracking-wider">Birthdays (Next 1 Month)</p>
+          <p id="kpiBirthdays" class="text-2xl font-bold text-amber-700 leading-tight mt-0.5">0</p>
+        </div>
+        <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+          <i data-lucide="cake" class="w-5 h-5"></i>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-indigo-200 px-4 py-3 flex items-center justify-between shadow-sm">
+        <div>
+          <p class="text-[11px] font-medium text-indigo-700 uppercase tracking-wider">5-Year Milestones (Next 1 Month)</p>
+          <p id="kpiMilestones" class="text-2xl font-bold text-indigo-700 leading-tight mt-0.5">0</p>
+        </div>
+        <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <i data-lucide="award" class="w-5 h-5"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Birthdays & 5-Year Milestone Alerts Banner -->
+    <section id="alertsBanner" class="hidden rounded-xl border border-amber-300 bg-gradient-to-r from-amber-50 via-white to-indigo-50 px-4 py-3 shadow-sm flex-col gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <i data-lucide="alarm-clock" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Upcoming Birthdays & 5-Year Milestones (1-Month Prior Alert)</p>
+            <p id="alertsBannerSubtitle" class="text-[11px] text-slate-600 leading-tight mt-0.5"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="playAlarmBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>Play Alarm</span>
+          </button>
+          <button id="openAlertsModalBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-semibold transition">
+            <span>View All</span>
+          </button>
+          <button id="dismissBannerBtn" type="button" class="p-1 rounded-lg hover:bg-slate-200/60 text-slate-500" title="Dismiss banner">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="alertsBannerPills" class="flex flex-wrap gap-1.5"></div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search name or branch..."
+            class="pl-8 pr-3 py-1.5 w-48 sm:w-56 text-xs sm:text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+          />
+        </div>
+
+        <select
+          id="branchFilterSelect"
+          class="px-2.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500"
+          aria-label="Filter by branch"
+        >
+          <option value="all">All Branches</option>
+          <option value="Dipolog">Dipolog</option>
+          <option value="Ipil">Ipil</option>
+          <option value="Liloy">Liloy</option>
+          <option value="Dapitan">Dapitan</option>
+        </select>
+
+        <div class="inline-flex rounded-lg border border-slate-300 p-0.5 bg-slate-50">
+          <button type="button" data-filter="all" class="filter-pill px-2.5 py-1 rounded-md text-xs font-semibold transition bg-white text-slate-900 shadow-sm">All</button>
+          <button type="button" data-filter="birthday" class="filter-pill px-2.5 py-1 rounded-md text-xs font-semibold transition text-slate-600 hover:text-slate-900">Upcoming Birthday</button>
+          <button type="button" data-filter="milestone" class="filter-pill px-2.5 py-1 rounded-md text-xs font-semibold transition text-slate-600 hover:text-slate-900">5-Yr Milestone</button>
+        </div>
+      </div>
+
+      <span class="text-xs text-slate-500 font-medium hidden md:inline">
+        Sorted A–Z by Surname • Double-click any row to edit
+      </span>
+    </section>
+
+    <!-- Excel-Like Data Sheet -->
+    <section class="bg-white rounded-xl border border-slate-300 shadow-sm overflow-hidden flex-1 flex flex-col">
+      <div class="sheet-scroll">
+        <table class="excel-table" id="employeeTable">
+          <thead>
+            <tr>
+              <th class="col-sticky-num">#</th>
+              <th>Employee Name <span class="font-normal text-slate-500">(A–Z Surname)</span></th>
+              <th>Branch</th>
+              <th>Birthday</th>
+              <th>Start Date</th>
+              <th>Years of Service</th>
+              <th>Upcoming Alert (1-Mo Prior)</th>
+              <th style="width: 90px; text-align: center;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="hidden py-14 px-4 text-center">
+        <i data-lucide="search-x" class="w-9 h-9 text-slate-300 mx-auto mb-2"></i>
+        <p class="text-sm font-semibold text-slate-700">No matching employees</p>
+        <p class="text-xs text-slate-500 mt-0.5">Try clearing your search or filter, or click Add Employee.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Expanding Interactive Calendar Modal -->
+  <div id="calModalBackdrop" class="cal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="calModalTitle">
+    <div class="cal-modal-card" id="calModalCard">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest font-semibold text-emerald-100">Choose a Date</p>
+          <h2 id="calModalTitle" class="text-xl font-bold leading-tight mt-0.5">January 2027</h2>
+        </div>
+        <button id="closeCalBtn" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition" aria-label="Close calendar">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-1">
+            <button id="calPrevYearBtn" type="button" class="px-2 py-1 rounded-md hover:bg-slate-100 text-slate-600 text-xs font-semibold" title="Previous year">«</button>
+            <button id="calPrevMonthBtn" type="button" class="p-1.5 rounded-md hover:bg-slate-100 text-slate-700" title="Previous month">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <button id="calTodayBtn" type="button" class="px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition">
+            Today
+          </button>
+          <div class="flex items-center gap-1">
+            <button id="calNextMonthBtn" type="button" class="p-1.5 rounded-md hover:bg-slate-100 text-slate-700" title="Next month">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+            <button id="calNextYearBtn" type="button" class="px-2 py-1 rounded-md hover:bg-slate-100 text-slate-600 text-xs font-semibold" title="Next year">»</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 mb-1 text-center text-[11px] font-semibold text-slate-400">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <div id="calDaysGrid" class="grid grid-cols-7 gap-1"></div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-600">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Birthday</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-600"></span> 5-Year Milestone</span>
+          <span class="text-slate-400">Tap any date</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Employee Modal -->
+  <div id="empModalBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 id="empModalTitle" class="text-base font-bold text-slate-900">Add Employee</h2>
+        <button id="closeEmpModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="empForm" class="p-5 flex flex-col gap-3.5">
+        <div class="grid grid-cols-1 gap-2.5">
+          <div>
+            <label for="empSurnameInput" class="block text-xs font-semibold text-slate-700 mb-1">Surname *</label>
+            <input id="empSurnameInput" type="text" required placeholder="e.g. Cruz" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="empGivenNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Given Name *</label>
+              <input id="empGivenNameInput" type="text" required placeholder="e.g. Elena" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+            </div>
+            <div>
+              <label for="empMiddleNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Middle Name</label>
+              <input id="empMiddleNameInput" type="text" placeholder="e.g. Reyes" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+            </div>
+          </div>
+          <p id="surnamePreview" class="text-[11px] text-slate-500">Auto-sorted alphabetically by surname.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="empBirthdateInput" class="block text-xs font-semibold text-slate-700 mb-1">Birthdate *</label>
+            <input id="empBirthdateInput" type="date" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="empStartDateInput" class="block text-xs font-semibold text-slate-700 mb-1">Starting Date of Work *</label>
+            <input id="empStartDateInput" type="date" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+          </div>
+        </div>
+        <div>
+          <label for="empBranchInput" class="block text-xs font-semibold text-slate-700 mb-1">Branch *</label>
+          <select id="empBranchInput" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500">
+            <option value="" disabled selected>Select a branch...</option>
+            <option value="Dipolog">Dipolog</option>
+            <option value="Ipil">Ipil</option>
+            <option value="Liloy">Liloy</option>
+            <option value="Dapitan">Dapitan</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelEmpModalBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Alerts Center Modal -->
+  <div id="alertsModalBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest font-semibold text-amber-100">1-Month Prior Alerts</p>
+          <h2 class="text-lg font-bold leading-tight mt-0.5">Birthdays & 5-Year Service Milestones</h2>
+        </div>
+        <button id="closeAlertsModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 text-xs">
+        <span class="text-slate-600">Alerts trigger starting <strong>1 calendar month before</strong> the event.</span>
+        <button id="modalPlayAlarmBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold transition shrink-0">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Test Alarm
+        </button>
+      </div>
+      <div id="alertsModalBody" class="p-5 max-h-[60vh] overflow-y-auto flex flex-col gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Smart Excel Import Modal -->
+  <div id="importModalBackdrop" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest font-semibold text-emerald-100">Selective Excel Import</p>
+          <h2 id="importModalTitle" class="text-lg font-bold leading-tight mt-0.5 truncate">Import Employee File</h2>
+        </div>
+        <button id="closeImportModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 flex flex-col gap-4">
+        <!-- File & Sheet Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+            <span id="importFileName" class="font-semibold text-slate-800 truncate">file.xlsx</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <label for="importSheetSelect" class="font-medium text-slate-600">Sheet:</label>
+            <select id="importSheetSelect" class="px-2 py-1 rounded-md border border-slate-300 bg-white text-xs font-semibold text-slate-800"></select>
+            <span id="ignoredColsBadge" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold"></span>
+          </div>
+        </div>
+
+        <!-- Column Mapping Grid -->
+        <div>
+          <p class="text-xs font-bold text-slate-700 mb-2">Only these columns will be imported (all other Excel columns are ignored):</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <div>
+              <label for="mapSurname" class="block text-[11px] font-semibold text-slate-600 mb-1">Surname</label>
+              <select id="mapSurname" class="import-map-select w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white"></select>
+            </div>
+            <div>
+              <label for="mapGivenName" class="block text-[11px] font-semibold text-slate-600 mb-1">Given Name</label>
+              <select id="mapGivenName" class="import-map-select w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white"></select>
+            </div>
+            <div>
+              <label for="mapMiddleName" class="block text-[11px] font-semibold text-slate-600 mb-1">Middle Name</label>
+              <select id="mapMiddleName" class="import-map-select w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white"></select>
+            </div>
+            <div>
+              <label for="mapFullName" class="block text-[11px] font-semibold text-slate-600 mb-1">Full Name (if combined)</label>
+              <select id="mapFullName" class="import-map-select w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white"></select>
+            </div>
+            <div>
+              <label for="mapBranch" class="block text-[11px] font-semibold text-slate-600 mb-1">Branch (Dipolog/Ipil/Liloy/Dapitan)</label>
+              <select id="mapBranch" class="import-map-select w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white"></select>
+            </div>
+            <div>
+              <label for="mapBirthdate" class="block text-[11px] font-semibold text-slate-600 mb-1">Birthdate</label>
+              <select id="mapBirthdate" class="import-map-select w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white"></select>
+            </div>
+            <div>
+              <label for="mapStartDate" class="block text-[11px] font-semibold text-slate-600 mb-1">Starting Date of Work</label>
+              <select id="mapStartDate" class="import-map-select w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview Table -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <p class="text-xs font-bold text-slate-700">Preview of Data to Import</p>
+            <span id="importRowSummary" class="text-[11px] font-semibold text-emerald-700"></span>
+          </div>
+          <div class="border border-slate-200 rounded-xl overflow-x-auto max-h-48">
+            <table class="w-full text-xs border-collapse">
+              <thead class="bg-slate-100 text-slate-600 font-bold sticky top-0">
+                <tr>
+                  <th class="px-3 py-2 text-left border-b border-slate-200">Employee Name</th>
+                  <th class="px-3 py-2 text-left border-b border-slate-200">Branch</th>
+                  <th class="px-3 py-2 text-left border-b border-slate-200">Birthdate</th>
+                  <th class="px-3 py-2 text-left border-b border-slate-200">Start Date</th>
+                </tr>
+              </thead>
+              <tbody id="importPreviewBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Import Mode -->
+        <div class="flex flex-wrap items-center gap-4 text-xs pt-1">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium text-slate-700">
+            <input type="radio" name="importMode" value="append" checked class="accent-emerald-600" />
+            <span>Add to existing records (skip duplicates)</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium text-slate-700">
+            <input type="radio" name="importMode" value="replace" class="accent-rose-600" />
+            <span>Replace current list with imported data</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2 shrink-0">
+        <button id="cancelImportModalBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-200/70 transition">Cancel</button>
+        <button id="confirmImportBtn" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition disabled:opacity-50 disabled:cursor-not-allowed">Import Employees</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install on iPad Modal -->
+  <div id="installModalBackdrop" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest font-semibold text-emerald-100">iPad Home Screen App</p>
+          <h2 class="text-lg font-bold leading-tight mt-0.5">Install on Your iPad</h2>
+        </div>
+        <button id="closeInstallModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 text-sm text-slate-700 space-y-3.5">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          This app includes iPadOS home-screen icons and standalone fullscreen support so it behaves like a native app.
+        </p>
+        <ol class="space-y-2.5 text-xs sm:text-sm list-decimal list-inside">
+          <li><strong>Download & host the HTML file over HTTPS</strong> (free drag-and-drop works on services like Netlify Drop, Cloudflare Pages, or GitHub Pages).</li>
+          <li>Open that link in <strong>Safari</strong> on your iPad.</li>
+          <li>Tap the <strong>Share</strong> icon (square with upward arrow) in the top-right toolbar.</li>
+          <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong> — the green <strong>Milestones</strong> app icon will appear on your iPad Home Screen and launch fullscreen.</li>
+        </ol>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+          <strong>Tip:</strong> All employee records and Excel imports are saved locally inside Safari on your iPad. Remember to use <strong>Export CSV</strong> occasionally as a backup.
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button id="doneInstallModalBtn" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModalBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-sm p-5">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Confirm Action</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 mt-1.5"></p>
+      <div class="flex items-center justify-end gap-2 mt-5">
+        <button id="confirmCancelBtn" type="button" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button id="confirmOkBtn" type="button" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'attendance_tracker_v2';
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const DOW_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+      function toISO(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseISO(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatDisplayDate(date) {
+        return `${MONTHS_SHORT[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+      }
+
+      function formatShortMonthDayYear(isoStr) {
+        if (!isoStr) return '—';
+        return formatDisplayDate(parseISO(isoStr));
+      }
+
+      function extractSurname(fullName) {
+        const clean = String(fullName || '').trim().replace(/\s+/g, ' ');
+        if (!clean) return '';
+        if (clean.includes(',')) {
+          return clean.split(',')[0].trim();
+        }
+        const parts = clean.split(' ');
+        if (parts.length === 1) return parts[0];
+        const lower = parts.map(p => p.toLowerCase());
+        if (parts.length >= 3) {
+          const prev2 = `${lower[parts.length - 3]} ${lower[parts.length - 2]}`;
+          if (['de la', 'de los', 'de las'].includes(prev2)) {
+            return parts.slice(parts.length - 3).join(' ');
+          }
+        }
+        if (parts.length >= 2) {
+          const prev1 = lower[parts.length - 2];
+          if (['dela', 'del', 'de', 'san', 'sta', 'sta.', 'sto', 'sto.'].includes(prev1)) {
+            return parts.slice(parts.length - 2).join(' ');
+          }
+        }
+        return parts[parts.length - 1];
+      }
+
+      function formatFullName(surname, givenName, middleName) {
+        const s = String(surname || '').trim();
+        const g = String(givenName || '').trim();
+        const m = String(middleName || '').trim();
+        if (!s && !g) return m;
+        const rest = [g, m].filter(Boolean).join(' ');
+        return rest ? `${s}, ${rest}` : s;
+      }
+
+      function splitFullName(emp) {
+        if (emp && (emp.surname || emp.givenName)) {
+          return {
+            surname: emp.surname || '',
+            givenName: emp.givenName || '',
+            middleName: emp.middleName || ''
+          };
+        }
+        const raw = String((emp && emp.name) || '').trim();
+        if (!raw) return { surname: '', givenName: '', middleName: '' };
+        if (raw.includes(',')) {
+          const [sPart, restPart] = raw.split(',', 2);
+          const tokens = (restPart || '').trim().split(/\s+/).filter(Boolean);
+          if (tokens.length <= 1) {
+            return { surname: sPart.trim(), givenName: tokens[0] || '', middleName: '' };
+          }
+          return {
+            surname: sPart.trim(),
+            givenName: tokens.slice(0, -1).join(' '),
+            middleName: tokens[tokens.length - 1]
+          };
+        }
+        const s = extractSurname(raw);
+        const givenPart = raw.endsWith(s) ? raw.slice(0, raw.length - s.length).trim() : raw;
+        const tokens = givenPart.split(/\s+/).filter(Boolean);
+        return {
+          surname: s,
+          givenName: tokens[0] || '',
+          middleName: tokens.slice(1).join(' ')
+        };
+      }
+
+      function sortEmployeesBySurname() {
+        state.employees.sort((a, b) => {
+          const sa = (a.surname || extractSurname(a.name)).toLowerCase();
+          const sb = (b.surname || extractSurname(b.name)).toLowerCase();
+          if (sa !== sb) return sa.localeCompare(sb);
+          return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+        });
+      }
+
+      function addOneMonth(date) {
+        const target = new Date(date.getFullYear(), date.getMonth() + 1, date.getDate());
+        if (target.getMonth() !== (date.getMonth() + 1) % 12) {
+          return new Date(date.getFullYear(), date.getMonth() + 2, 0);
+        }
+        return target;
+      }
+
+      function daysBetween(fromDate, toDate) {
+        const a = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate()).getTime();
+        const b = new Date(toDate.getFullYear(), toDate.getMonth(), toDate.getDate()).getTime();
+        return Math.round((b - a) / 86400000);
+      }
+
+      function getYearsOfService(startIso, refDate) {
+        if (!startIso) return 0;
+        const s = parseISO(startIso);
+        let years = refDate.getFullYear() - s.getFullYear();
+        const mDiff = refDate.getMonth() - s.getMonth();
+        if (mDiff < 0 || (mDiff === 0 && refDate.getDate() < s.getDate())) years--;
+        return Math.max(0, years);
+      }
+
+      function getUpcomingAlerts(refDate) {
+        const windowEnd = addOneMonth(refDate);
+        const alerts = [];
+
+        state.employees.forEach(emp => {
+          if (emp.birthdate) {
+            const b = parseISO(emp.birthdate);
+            let nextBday = new Date(refDate.getFullYear(), b.getMonth(), b.getDate());
+            if (b.getMonth() === 1 && b.getDate() === 29 && nextBday.getMonth() !== 1) {
+              nextBday = new Date(refDate.getFullYear(), 1, 28);
+            }
+            if (nextBday < refDate) {
+              nextBday = new Date(refDate.getFullYear() + 1, b.getMonth(), b.getDate());
+              if (b.getMonth() === 1 && b.getDate() === 29 && nextBday.getMonth() !== 1) {
+                nextBday = new Date(refDate.getFullYear() + 1, 1, 28);
+              }
+            }
+            if (nextBday >= refDate && nextBday <= windowEnd) {
+              const turningAge = nextBday.getFullYear() - b.getFullYear();
+              alerts.push({
+                type: 'birthday',
+                emp,
+                date: nextBday,
+                dateISO: toISO(nextBday),
+                daysAway: daysBetween(refDate, nextBday),
+                label: `Turning ${turningAge}`
+              });
+            }
+          }
+
+          if (emp.startDate) {
+            const s = parseISO(emp.startDate);
+            let nextAnniv = new Date(refDate.getFullYear(), s.getMonth(), s.getDate());
+            if (s.getMonth() === 1 && s.getDate() === 29 && nextAnniv.getMonth() !== 1) {
+              nextAnniv = new Date(refDate.getFullYear(), 1, 28);
+            }
+            if (nextAnniv < refDate) {
+              nextAnniv = new Date(refDate.getFullYear() + 1, s.getMonth(), s.getDate());
+              if (s.getMonth() === 1 && s.getDate() === 29 && nextAnniv.getMonth() !== 1) {
+                nextAnniv = new Date(refDate.getFullYear() + 1, 1, 28);
+              }
+            }
+            const milestoneYears = nextAnniv.getFullYear() - s.getFullYear();
+            if (milestoneYears >= 5 && milestoneYears % 5 === 0 && nextAnniv >= refDate && nextAnniv <= windowEnd) {
+              alerts.push({
+                type: 'milestone',
+                emp,
+                date: nextAnniv,
+                dateISO: toISO(nextAnniv),
+                daysAway: daysBetween(refDate, nextAnniv),
+                years: milestoneYears,
+                label: `${milestoneYears} Years of Service`
+              });
+            }
+          }
+        });
+
+        alerts.sort((a, b) => a.daysAway - b.daysAway || a.emp.name.localeCompare(b.emp.name));
+        return alerts;
+      }
+
+      function playAlarmChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) {
+            showToast('Audio not supported in this browser');
+            return;
+          }
+          const ctx = new AudioCtx();
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            const start = ctx.currentTime + i * 0.14;
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.18, start + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.48);
+          });
+          showToast('Alarm chime played');
+        } catch (err) {
+          showToast('Tap the page first to enable sound');
+        }
+      }
+
+      function createSeedEmployees() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const bdaySoon = new Date(today.getTime());
+        bdaySoon.setDate(bdaySoon.getDate() + 14);
+        const emp1Bday = `${today.getFullYear() - 32}-${String(bdaySoon.getMonth() + 1).padStart(2, '0')}-${String(bdaySoon.getDate()).padStart(2, '0')}`;
+
+        const anniv5Soon = new Date(today.getTime());
+        anniv5Soon.setDate(anniv5Soon.getDate() + 20);
+        const emp2Start = `${today.getFullYear() - 5}-${String(anniv5Soon.getMonth() + 1).padStart(2, '0')}-${String(anniv5Soon.getDate()).padStart(2, '0')}`;
+
+        const anniv10Soon = new Date(today.getTime());
+        anniv10Soon.setDate(anniv10Soon.getDate() + 10);
+        const emp4Start = `${today.getFullYear() - 10}-${String(anniv10Soon.getMonth() + 1).padStart(2, '0')}-${String(anniv10Soon.getDate()).padStart(2, '0')}`;
+
+        return [
+          { id: 'emp_6', name: 'Bautista, Marco Paulo', branch: 'Dipolog', birthdate: '1995-07-18', startDate: '2024-03-11' },
+          { id: 'emp_2', name: 'Dela Cruz, Juan Miguel', branch: 'Ipil', birthdate: '1990-08-22', startDate: emp2Start },
+          { id: 'emp_4', name: 'Mendoza, Carlo Jose', branch: 'Liloy', birthdate: '1986-11-04', startDate: emp4Start },
+          { id: 'emp_3', name: 'Reyes, Andrea Nicole', branch: 'Dapitan', birthdate: '1993-05-14', startDate: '2023-09-01' },
+          { id: 'emp_1', name: 'Santos, Maria Clara', branch: 'Dipolog', birthdate: emp1Bday, startDate: '2020-06-15' },
+          { id: 'emp_5', name: 'Villanueva, Grace Ann', branch: 'Ipil', birthdate: '1992-09-30', startDate: '2021-10-05' }
+        ];
+      }
+
+      function loadEmployees() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            const VALID_BRANCHES = ['Dipolog', 'Ipil', 'Liloy', 'Dapitan'];
+            if (Array.isArray(parsed.employees)) {
+              return parsed.employees.map((emp, idx) => {
+                const validBranch = VALID_BRANCHES.includes(emp.branch)
+                  ? emp.branch
+                  : (VALID_BRANCHES.includes(emp.role) ? emp.role : VALID_BRANCHES[idx % VALID_BRANCHES.length]);
+                return {
+                  id: emp.id,
+                  name: emp.name,
+                  surname: emp.surname || '',
+                  givenName: emp.givenName || '',
+                  middleName: emp.middleName || '',
+                  branch: validBranch,
+                  birthdate: emp.birthdate || '',
+                  startDate: emp.startDate || ''
+                };
+              });
+            }
+          }
+        } catch (err) {
+          console.warn('localStorage unavailable:', err);
+        }
+        return createSeedEmployees();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            employees: state.employees
+          }));
+        } catch (err) {
+          console.warn('localStorage save skipped:', err);
+        }
+      }
+
+      function getDeviceToday() {
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+        return now;
+      }
+
+      let realToday = getDeviceToday();
+
+      const state = {
+        employees: loadEmployees(),
+        selectedDate: new Date(realToday.getTime()),
+        followDeviceDate: true,
+        calViewYear: realToday.getFullYear(),
+        calViewMonth: realToday.getMonth(),
+        searchQuery: '',
+        branchFilter: 'all',
+        filter: 'all',
+        editingEmpId: null,
+        confirmCallback: null,
+        bannerDismissed: false
+      };
+
+      // DOM Elements
+      const calIconBtn = document.getElementById('calendarIconBtn');
+      const calIconMonth = document.getElementById('calIconMonth');
+      const calIconDay = document.getElementById('calIconDay');
+      const calIconDow = document.getElementById('calIconDow');
+      const refDateLabel = document.getElementById('refDateLabel');
+      const jumpTodayBtn = document.getElementById('jumpTodayBtn');
+      const deviceSyncDot = document.getElementById('deviceSyncDot');
+      const deviceSyncLabel = document.getElementById('deviceSyncLabel');
+      const openAddEmpBtn = document.getElementById('openAddEmpBtn');
+      const importExcelBtn = document.getElementById('importExcelBtn');
+      const importExcelInput = document.getElementById('importExcelInput');
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+
+      const importModalBackdrop = document.getElementById('importModalBackdrop');
+      const importFileName = document.getElementById('importFileName');
+      const importSheetSelect = document.getElementById('importSheetSelect');
+      const ignoredColsBadge = document.getElementById('ignoredColsBadge');
+      const mapSurname = document.getElementById('mapSurname');
+      const mapGivenName = document.getElementById('mapGivenName');
+      const mapMiddleName = document.getElementById('mapMiddleName');
+      const mapFullName = document.getElementById('mapFullName');
+      const mapBranch = document.getElementById('mapBranch');
+      const mapBirthdate = document.getElementById('mapBirthdate');
+      const mapStartDate = document.getElementById('mapStartDate');
+      const importPreviewBody = document.getElementById('importPreviewBody');
+      const importRowSummary = document.getElementById('importRowSummary');
+      const closeImportModalBtn = document.getElementById('closeImportModalBtn');
+      const cancelImportModalBtn = document.getElementById('cancelImportModalBtn');
+      const confirmImportBtn = document.getElementById('confirmImportBtn');
+
+      const kpiTotalEmp = document.getElementById('kpiTotalEmp');
+      const kpiBirthdays = document.getElementById('kpiBirthdays');
+      const kpiMilestones = document.getElementById('kpiMilestones');
+
+      const installHelpBtn = document.getElementById('installHelpBtn');
+      const installModalBackdrop = document.getElementById('installModalBackdrop');
+      const closeInstallModalBtn = document.getElementById('closeInstallModalBtn');
+      const doneInstallModalBtn = document.getElementById('doneInstallModalBtn');
+      const alertsBellBtn = document.getElementById('alertsBellBtn');
+      const alertsBellIcon = document.getElementById('alertsBellIcon');
+      const alertsBadge = document.getElementById('alertsBadge');
+      const alertsBanner = document.getElementById('alertsBanner');
+      const alertsBannerSubtitle = document.getElementById('alertsBannerSubtitle');
+      const alertsBannerPills = document.getElementById('alertsBannerPills');
+      const playAlarmBtn = document.getElementById('playAlarmBtn');
+      const openAlertsModalBtn = document.getElementById('openAlertsModalBtn');
+      const dismissBannerBtn = document.getElementById('dismissBannerBtn');
+
+      const searchInput = document.getElementById('searchInput');
+      const branchFilterSelect = document.getElementById('branchFilterSelect');
+      const tableBody = document.getElementById('tableBody');
+      const emptyState = document.getElementById('emptyState');
+
+      const calModalBackdrop = document.getElementById('calModalBackdrop');
+      const calModalTitle = document.getElementById('calModalTitle');
+      const closeCalBtn = document.getElementById('closeCalBtn');
+      const calPrevYearBtn = document.getElementById('calPrevYearBtn');
+      const calPrevMonthBtn = document.getElementById('calPrevMonthBtn');
+      const calNextMonthBtn = document.getElementById('calNextMonthBtn');
+      const calNextYearBtn = document.getElementById('calNextYearBtn');
+      const calTodayBtn = document.getElementById('calTodayBtn');
+      const calDaysGrid = document.getElementById('calDaysGrid');
+
+      const empModalBackdrop = document.getElementById('empModalBackdrop');
+      const empModalTitle = document.getElementById('empModalTitle');
+      const empForm = document.getElementById('empForm');
+      const empSurnameInput = document.getElementById('empSurnameInput');
+      const empGivenNameInput = document.getElementById('empGivenNameInput');
+      const empMiddleNameInput = document.getElementById('empMiddleNameInput');
+      const empBirthdateInput = document.getElementById('empBirthdateInput');
+      const empStartDateInput = document.getElementById('empStartDateInput');
+      const surnamePreview = document.getElementById('surnamePreview');
+      const empBranchInput = document.getElementById('empBranchInput');
+      const closeEmpModalBtn = document.getElementById('closeEmpModalBtn');
+      const cancelEmpModalBtn = document.getElementById('cancelEmpModalBtn');
+
+      const alertsModalBackdrop = document.getElementById('alertsModalBackdrop');
+      const alertsModalBody = document.getElementById('alertsModalBody');
+      const closeAlertsModalBtn = document.getElementById('closeAlertsModalBtn');
+      const modalPlayAlarmBtn = document.getElementById('modalPlayAlarmBtn');
+
+      const confirmModalBackdrop = document.getElementById('confirmModalBackdrop');
+      const confirmTitle = document.getElementById('confirmTitle');
+      const confirmMessage = document.getElementById('confirmMessage');
+      const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+      const confirmOkBtn = document.getElementById('confirmOkBtn');
+
+      const toastContainer = document.getElementById('toastContainer');
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[s]));
+      }
+
+      function showToast(message) {
+        const el = document.createElement('div');
+        el.className = 'toast-item';
+        el.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+        toastContainer.appendChild(el);
+        if (window.lucide) lucide.createIcons({ root: el });
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2400);
+      }
+
+      function updateCalendarIcon() {
+        const d = state.selectedDate;
+        calIconMonth.textContent = MONTHS_SHORT[d.getMonth()].toUpperCase();
+        calIconDay.textContent = d.getDate();
+        calIconDow.textContent = DOW_SHORT[d.getDay()].toUpperCase();
+        refDateLabel.textContent = formatDisplayDate(d);
+
+        const isLive = state.followDeviceDate && toISO(d) === toISO(realToday);
+        if (isLive) {
+          deviceSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+          deviceSyncLabel.textContent = 'Synced to device';
+          jumpTodayBtn.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition';
+        } else {
+          deviceSyncDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
+          deviceSyncLabel.textContent = 'Sync to device';
+          jumpTodayBtn.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-300 hover:bg-amber-100 transition';
+        }
+      }
+
+      function syncWithDeviceDate(forceFollow) {
+        const nowToday = getDeviceToday();
+        const prevTodayISO = toISO(realToday);
+        const nowTodayISO = toISO(nowToday);
+        realToday = nowToday;
+
+        if (forceFollow) {
+          state.followDeviceDate = true;
+          state.selectedDate = new Date(nowToday.getTime());
+          state.bannerDismissed = false;
+          renderApp();
+          if (calModalBackdrop.classList.contains('open')) renderCalendarModal();
+          return true;
+        }
+
+        if (nowTodayISO !== prevTodayISO) {
+          if (state.followDeviceDate) {
+            state.selectedDate = new Date(nowToday.getTime());
+            state.bannerDismissed = false;
+          }
+          renderApp();
+          if (calModalBackdrop.classList.contains('open')) renderCalendarModal();
+          return true;
+        }
+        return false;
+      }
+
+      function renderAlerts(alerts) {
+        const count = alerts.length;
+        if (count > 0) {
+          alertsBadge.textContent = count;
+          alertsBadge.classList.remove('hidden');
+          alertsBellIcon.classList.add('bell-ringing', 'text-amber-600');
+          alertsBellBtn.classList.add('border-amber-300', 'bg-amber-50');
+        } else {
+          alertsBadge.classList.add('hidden');
+          alertsBellIcon.classList.remove('bell-ringing', 'text-amber-600');
+          alertsBellBtn.classList.remove('border-amber-300', 'bg-amber-50');
+        }
+
+        if (count > 0 && !state.bannerDismissed) {
+          alertsBanner.classList.remove('hidden');
+          alertsBanner.classList.add('flex');
+          const bCount = alerts.filter(a => a.type === 'birthday').length;
+          const mCount = alerts.filter(a => a.type === 'milestone').length;
+          const parts = [];
+          if (bCount) parts.push(`${bCount} upcoming birthday${bCount > 1 ? 's' : ''}`);
+          if (mCount) parts.push(`${mCount} 5-year service milestone${mCount > 1 ? 's' : ''}`);
+          alertsBannerSubtitle.textContent = `Active alarm for ${formatDisplayDate(state.selectedDate)}: ${parts.join(' & ')}.`;
+
+          alertsBannerPills.innerHTML = alerts.slice(0, 8).map(a => {
+            const isBday = a.type === 'birthday';
+            const cls = isBday
+              ? 'bg-amber-100/90 text-amber-900 border-amber-200 hover:bg-amber-200'
+              : 'bg-indigo-100/90 text-indigo-900 border-indigo-200 hover:bg-indigo-200';
+            const icon = isBday ? 'cake' : 'award';
+            const whenTxt = a.daysAway === 0 ? 'Today!' : `in ${a.daysAway}d`;
+            return `<button type="button" data-alert-date="${a.dateISO}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${cls}">
+              <i data-lucide="${icon}" class="w-3 h-3 shrink-0"></i>
+              <span>${escapeHtml(a.emp.name)} — ${isBday ? a.label : a.years + ' Yrs'} (${MONTHS_SHORT[a.date.getMonth()]} ${a.date.getDate()}, ${whenTxt})</span>
+            </button>`;
+          }).join('');
+        } else {
+          alertsBanner.classList.add('hidden');
+          alertsBanner.classList.remove('flex');
+        }
+      }
+
+      function renderApp() {
+        sortEmployeesBySurname();
+        updateCalendarIcon();
+
+        const alerts = getUpcomingAlerts(state.selectedDate);
+        renderAlerts(alerts);
+
+        const bdayAlertsById = {};
+        const milestoneAlertsById = {};
+        alerts.forEach(a => {
+          if (a.type === 'birthday') bdayAlertsById[a.emp.id] = a;
+          else if (a.type === 'milestone') milestoneAlertsById[a.emp.id] = a;
+        });
+
+        const bdayCount = Object.keys(bdayAlertsById).length;
+        const milestoneCount = Object.keys(milestoneAlertsById).length;
+
+        kpiTotalEmp.textContent = state.employees.length;
+        kpiBirthdays.textContent = bdayCount;
+        kpiMilestones.textContent = milestoneCount;
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const visibleEmployees = state.employees.filter(emp => {
+          const matchesQuery = !q || emp.name.toLowerCase().includes(q) || (emp.branch || '').toLowerCase().includes(q);
+          if (!matchesQuery) return false;
+          if (state.branchFilter !== 'all' && emp.branch !== state.branchFilter) return false;
+          if (state.filter === 'birthday') return Boolean(bdayAlertsById[emp.id]);
+          if (state.filter === 'milestone') return Boolean(milestoneAlertsById[emp.id]);
+          return true;
+        });
+
+        if (visibleEmployees.length === 0) {
+          tableBody.innerHTML = '';
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          tableBody.innerHTML = visibleEmployees.map((emp, idx) => {
+            const bAlert = bdayAlertsById[emp.id];
+            const mAlert = milestoneAlertsById[emp.id];
+            const yrs = getYearsOfService(emp.startDate, state.selectedDate);
+
+            const statusBadges = [];
+            if (bAlert) {
+              const whenTxt = bAlert.daysAway === 0 ? 'Today!' : `in ${bAlert.daysAway}d`;
+              statusBadges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 whitespace-nowrap">
+                <i data-lucide="cake" class="w-3 h-3"></i> Birthday ${whenTxt}
+              </span>`);
+            }
+            if (mAlert) {
+              const whenTxt = mAlert.daysAway === 0 ? 'Today!' : `in ${mAlert.daysAway}d`;
+              statusBadges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 whitespace-nowrap">
+                <i data-lucide="award" class="w-3 h-3"></i> ${mAlert.years}-Yr Milestone ${whenTxt}
+              </span>`);
+            }
+
+            const statusHtml = statusBadges.length
+              ? `<div class="flex flex-wrap gap-1">${statusBadges.join('')}</div>`
+              : `<span class="text-xs text-slate-400">No upcoming alert</span>`;
+
+            return `<tr class="transition" data-row-emp="${emp.id}">
+              <td class="col-sticky-num text-xs text-slate-400 font-medium">${idx + 1}</td>
+              <td class="font-semibold text-slate-900 cursor-pointer" data-edit-emp="${emp.id}" title="Double-click to edit">
+                ${escapeHtml(emp.name)}
+              </td>
+              <td class="cursor-pointer whitespace-nowrap" data-edit-emp="${emp.id}">
+                ${emp.branch
+                  ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(emp.branch)}</span>`
+                  : '<span class="text-slate-300">—</span>'}
+              </td>
+              <td class="${bAlert ? 'bg-amber-50/80' : ''} cursor-pointer whitespace-nowrap" data-edit-emp="${emp.id}">
+                <div class="flex items-center gap-1.5 font-medium text-slate-800">
+                  ${bAlert ? '<i data-lucide="cake" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>' : ''}
+                  <span>${formatShortMonthDayYear(emp.birthdate)}</span>
+                </div>
+                ${bAlert ? `<div class="text-[10px] font-bold text-amber-700 mt-0.5">${bAlert.label} • ${MONTHS_SHORT[bAlert.date.getMonth()]} ${bAlert.date.getDate()}</div>` : ''}
+              </td>
+              <td class="${mAlert ? 'bg-indigo-50/80' : ''} cursor-pointer whitespace-nowrap" data-edit-emp="${emp.id}">
+                <div class="flex items-center gap-1.5 font-medium text-slate-800">
+                  ${mAlert ? '<i data-lucide="award" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>' : ''}
+                  <span>${formatShortMonthDayYear(emp.startDate)}</span>
+                </div>
+                ${mAlert ? `<div class="text-[10px] font-bold text-indigo-700 mt-0.5">${mAlert.years}-Yr Milestone • ${MONTHS_SHORT[mAlert.date.getMonth()]} ${mAlert.date.getDate()}</div>` : ''}
+              </td>
+              <td class="font-semibold text-slate-700 whitespace-nowrap">
+                ${yrs} ${yrs === 1 ? 'year' : 'years'}
+              </td>
+              <td>${statusHtml}</td>
+              <td class="text-center whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  <button type="button" data-edit-btn="${emp.id}" class="p-1.5 rounded hover:bg-slate-100 text-slate-500 hover:text-emerald-700 transition" title="Edit employee">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-delete-emp="${emp.id}" class="p-1.5 rounded hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition" title="Remove employee">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>`;
+          }).join('');
+        }
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderCalendarModal() {
+        const y = state.calViewYear;
+        const m = state.calViewMonth;
+        calModalTitle.textContent = `${MONTHS[m]} ${y}`;
+
+        const firstDay = new Date(y, m, 1);
+        const startDow = firstDay.getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const daysInPrevMonth = new Date(y, m, 0).getDate();
+        const todayISO = toISO(realToday);
+        const selectedISO = toISO(state.selectedDate);
+
+        let html = '';
+
+        for (let i = startDow - 1; i >= 0; i--) {
+          const d = new Date(y, m - 1, daysInPrevMonth - i);
+          html += `<button type="button" data-pick-date="${toISO(d)}" class="h-10 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-50 transition">${d.getDate()}</button>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const d = new Date(y, m, day);
+          const iso = toISO(d);
+          const isToday = iso === todayISO;
+          const isSelected = iso === selectedISO;
+
+          let cls = 'h-10 rounded-lg text-sm font-semibold relative flex items-center justify-center transition ';
+          if (isSelected) cls += 'bg-emerald-600 text-white shadow-md scale-105 z-10';
+          else if (isToday) cls += 'bg-indigo-50 text-indigo-700 ring-2 ring-indigo-500';
+          else cls += 'text-slate-700 hover:bg-slate-100';
+
+          const hasBday = state.employees.some(e => e.birthdate && Number(e.birthdate.split('-')[1]) === m + 1 && Number(e.birthdate.split('-')[2]) === day);
+          const hasMilestone = state.employees.some(e => {
+            if (!e.startDate) return false;
+            const [sy, sm, sd] = e.startDate.split('-').map(Number);
+            const yrs = y - sy;
+            return sm === m + 1 && sd === day && yrs >= 5 && yrs % 5 === 0;
+          });
+
+          const dot = !isSelected && (hasBday || hasMilestone)
+            ? `<span class="absolute bottom-1 flex gap-0.5">${hasBday ? '<span class="w-1.5 h-1.5 rounded-full bg-amber-500" title="Employee Birthday"></span>' : ''}${hasMilestone ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-600" title="5-Year Service Milestone"></span>' : ''}</span>`
+            : '';
+
+          html += `<button type="button" data-pick-date="${iso}" class="${cls}">${day}${dot}</button>`;
+        }
+
+        const totalCells = startDow + daysInMonth;
+        const remainder = (7 - (totalCells % 7)) % 7;
+        for (let i = 1; i <= remainder; i++) {
+          const d = new Date(y, m + 1, i);
+          html += `<button type="button" data-pick-date="${toISO(d)}" class="h-10 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-50 transition">${i}</button>`;
+        }
+
+        calDaysGrid.innerHTML = html;
+      }
+
+      function openCalendarModal() {
+        state.calViewYear = state.selectedDate.getFullYear();
+        state.calViewMonth = state.selectedDate.getMonth();
+        renderCalendarModal();
+        calModalBackdrop.classList.add('open');
+      }
+
+      function closeCalendarModal() {
+        calModalBackdrop.classList.remove('open');
+      }
+
+      function updateSurnamePreview() {
+        const s = empSurnameInput.value.trim();
+        const g = empGivenNameInput.value.trim();
+        const m = empMiddleNameInput.value.trim();
+        const formatted = formatFullName(s, g, m);
+        surnamePreview.textContent = formatted
+          ? `Sheet display: "${formatted}" (sorted under "${s || formatted}")`
+          : 'Auto-sorted alphabetically by surname.';
+      }
+
+      function openEmpModal(emp = null) {
+        state.editingEmpId = emp ? emp.id : null;
+        empModalTitle.textContent = emp ? 'Edit Employee' : 'Add Employee';
+        const parts = emp ? splitFullName(emp) : { surname: '', givenName: '', middleName: '' };
+        empSurnameInput.value = parts.surname;
+        empGivenNameInput.value = parts.givenName;
+        empMiddleNameInput.value = parts.middleName;
+        empBirthdateInput.value = emp ? (emp.birthdate || '') : '';
+        empStartDateInput.value = emp ? (emp.startDate || '') : '';
+        empBranchInput.value = emp ? (emp.branch || '') : '';
+        updateSurnamePreview();
+        empModalBackdrop.classList.remove('hidden');
+        empModalBackdrop.classList.add('flex');
+        setTimeout(() => empSurnameInput.focus(), 50);
+      }
+
+      function closeEmpModal() {
+        empModalBackdrop.classList.add('hidden');
+        empModalBackdrop.classList.remove('flex');
+        state.editingEmpId = null;
+      }
+
+      function openAlertsModal() {
+        const alerts = getUpcomingAlerts(state.selectedDate);
+        if (alerts.length === 0) {
+          alertsModalBody.innerHTML = `<div class="py-10 text-center">
+            <i data-lucide="bell-off" class="w-8 h-8 text-slate-300 mx-auto mb-2"></i>
+            <p class="text-sm font-semibold text-slate-700">No upcoming alerts</p>
+            <p class="text-xs text-slate-500 mt-1">No birthdays or 5-year service milestones fall within 1 month of ${formatDisplayDate(state.selectedDate)}.</p>
+          </div>`;
+        } else {
+          alertsModalBody.innerHTML = alerts.map(a => {
+            const isBday = a.type === 'birthday';
+            const cardCls = isBday ? 'bg-amber-50 border-amber-200' : 'bg-indigo-50 border-indigo-200';
+            const iconBg = isBday ? 'bg-amber-100 text-amber-700' : 'bg-indigo-100 text-indigo-700';
+            const icon = isBday ? 'cake' : 'award';
+            const whenTxt = a.daysAway === 0 ? 'Today!' : (a.daysAway === 1 ? 'Tomorrow' : `In ${a.daysAway} days`);
+            return `<div class="p-3 rounded-xl border ${cardCls} flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-lg ${iconBg} flex items-center justify-center shrink-0">
+                  <i data-lucide="${icon}" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(a.emp.name)}</p>
+                  <p class="text-xs text-slate-700 mt-0.5">${isBday ? `Birthday (${a.label})` : a.label} • <strong>${formatDisplayDate(a.date)}</strong></p>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-1 shrink-0">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/80 text-slate-800 border border-slate-200">${whenTxt}</span>
+                <button type="button" data-jump-alert-date="${a.dateISO}" class="text-[11px] font-semibold text-emerald-700 hover:underline">Select date</button>
+              </div>
+            </div>`;
+          }).join('');
+        }
+        alertsModalBackdrop.classList.remove('hidden');
+        alertsModalBackdrop.classList.add('flex');
+        if (window.lucide) lucide.createIcons({ root: alertsModalBody });
+      }
+
+      function closeAlertsModal() {
+        alertsModalBackdrop.classList.add('hidden');
+        alertsModalBackdrop.classList.remove('flex');
+      }
+
+      function askConfirm(title, message, onConfirm) {
+        confirmTitle.textContent = title;
+        confirmMessage.textContent = message;
+        state.confirmCallback = onConfirm;
+        confirmModalBackdrop.classList.remove('hidden');
+        confirmModalBackdrop.classList.add('flex');
+      }
+
+      function closeConfirmModal() {
+        confirmModalBackdrop.classList.add('hidden');
+        confirmModalBackdrop.classList.remove('flex');
+        state.confirmCallback = null;
+      }
+
+      function exportCsv() {
+        const csvEsc = v => `"${String(v).replace(/"/g, '""')}"`;
+        const alerts = getUpcomingAlerts(state.selectedDate);
+        const header = ['Employee Name', 'Branch', 'Birthday', 'Start Date', 'Years of Service', 'Upcoming Alert (Next 1 Month)'];
+        const rows = [header.map(csvEsc).join(',')];
+
+        state.employees.forEach(emp => {
+          const empAlerts = alerts.filter(a => a.emp.id === emp.id)
+            .map(a => `${a.type === 'birthday' ? 'Birthday' : `${a.years}-Yr Milestone`} (${formatDisplayDate(a.date)})`)
+            .join('; ');
+          rows.push([
+            emp.name,
+            emp.branch || '',
+            emp.birthdate || '',
+            emp.startDate || '',
+            getYearsOfService(emp.startDate, state.selectedDate),
+            empAlerts || 'None'
+          ].map(csvEsc).join(','));
+        });
+
+        const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `employee_milestones_${toISO(state.selectedDate)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported CSV for Excel');
+      }
+
+      // Smart Excel Import Logic
+      const VALID_BRANCHES_LIST = ['Dipolog', 'Ipil', 'Liloy', 'Dapitan'];
+      const importState = {
+        workbook: null,
+        headers: [],
+        rows: [],
+        parsedRecords: []
+      };
+
+      function normalizeBranch(val) {
+        const s = String(val || '').trim().toLowerCase();
+        if (!s) return '';
+        const match = VALID_BRANCHES_LIST.find(b => s.includes(b.toLowerCase()));
+        return match || '';
+      }
+
+      function normalizeExcelDate(val) {
+        if (val === null || val === undefined || val === '') return '';
+        if (val instanceof Date && !isNaN(val.getTime())) {
+          return toISO(new Date(val.getFullYear(), val.getMonth(), val.getDate()));
+        }
+        if (typeof val === 'number' && val > 1000 && val < 100000) {
+          // Excel serial date
+          const utcDays = Math.floor(val - 25569);
+          const d = new Date(utcDays * 86400 * 1000);
+          if (!isNaN(d.getTime())) {
+            return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+          }
+        }
+        const str = String(val).trim();
+        if (!str) return '';
+        // YYYY-MM-DD
+        const isoMatch = str.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+        if (isoMatch) {
+          return `${isoMatch[1]}-${String(Number(isoMatch[2])).padStart(2, '0')}-${String(Number(isoMatch[3])).padStart(2, '0')}`;
+        }
+        // MM/DD/YYYY or DD/MM/YYYY
+        const slashMatch = str.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+        if (slashMatch) {
+          let a = Number(slashMatch[1]);
+          let b = Number(slashMatch[2]);
+          const y = Number(slashMatch[3]);
+          let m = a, d = b;
+          if (a > 12 && b <= 12) { d = a; m = b; }
+          return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        }
+        // Natural date fallback (e.g. "Jan 15, 1995")
+        const parsed = new Date(str);
+        if (!isNaN(parsed.getTime())) {
+          return toISO(new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate()));
+        }
+        return '';
+      }
+
+      function autoDetectHeaderIndex(headers, patterns) {
+        const lower = headers.map(h => String(h || '').trim().toLowerCase());
+        for (const p of patterns) {
+          const exactIdx = lower.findIndex(h => h === p);
+          if (exactIdx !== -1) return exactIdx;
+        }
+        for (const p of patterns) {
+          const partIdx = lower.findIndex(h => h.includes(p));
+          if (partIdx !== -1) return partIdx;
+        }
+        return -1;
+      }
+
+      function findHeaderRow(matrix) {
+        const keywords = ['surname', 'last name', 'given name', 'first name', 'full name', 'employee', 'name', 'branch', 'birth', 'dob', 'start', 'hire'];
+        let bestRow = 0;
+        let bestScore = -1;
+        const limit = Math.min(matrix.length, 10);
+        for (let r = 0; r < limit; r++) {
+          const row = matrix[r] || [];
+          let score = 0;
+          row.forEach(cell => {
+            const txt = String(cell || '').trim().toLowerCase();
+            if (!txt) return;
+            if (keywords.some(k => txt.includes(k))) score += 2;
+            else if (txt.length < 30) score += 0.2;
+          });
+          if (score > bestScore) { bestScore = score; bestRow = r; }
+        }
+        return bestRow;
+      }
+
+      function populateMappingSelect(selectEl, headers, selectedIdx) {
+        let html = `<option value="-1">— Skip / Not in file —</option>`;
+        headers.forEach((h, idx) => {
+          const label = String(h || '').trim() || `Column ${idx + 1}`;
+          html += `<option value="${idx}" ${idx === selectedIdx ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+        });
+        selectEl.innerHTML = html;
+      }
+
+      function loadSheetIntoPreview(sheetName) {
+        const sheet = importState.workbook.Sheets[sheetName];
+        if (!sheet) return;
+        const matrix = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: true, defval: '' });
+        if (!matrix.length) {
+          importState.headers = [];
+          importState.rows = [];
+          renderImportPreview();
+          return;
+        }
+        const hIdx = findHeaderRow(matrix);
+        const rawHeaders = matrix[hIdx] || [];
+        const maxCols = Math.max(rawHeaders.length, ...matrix.slice(hIdx + 1, hIdx + 15).map(r => r.length));
+        const headers = [];
+        for (let c = 0; c < maxCols; c++) {
+          headers.push(String(rawHeaders[c] || '').trim() || `Column ${c + 1}`);
+        }
+        const rows = matrix.slice(hIdx + 1).filter(r => r.some(cell => String(cell || '').trim() !== ''));
+
+        importState.headers = headers;
+        importState.rows = rows;
+
+        populateMappingSelect(mapSurname, headers, autoDetectHeaderIndex(headers, ['surname', 'last name', 'lastname', 'family name', 'lname']));
+        populateMappingSelect(mapGivenName, headers, autoDetectHeaderIndex(headers, ['given name', 'first name', 'firstname', 'given', 'fname']));
+        populateMappingSelect(mapMiddleName, headers, autoDetectHeaderIndex(headers, ['middle name', 'middlename', 'mname', 'middle initial', 'middle', 'mi']));
+        populateMappingSelect(mapFullName, headers, autoDetectHeaderIndex(headers, ['full name', 'fullname', 'employee name', 'name']));
+        populateMappingSelect(mapBranch, headers, autoDetectHeaderIndex(headers, ['branch', 'office', 'location', 'site', 'station', 'area']));
+        populateMappingSelect(mapBirthdate, headers, autoDetectHeaderIndex(headers, ['birthdate', 'birth date', 'birthday', 'date of birth', 'dob', 'bday', 'b-day']));
+        populateMappingSelect(mapStartDate, headers, autoDetectHeaderIndex(headers, ['starting date', 'start date', 'date hired', 'hire date', 'date started', 'employment date', 'hired', 'started']));
+
+        // Avoid double-mapping Surname/Given to Full Name if split columns were matched
+        if (Number(mapSurname.value) !== -1 && Number(mapFullName.value) === Number(mapSurname.value)) {
+          mapFullName.value = '-1';
+        }
+        renderImportPreview();
+      }
+
+      function renderImportPreview() {
+        const sIdx = Number(mapSurname.value);
+        const gIdx = Number(mapGivenName.value);
+        const mIdx = Number(mapMiddleName.value);
+        const fIdx = Number(mapFullName.value);
+        const bIdx = Number(mapBranch.value);
+        const bdIdx = Number(mapBirthdate.value);
+        const sdIdx = Number(mapStartDate.value);
+
+        const usedSet = new Set([sIdx, gIdx, mIdx, fIdx, bIdx, bdIdx, sdIdx].filter(i => i >= 0));
+        const ignoredCount = Math.max(0, importState.headers.length - usedSet.size);
+        ignoredColsBadge.textContent = ignoredCount === 0
+          ? 'Using all columns'
+          : `${ignoredCount} unrelated column${ignoredCount > 1 ? 's' : ''} ignored`;
+
+        const parsed = [];
+        importState.rows.forEach(row => {
+          let surname = sIdx >= 0 ? String(row[sIdx] || '').trim() : '';
+          let givenName = gIdx >= 0 ? String(row[gIdx] || '').trim() : '';
+          let middleName = mIdx >= 0 ? String(row[mIdx] || '').trim() : '';
+
+          if (!surname && !givenName && fIdx >= 0) {
+            const rawFull = String(row[fIdx] || '').trim();
+            if (rawFull) {
+              const split = splitFullName({ name: rawFull });
+              surname = split.surname;
+              givenName = split.givenName;
+              middleName = middleName || split.middleName;
+            }
+          }
+
+          if (!surname && !givenName) return;
+          const name = formatFullName(surname, givenName, middleName);
+          const branch = bIdx >= 0 ? normalizeBranch(row[bIdx]) : '';
+          const birthdate = bdIdx >= 0 ? normalizeExcelDate(row[bdIdx]) : '';
+          const startDate = sdIdx >= 0 ? normalizeExcelDate(row[sdIdx]) : '';
+
+          parsed.push({
+            surname,
+            givenName,
+            middleName,
+            name,
+            branch,
+            birthdate,
+            startDate
+          });
+        });
+
+        importState.parsedRecords = parsed;
+        importRowSummary.textContent = `${parsed.length} employee row${parsed.length === 1 ? '' : 's'} ready`;
+        confirmImportBtn.disabled = parsed.length === 0;
+        confirmImportBtn.textContent = parsed.length > 0 ? `Import ${parsed.length} Employee${parsed.length === 1 ? '' : 's'}` : 'Import Employees';
+
+        if (parsed.length === 0) {
+          importPreviewBody.innerHTML = `<tr><td colspan="4" class="px-3 py-6 text-center text-slate-400">Map at least Surname/Given Name or Full Name to preview rows.</td></tr>`;
+          return;
+        }
+
+        const previewRows = parsed.slice(0, 6);
+        importPreviewBody.innerHTML = previewRows.map(r => `
+          <tr class="border-b border-slate-100 hover:bg-slate-50">
+            <td class="px-3 py-2 font-semibold text-slate-900">${escapeHtml(r.name)}</td>
+            <td class="px-3 py-2 text-slate-700">${r.branch ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 font-semibold">${escapeHtml(r.branch)}</span>` : '<span class="text-slate-300">—</span>'}</td>
+            <td class="px-3 py-2 text-slate-700">${r.birthdate ? formatShortMonthDayYear(r.birthdate) : '<span class="text-slate-300">—</span>'}</td>
+            <td class="px-3 py-2 text-slate-700">${r.startDate ? formatShortMonthDayYear(r.startDate) : '<span class="text-slate-300">—</span>'}</td>
+          </tr>
+        `).join('') + (parsed.length > 6 ? `<tr><td colspan="4" class="px-3 py-1.5 text-center text-[11px] text-slate-400">...and ${parsed.length - 6} more row${parsed.length - 6 > 1 ? 's' : ''}</td></tr>` : '');
+      }
+
+      function openImportModal() {
+        importModalBackdrop.classList.remove('hidden');
+        importModalBackdrop.classList.add('flex');
+        if (window.lucide) lucide.createIcons({ root: importModalBackdrop });
+      }
+
+      function closeImportModal() {
+        importModalBackdrop.classList.add('hidden');
+        importModalBackdrop.classList.remove('flex');
+        importExcelInput.value = '';
+        importState.workbook = null;
+      }
+
+      // Event Listeners
+      calIconBtn.addEventListener('click', openCalendarModal);
+      closeCalBtn.addEventListener('click', closeCalendarModal);
+      calModalBackdrop.addEventListener('click', e => {
+        if (e.target === calModalBackdrop) closeCalendarModal();
+      });
+      calPrevMonthBtn.addEventListener('click', () => {
+        state.calViewMonth--;
+        if (state.calViewMonth < 0) { state.calViewMonth = 11; state.calViewYear--; }
+        renderCalendarModal();
+      });
+      calNextMonthBtn.addEventListener('click', () => {
+        state.calViewMonth++;
+        if (state.calViewMonth > 11) { state.calViewMonth = 0; state.calViewYear++; }
+        renderCalendarModal();
+      });
+      calPrevYearBtn.addEventListener('click', () => {
+        state.calViewYear--;
+        renderCalendarModal();
+      });
+      calNextYearBtn.addEventListener('click', () => {
+        state.calViewYear++;
+        renderCalendarModal();
+      });
+      calTodayBtn.addEventListener('click', () => {
+        syncWithDeviceDate(true);
+        closeCalendarModal();
+        showToast(`Synced to device date (${formatDisplayDate(realToday)})`);
+      });
+      calDaysGrid.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-pick-date]');
+        if (!btn) return;
+        const picked = parseISO(btn.dataset.pickDate);
+        state.selectedDate = picked;
+        state.followDeviceDate = (toISO(picked) === toISO(getDeviceToday()));
+        state.bannerDismissed = false;
+        closeCalendarModal();
+        renderApp();
+        showToast(`Selected ${formatDisplayDate(state.selectedDate)}`);
+      });
+      jumpTodayBtn.addEventListener('click', () => {
+        syncWithDeviceDate(true);
+        showToast(`Synced to device date (${formatDisplayDate(realToday)})`);
+      });
+
+      openAddEmpBtn.addEventListener('click', () => openEmpModal());
+      closeEmpModalBtn.addEventListener('click', closeEmpModal);
+      cancelEmpModalBtn.addEventListener('click', closeEmpModal);
+      empModalBackdrop.addEventListener('click', e => {
+        if (e.target === empModalBackdrop) closeEmpModal();
+      });
+      empSurnameInput.addEventListener('input', updateSurnamePreview);
+      empGivenNameInput.addEventListener('input', updateSurnamePreview);
+      empMiddleNameInput.addEventListener('input', updateSurnamePreview);
+      empForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const surname = empSurnameInput.value.trim();
+        const givenName = empGivenNameInput.value.trim();
+        const middleName = empMiddleNameInput.value.trim();
+        const name = formatFullName(surname, givenName, middleName);
+        const birthdate = empBirthdateInput.value;
+        const startDate = empStartDateInput.value;
+        const branch = empBranchInput.value;
+        if (!surname || !givenName || !birthdate || !startDate || !branch) return;
+
+        if (state.editingEmpId) {
+          const emp = state.employees.find(x => x.id === state.editingEmpId);
+          if (emp) {
+            emp.surname = surname;
+            emp.givenName = givenName;
+            emp.middleName = middleName;
+            emp.name = name;
+            emp.birthdate = birthdate;
+            emp.startDate = startDate;
+            emp.branch = branch;
+          }
+          showToast(`Updated & sorted ${name}`);
+        } else {
+          state.employees.push({ id: 'emp_' + Date.now(), surname, givenName, middleName, name, birthdate, startDate, branch });
+          state.bannerDismissed = false;
+          showToast(`Added ${name} (sorted by surname)`);
+        }
+        sortEmployeesBySurname();
+        saveState();
+        closeEmpModal();
+        renderApp();
+      });
+
+      function openInstallModal() {
+        installModalBackdrop.classList.remove('hidden');
+        installModalBackdrop.classList.add('flex');
+        if (window.lucide) lucide.createIcons({ root: installModalBackdrop });
+      }
+      function closeInstallModal() {
+        installModalBackdrop.classList.add('hidden');
+        installModalBackdrop.classList.remove('flex');
+      }
+      installHelpBtn.addEventListener('click', openInstallModal);
+      closeInstallModalBtn.addEventListener('click', closeInstallModal);
+      doneInstallModalBtn.addEventListener('click', closeInstallModal);
+      installModalBackdrop.addEventListener('click', e => {
+        if (e.target === installModalBackdrop) closeInstallModal();
+      });
+
+      alertsBellBtn.addEventListener('click', openAlertsModal);
+      openAlertsModalBtn.addEventListener('click', openAlertsModal);
+      closeAlertsModalBtn.addEventListener('click', closeAlertsModal);
+      alertsModalBackdrop.addEventListener('click', e => {
+        if (e.target === alertsModalBackdrop) closeAlertsModal();
+      });
+      playAlarmBtn.addEventListener('click', playAlarmChime);
+      modalPlayAlarmBtn.addEventListener('click', playAlarmChime);
+      dismissBannerBtn.addEventListener('click', () => {
+        state.bannerDismissed = true;
+        renderAlerts(getUpcomingAlerts(state.selectedDate));
+      });
+      alertsBannerPills.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-alert-date]');
+        if (!btn) return;
+        const picked = parseISO(btn.dataset.alertDate);
+        state.selectedDate = picked;
+        state.followDeviceDate = (toISO(picked) === toISO(getDeviceToday()));
+        renderApp();
+        showToast(`Jumped to ${formatDisplayDate(state.selectedDate)}`);
+      });
+      alertsModalBody.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-jump-alert-date]');
+        if (!btn) return;
+        const picked = parseISO(btn.dataset.jumpAlertDate);
+        state.selectedDate = picked;
+        state.followDeviceDate = (toISO(picked) === toISO(getDeviceToday()));
+        closeAlertsModal();
+        renderApp();
+        showToast(`Selected ${formatDisplayDate(state.selectedDate)}`);
+      });
+
+      searchInput.addEventListener('input', () => {
+        state.searchQuery = searchInput.value;
+        renderApp();
+      });
+      branchFilterSelect.addEventListener('change', () => {
+        state.branchFilter = branchFilterSelect.value;
+        renderApp();
+      });
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          document.querySelectorAll('.filter-pill').forEach(b => {
+            b.className = 'filter-pill px-2.5 py-1 rounded-md text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+          });
+          btn.className = 'filter-pill px-2.5 py-1 rounded-md text-xs font-semibold transition bg-white text-slate-900 shadow-sm';
+          renderApp();
+        });
+      });
+
+      importExcelBtn.addEventListener('click', () => {
+        if (typeof XLSX === 'undefined') {
+          showToast('Excel parser still loading — please try again');
+          return;
+        }
+        importExcelInput.click();
+      });
+
+      importExcelInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const data = new Uint8Array(ev.target.result);
+            const workbook = XLSX.read(data, { type: 'array', cellDates: true });
+            if (!workbook.SheetNames.length) {
+              showToast('No sheets found in file');
+              return;
+            }
+            importState.workbook = workbook;
+            importFileName.textContent = file.name;
+            importSheetSelect.innerHTML = workbook.SheetNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+            loadSheetIntoPreview(workbook.SheetNames[0]);
+            openImportModal();
+          } catch (err) {
+            console.error(err);
+            showToast('Could not read file — please select a valid .xlsx, .xls, or .csv file');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      });
+
+      importSheetSelect.addEventListener('change', () => {
+        if (importState.workbook) loadSheetIntoPreview(importSheetSelect.value);
+      });
+      document.querySelectorAll('.import-map-select').forEach(sel => {
+        sel.addEventListener('change', renderImportPreview);
+      });
+      closeImportModalBtn.addEventListener('click', closeImportModal);
+      cancelImportModalBtn.addEventListener('click', closeImportModal);
+      importModalBackdrop.addEventListener('click', e => {
+        if (e.target === importModalBackdrop) closeImportModal();
+      });
+
+      confirmImportBtn.addEventListener('click', () => {
+        const records = importState.parsedRecords;
+        if (!records.length) return;
+        const modeEl = document.querySelector('input[name="importMode"]:checked');
+        const mode = modeEl ? modeEl.value : 'append';
+
+        let added = 0;
+        let skipped = 0;
+        if (mode === 'replace') {
+          state.employees = records.map((r, i) => ({
+            id: 'emp_' + Date.now() + '_' + i,
+            surname: r.surname,
+            givenName: r.givenName,
+            middleName: r.middleName,
+            name: r.name,
+            branch: r.branch,
+            birthdate: r.birthdate,
+            startDate: r.startDate
+          }));
+          added = state.employees.length;
+        } else {
+          const existingKeys = new Set(state.employees.map(e => `${(e.name || '').toLowerCase()}|${e.birthdate || ''}`));
+          records.forEach((r, i) => {
+            const key = `${r.name.toLowerCase()}|${r.birthdate || ''}`;
+            if (existingKeys.has(key)) {
+              skipped++;
+              return;
+            }
+            existingKeys.add(key);
+            state.employees.push({
+              id: 'emp_' + Date.now() + '_' + i,
+              surname: r.surname,
+              givenName: r.givenName,
+              middleName: r.middleName,
+              name: r.name,
+              branch: r.branch,
+              birthdate: r.birthdate,
+              startDate: r.startDate
+            });
+            added++;
+          });
+        }
+
+        sortEmployeesBySurname();
+        state.bannerDismissed = false;
+        saveState();
+        closeImportModal();
+        renderApp();
+        showToast(skipped > 0 ? `Imported ${added} (${skipped} duplicate${skipped > 1 ? 's' : ''} skipped)` : `Imported ${added} employee${added === 1 ? '' : 's'} (sorted by surname)`);
+      });
+
+      exportCsvBtn.addEventListener('click', exportCsv);
+
+      tableBody.addEventListener('click', e => {
+        const editBtn = e.target.closest('button[data-edit-btn]');
+        if (editBtn) {
+          const emp = state.employees.find(x => x.id === editBtn.dataset.editBtn);
+          if (emp) openEmpModal(emp);
+          return;
+        }
+        const delBtn = e.target.closest('button[data-delete-emp]');
+        if (delBtn) {
+          const empId = delBtn.dataset.deleteEmp;
+          const emp = state.employees.find(x => x.id === empId);
+          if (!emp) return;
+          askConfirm(
+            'Remove Employee?',
+            `Remove "${emp.name}" from the employee records sheet?`,
+            () => {
+              state.employees = state.employees.filter(x => x.id !== empId);
+              saveState();
+              renderApp();
+              showToast(`Removed ${emp.name}`);
+            }
+          );
+        }
+      });
+
+      tableBody.addEventListener('dblclick', e => {
+        const cell = e.target.closest('td[data-edit-emp]');
+        if (!cell) return;
+        const emp = state.employees.find(x => x.id === cell.dataset.editEmp);
+        if (emp) openEmpModal(emp);
+      });
+
+      confirmCancelBtn.addEventListener('click', closeConfirmModal);
+      confirmModalBackdrop.addEventListener('click', e => {
+        if (e.target === confirmModalBackdrop) closeConfirmModal();
+      });
+      confirmOkBtn.addEventListener('click', () => {
+        const cb = state.confirmCallback;
+        closeConfirmModal();
+        if (cb) cb();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeCalendarModal();
+          closeEmpModal();
+          closeAlertsModal();
+          closeConfirmModal();
+          closeImportModal();
+          closeInstallModal();
+        }
+      });
+
+      // Keep date automatically synced to the device clock (midnight rollover, wake, tab focus)
+      const deviceSyncInterval = setInterval(() => syncWithDeviceDate(false), 15000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) syncWithDeviceDate(false);
+      });
+      window.addEventListener('focus', () => syncWithDeviceDate(false));
+      window.addEventListener('beforeunload', () => clearInterval(deviceSyncInterval));
+
+      renderApp();
+    })();
+  </script>
+</body>
+</html>

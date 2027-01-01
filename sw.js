@@ -1,53 +1,35 @@
-const CACHE_NAME = 'zampen-crim-repo-pwa-v8';
-const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icons/apple-touch-icon-152.png',
-  './icons/apple-touch-icon-167.png',
-  './icons/apple-touch-icon-180.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
-];
+const CACHE_NAME = 'employee-milestones-v1';
+const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL))
   );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    )
   );
+  self.clients.claim();
 });
 
 self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-
-  const url = new URL(req.url);
-
-  // Bypass service worker for live external academic API calls so iPadOS Safari handles CORS directly
-  if (url.hostname.includes('openalex.org') || url.hostname.includes('crossref.org') || url.pathname.includes('/api/')) {
-    return;
-  }
-
-  // Cache-first with background network refresh for app shell and CDN libraries
+  if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(req).then(cached => {
-      const fetchPromise = fetch(req).then(networkRes => {
-        if (networkRes && networkRes.status === 200) {
-          const clone = networkRes.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, clone));
-        }
-        return networkRes;
-      }).catch(() => cached);
-
+    caches.match(event.request).then(cached => {
+      const fetchPromise = fetch(event.request)
+        .then(response => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => cached);
       return cached || fetchPromise;
     })
   );

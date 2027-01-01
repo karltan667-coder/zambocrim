@@ -1,60 +1,19 @@
 {
-  "name": "Zamboanga Peninsula Criminological Research Repository",
-  "short_name": "ZamboCrim",
-  "description": "Offline-capable peer-reviewed criminological research repository for the Zamboanga Peninsula (2022-2026) with IndexedDB persistence, JSON/CSV import & export, and live API sync.",
-  "start_url": "./index.html",
+  "name": "Employee Records & Milestones",
+  "short_name": "Milestones",
+  "description": "Employee directory with Surname A-Z sorting, Branch filter, Excel import, live device date sync, and 1-month prior birthday & 5-year service milestone alerts.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "categories": [
-    "education",
-    "reference",
-    "books"
-  ],
+  "background_color": "#f3f6f4",
+  "theme_color": "#059669",
   "icons": [
     {
-      "src": "./icons/apple-touch-icon-152.png",
-      "sizes": "152x152",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icons/apple-touch-icon-167.png",
-      "sizes": "167x167",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icons/apple-touch-icon-180.png",
-      "sizes": "180x180",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "src": "./icon.svg",
+      "sizes": "180x180 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
